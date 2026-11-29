@@ -1,0 +1,23 @@
+{
+  "updated": "2026-11-29",
+  "firebaseKeys": [
+    "4cabcca4613f5246"
+  ],
+  "scriptHosts": [
+    "api.qrserver.com",
+    "i.ytimg.com",
+    "maps.google.com",
+    "www.googletagmanager.com",
+    "www.gstatic.com",
+    "www.youtube.com"
+  ],
+  "fileHash": {
+    "firestore.rules": "8908b2c18043eaa8",
+    "CNAME": "858b12223109d2cf",
+    "imgguard.js": "a3c93e313c50b1b2",
+    "member-core.js": "a4a5fae248181c35",
+    "views.js": "46b6d866d3d008bf",
+    ".github/workflows/uptime.yml": "76b4d48c2f87beb5",
+    ".github/workflows/ward-gomi.yml": "203716e0a7873b55"
+  }
+}

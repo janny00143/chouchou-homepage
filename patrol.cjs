@@ -325,7 +325,7 @@ function a6_secrets() {
   // 巡邏程式自己一定會出現這些字串（偵測樣式寫在裡面），要排除，否則永遠 FAIL
   const files = fs.readdirSync(ROOT)
     .filter(f => /\.(html|js|cjs|json|txt)$/i.test(f))
-    .filter(f => f !== "patrol.cjs");
+    .filter(f => f !== "patrol.cjs" && f !== "security-scan.cjs");  // 兩支掃描程式自己就含偵測樣式
   const probes = [
     // 翻譯機解鎖碼：只有 translate 系列自己可以有（那是驗證邏輯本體）
     { name: "翻譯機解鎖碼", re: /ZHOUZHOU/, allow: f => /^translate/.test(f) },
