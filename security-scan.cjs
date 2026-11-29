@@ -65,8 +65,7 @@ function s2() {
   ];
   // 允許公開的手機號碼：周周對外的工作手機（首頁聯絡資訊）、會員頁的填寫範例
   const PHONE_OK = new Set(["080-7232-9598", "090-1234-5678"]);
-  // 允許出現的 Gmail：firestore.rules 的管理者判斷（見下方說明）
-  const MAIL_OK = (m, f) => f === "firestore.rules" || f === "patrol.cjs" || f === "security-scan.cjs";
+  const MAIL_OK = (m, f) => false;   // 2026-11-29 起 firestore.rules 也已遮掉，任何個人信箱出現都算外洩
   const hits = [], info = [];
   for (const f of TEXT_FILES) {
     if (f === "security-scan.cjs") continue;
@@ -76,6 +75,9 @@ function s2() {
       if (!PHONE_OK.has(m) && !PHONE_OK.has(m.replace(/^(\d{3})(\d{4})(\d{4})$/, "$1-$2-$3")))
         hits.push(`手機號碼 ${m.slice(0, 7)}…（供應商／客戶電話不可放進 repo）→ ${f}`);
     }
+    for (const m of new Set(s.match(/\bjanny00[a-z0-9]*\b/gi) || [])) {
+      if (m.toLowerCase() !== "janny00143") hits.push(`周周的私人帳號名稱 ${m.slice(0, 7)}… → ${f}`);
+    }
     for (const m of new Set(s.match(/[A-Za-z0-9._%+-]+@(gmail|yahoo|hotmail|outlook|icloud)\.[a-z.]{2,}/gi) || [])) {
       if (!MAIL_OK(m, f)) hits.push(`個人信箱 ${m.replace(/^(.{3}).*@/, "$1…@")} → ${f}`);
     }
@@ -84,8 +86,6 @@ function s2() {
   const fkeys = [...new Set(TEXT_FILES.flatMap(f => read(f).match(/AIza[0-9A-Za-z_-]{35}/g) || []))];
   now.firebaseKeys = fkeys.map(sha).sort();
   if (base.firebaseKeys && fkeys.length > base.firebaseKeys.length) hits.push(`多出一把 Google API 金鑰（原本 ${base.firebaseKeys.length} 把，現在 ${fkeys.length} 把）`);
-  if (read("firestore.rules").includes("@gmail.com"))
-    info.push("firestore.rules（規則備份）裡寫著管理者 Gmail：不是密碼、別人拿到也登不進去，但這個 repo 是公開的，等於公開了你的管理帳號名稱，釣魚信會比較多");
   add("S2", "金鑰／密碼／個資外洩", hits.length ? "FAIL" : (info.length ? "INFO" : "OK"),
     hits.length ? `發現 ${hits.length} 處` : `${TEXT_FILES.length} 個檔 → 沒有金鑰、密碼、供應商或客戶電話`, hits.concat(info));
 }
@@ -139,7 +139,7 @@ function s5() {
   const odd = [], del = [], touch = [];
   for (const line of commits) {
     const [h, an, ae, s] = line.split("|");
-    if (!(ae === "noreply@anthropic.com" || /janny00143|janny00jou/i.test(ae + an))) odd.push(`${h} 由「${an}」推的：${(s || "").slice(0, 60)}`);
+    if (!(ae === "noreply@anthropic.com" || /janny00143/i.test(ae + an))) odd.push(`${h} 由「${an}」推的：${(s || "").slice(0, 60)}`);
     const files = sh(`git show --name-status --format= ${h}`).split("\n").filter(Boolean);
     for (const x of files) {
       const [st, f] = x.split("\t");

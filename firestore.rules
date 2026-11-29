@@ -22,10 +22,14 @@ service cloud.firestore {
   match /databases/{database}/documents {
 
     // 周周本人（最高權限：可刪任何留言）
+    // ⚠️ 這份是公開 repo 裡的「參考備份」，管理者信箱刻意遮掉（周周 2026-11-29 指示＋密語）。
+    //    Firebase 主控台上現行的規則才是真的，裡面已經是正確信箱，平常不用動。
+    //    哪天要把這份整份貼到主控台：先把下面的 ADMIN_EMAIL_HERE 換成周周的 Firebase 管理 Gmail，
+    //    不換的話周周會失去管理權限（後台、統計頁、刪留言都會被擋）。
     function isAdmin() {
       return request.auth != null
         && request.auth.token.email_verified == true
-        && request.auth.token.email.lower() == 'janny00jou@gmail.com';
+        && request.auth.token.email.lower() == 'ADMIN_EMAIL_HERE';
     }
 
     match /comments/{id} {
