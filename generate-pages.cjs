@@ -74,6 +74,7 @@ const FAQ_VIDS = (() => {
 const STYLE = src.match(/<style>[\s\S]*?<\/style>/)[0];
 
 const SLUG = {
+  "a75": "tokyo-christmas-illumination-2026",
   "a74": "japan-vegetables-how-to-eat",
   "a73": "tokyo-garbage-where-to-put-by-ward",
   "a72": "suica-how-to-buy-and-use",
