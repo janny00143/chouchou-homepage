@@ -67,3 +67,6 @@
    沒有 imgguard 的手寫頁另外直接加 <script src="tabbar.js" defer>。tabbar.js 自己會防重複載入。 */
 (function () { if (window.__chouTabbar || document.querySelector('script[src="tabbar.js"]')) return;
   var s = document.createElement("script"); s.src = "tabbar.js"; s.defer = true; (document.head || document.documentElement).appendChild(s); })();
+/* 限時活動公告（promo.js，周周 2026-11-30）：跟 tabbar 一樣由這裡順便載入；活動過期 promo.js 自己不顯示 */
+(function () { if (window.__chouPromo || document.querySelector('script[src="promo.js"]')) return;
+  var s = document.createElement("script"); s.src = "promo.js"; s.defer = true; (document.head || document.documentElement).appendChild(s); })();
