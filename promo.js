@@ -1,52 +1,127 @@
-/* promo.js — 限時活動喇叭公告（周周 2026-11-30：「設置一個限時活動，這兩間都降價1500萬，找周周才有，放成大公告喇叭」；同日改：豊町4丁目降2000萬）
+/* promo.js — 年末大放送・限定優惠（周周 2026-11-30：「設置一個限時活動，這兩間都降價1500萬，找周周才有」；
+ * 同日改：豊町4丁目降2000萬；同日改版面：「公告不要這樣，我要你在左右的空白做成像遊戲/新聞的那種喇叭+跑馬燈，主題是年末大放送，限定優惠」）
+ * 寬螢幕（≥1500px）：左邊＝喇叭＋直向跑馬燈、右邊＝兩張優惠物件卡，固定在畫面左右空白處，不蓋到內容。
+ * 窄螢幕（手機／平板）：頁首一條細的新聞跑馬燈（可關）。
  * 由 imgguard.js 載入（全站產生頁都有），手寫頁可直接加 <script src="promo.js" defer>。
- * ⚠️ END 過了就自動不顯示。活動結束時記得把 properties.js 的價格改回原價（排程會提醒）。
- * 要換活動：改 END 與 ITEMS 就好。 */
+ * ⚠️ END 過了就自動不顯示。活動結束時記得把 properties.js 的價格改回原價（排程 1/1 會提醒）。
+ * 要換活動：改 END、ITEMS、TXT 就好。 */
 (function () {
   if (window.__chouPromo) return; window.__chouPromo = 1;
   var END = "2026-12-31";                 // 活動最後一天（日本時間，含當天）
   var ITEMS = [
-    { id: "hatanodai3", tw: "旗の台3丁目 新築", ja: "旗の台3丁目 新築戸建", was: "1億8,980万", now: "1億7,480万" },
-    { id: "yutaka4-p3", tw: "豊町4丁目 part3 新築", ja: "豊町4丁目 part3 新築戸建", was: "1億8,980万", now: "1億6,980万" }
+    { id: "hatanodai3", img: "prop/prop-hatanodai3-1.webp", tw: "旗の台3丁目 新築", ja: "旗の台3丁目 新築戸建", cut: { tw: "降 1,500 萬", ja: "1,500万円値下げ" }, was: "1億8,980万", now: "1億7,480万" },
+    { id: "yutaka4-p3", img: "prop/prop-yutaka4-p3-1.webp", tw: "豊町4丁目 part3 新築", ja: "豊町4丁目 part3 新築戸建", cut: { tw: "降 2,000 萬", ja: "2,000万円値下げ" }, was: "1億8,980万", now: "1億6,980万" }
   ];
   var LINE = "https://lin.ee/RscRWCp";
   var p = location.pathname.split("/").pop() || "index.html";
   if (/^(threads-|stats|members-admin|magazine-)/.test(p) || /\/t\//.test(location.pathname)) return;
   var endT = new Date(END + "T23:59:59+09:00").getTime(), nowT = Date.now();
   if (nowT > endT) return;
-  try { if (sessionStorage.getItem("chou_promo_x") === END) return; } catch (e) { }
   var lang = /-ja\.html$|^ja\.html$/.test(p) || document.documentElement.lang === "ja" ? "ja" : (/-cn\.html$/.test(p) ? "cn" : "tw");
   var days = Math.max(0, Math.ceil((endT - nowT) / 86400000));
   var md = END.slice(5).replace("-", "/").replace(/^0/, "");
   var suf = lang === "ja" ? "-ja" : (lang === "cn" ? "-cn" : "");
-  var T = {
-    tw: { h: "限時降價最多 2,000 萬！", s: "只有找周周才有這個價格", d: "倒數 " + days + " 天（至 " + md + "）", line: "LINE 問周周", x: "關閉" },
-    cn: { h: "限时降价最多 2,000 万！", s: "只有找周周才有这个价格", d: "倒数 " + days + " 天（至 " + md + "）", line: "LINE 问周周", x: "关闭" },
-    ja: { h: "期間限定 最大2,000万円値下げ", s: "周周経由のお問い合わせ限定価格です", d: "残り" + days + "日（" + md + "まで）", line: "LINEで問い合わせ", x: "閉じる" }
-  }[lang];
-  var items = ITEMS.map(function (it) {
-    var nm = lang === "ja" ? it.ja : (lang === "cn" ? it.tw.replace("新築", "新筑") : it.tw);
-    return '<a class="pi" href="prop-' + it.id + suf + '.html">' +
-      nm + '　<s style="color:#a8a29e;font-weight:400">' + it.was + '</s> → ' + it.now + (lang === "ja" ? "円" : "円") + '</a>';
-  }).join("");
-  var css = "#chouPromo{background:linear-gradient(90deg,#e11d48,#f97316);color:#fff;padding:10px 40px 10px 14px;text-align:center;position:relative;z-index:50;line-height:1.5;font-family:inherit}" +
-    "#chouPromo .ph{font-size:18px;font-weight:800;letter-spacing:.02em}#chouPromo .pmeg{display:inline-block;animation:chouMeg 1.2s ease-in-out infinite;transform-origin:70% 60%}" +
-    "@keyframes chouMeg{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg) scale(1.12)}}" +
-    "#chouPromo .pi{display:inline-block;max-width:100%;box-sizing:border-box;background:#fff;color:#9f1239;border-radius:999px;padding:5px 12px;margin:3px 4px;text-decoration:none;font-weight:700;font-size:14px;white-space:nowrap}" +
-    "#chouPromo .ps{font-size:13.5px;opacity:.95;margin:2px 0 4px}#chouPromo .pl{display:inline-block;background:#06c755;color:#fff;border-radius:999px;padding:5px 14px;margin:3px 4px;font-weight:700;font-size:14px;text-decoration:none}" +
-    "#chouPromo .px{position:absolute;top:6px;right:8px;background:none;border:0;color:#fff;font-size:20px;cursor:pointer;line-height:1}" +
-    "@media(max-width:600px){#chouPromo .ph{font-size:16px}#chouPromo .pi{white-space:normal;border-radius:14px;font-size:13.5px}#chouPromo{padding:9px 32px 9px 8px}}" +
-    "@media(prefers-reduced-motion:reduce){#chouPromo .pmeg{animation:none}}";
+  var cn = function (s) { return lang === "cn" ? s.replace(/萬/g, "万").replace(/實/g, "实").replace(/問/g, "问").replace(/週/g, "周").replace(/數/g, "数").replace(/這/g, "这").replace(/價/g, "价").replace(/優惠/g, "优惠").replace(/限時/g, "限时").replace(/詳情/g, "详情") : s; };
+  var T = lang === "ja" ? {
+    head: "年末大放送", sub: "期間限定の特別価格", only: "周周経由のお問い合わせ限定", left: "残り" + days + "日（" + md + "まで）",
+    line: "LINEで問い合わせ", more: "詳しく見る", x: "閉じる"
+  } : {
+    head: "年末大放送", sub: cn("限定優惠・限時特價"), only: cn("只有找周周才有這個價格"), left: cn("倒數 " + days + " 天（至 " + md + "）"),
+    line: cn("LINE 問周周"), more: cn("看詳情"), x: lang === "cn" ? "关闭" : "關閉"
+  };
+  var nm = function (it) { return lang === "ja" ? it.ja : cn(it.tw); };
+  var cut = function (it) { return lang === "ja" ? it.cut.ja : cn(it.cut.tw); };
+  var href = function (it) { return "prop-" + it.id + suf + ".html"; };
+  // 跑馬燈的每一則（喇叭廣播）
+  var NEWS = [];
+  ITEMS.forEach(function (it) {
+    NEWS.push('<a href="' + href(it) + '"><b>' + nm(it) + "</b> " + cut(it) + " → <em>" + it.now + "円</em></a>");
+  });
+  NEWS.push("<span>" + T.only + "</span>");
+  NEWS.push("<span>" + T.left + "</span>");
+
+  var MEG = '<svg viewBox="0 0 64 64" aria-hidden="true">' +
+    '<path d="M10 26h10l22-14v40L20 38H10z" fill="#fcd34d" stroke="#92400e" stroke-width="2.5" stroke-linejoin="round"/>' +
+    '<path d="M16 38l4 14h7l-3-14" fill="#fbbf24" stroke="#92400e" stroke-width="2.5" stroke-linejoin="round"/>' +
+    '<path class="cpw" d="M49 24c3 2 4 5 4 8s-1 6-4 8M54 18c5 4 7 9 7 14s-2 10-7 14" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>';
+
+  var css = [
+    /* 寬螢幕：左右兩側 */
+    ".cpside{position:fixed;top:50%;transform:translateY(-50%);width:148px;z-index:40;font-family:inherit;display:none}",
+    ".cpside.l{left:10px}.cpside.r{right:10px}",
+    "@media(min-width:1500px){.cpside{display:block}#cpTicker{display:none!important}}",
+    ".cpbox{background:linear-gradient(180deg,#b91c1c,#7f1d1d);border:2px solid #fbbf24;border-radius:16px;box-shadow:0 10px 28px rgba(127,29,29,.35),inset 0 0 0 3px rgba(255,255,255,.08);color:#fff;text-align:center;overflow:hidden;position:relative}",
+    ".cpbox:before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 20% 10%,rgba(255,255,255,.25) 0 2px,transparent 3px),radial-gradient(circle at 80% 30%,rgba(255,255,255,.2) 0 1.5px,transparent 3px),radial-gradient(circle at 30% 70%,rgba(253,230,138,.35) 0 1.5px,transparent 3px);pointer-events:none;animation:cpTw 2.4s ease-in-out infinite alternate}",
+    "@keyframes cpTw{from{opacity:.4}to{opacity:1}}",
+    ".cpmeg{width:62px;height:62px;margin:12px auto 0;display:block;animation:cpShake 1.6s ease-in-out infinite;transform-origin:30% 60%}",
+    ".cpmeg svg{width:100%;height:100%}.cpw{animation:cpWave 1.6s ease-in-out infinite}",
+    "@keyframes cpShake{0%,60%,100%{transform:rotate(0)}10%{transform:rotate(-12deg) scale(1.08)}20%{transform:rotate(10deg) scale(1.08)}30%{transform:rotate(-8deg)}40%{transform:rotate(6deg)}}",
+    "@keyframes cpWave{0%,100%{opacity:.2}50%{opacity:1}}",
+    ".cphead{font-size:23px;font-weight:900;letter-spacing:.06em;line-height:1.2;margin:6px 8px 2px;background:linear-gradient(180deg,#fff7c2,#fbbf24);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #7f1d1d)}",
+    ".cpsub{font-size:12px;font-weight:700;background:#fbbf24;color:#7f1d1d;display:inline-block;border-radius:999px;padding:2px 10px;margin:4px 0 10px}",
+    ".cpwin{height:230px;overflow:hidden;margin:0 8px;border-top:1px dashed rgba(253,230,138,.6);border-bottom:1px dashed rgba(253,230,138,.6);position:relative;-webkit-mask:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(transparent,#000 14%,#000 86%,transparent)}",
+    ".cproll{animation:cpUp 16s linear infinite}.cpwin:hover .cproll{animation-play-state:paused}",
+    "@keyframes cpUp{from{transform:translateY(0)}to{transform:translateY(-50%)}}",
+    ".cproll a,.cproll span{display:block;padding:12px 4px;font-size:13.5px;line-height:1.55;color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.12)}",
+    ".cproll b{color:#fde68a}.cproll em{font-style:normal;font-weight:800;color:#fff;background:rgba(0,0,0,.25);border-radius:4px;padding:0 4px}",
+    ".cpline{display:block;margin:10px 10px 12px;background:#06c755;color:#fff;font-weight:800;font-size:13.5px;border-radius:999px;padding:8px 6px;text-decoration:none;box-shadow:0 3px 0 #047a35}",
+    ".cpline:hover{filter:brightness(1.08)}",
+    ".cpx{position:absolute;top:4px;right:6px;z-index:2;background:none;border:0;color:#fde68a;font-size:16px;cursor:pointer;line-height:1;opacity:.8}",
+    /* 右邊：物件卡 */
+    ".cpcard{display:block;margin:0 8px 10px;background:#fff;border-radius:10px;overflow:hidden;text-decoration:none;color:#1c1917;box-shadow:0 2px 0 #92400e;transition:transform .15s}",
+    ".cpcard:hover{transform:translateY(-2px)}",
+    ".cpcard img{display:block;width:100%;height:78px;object-fit:cover}",
+    ".cpcard .ct{font-size:12px;font-weight:800;padding:6px 6px 0;line-height:1.35}",
+    ".cpcard .cc{display:inline-block;margin:3px 0 2px;background:#dc2626;color:#fff;font-size:11.5px;font-weight:800;border-radius:4px;padding:1px 6px;animation:cpBlink 1.2s steps(2) infinite}",
+    "@keyframes cpBlink{50%{background:#f59e0b}}",
+    ".cpcard .cw{font-size:11px;color:#a8a29e;text-decoration:line-through}",
+    ".cpcard .cn{font-size:15px;font-weight:900;color:#b91c1c;padding:0 4px 7px}",
+    ".cpdays{font-size:12px;font-weight:700;color:#fde68a;margin:-2px 0 8px}",
+    /* 窄螢幕：新聞跑馬燈 */
+    "#cpTicker{display:flex;align-items:center;background:#7f1d1d;color:#fff;font-size:13.5px;line-height:34px;height:34px;overflow:hidden;position:relative;z-index:50;border-bottom:2px solid #fbbf24}",
+    "#cpTicker .tk{flex:none;display:flex;align-items:center;gap:4px;background:#fbbf24;color:#7f1d1d;font-weight:900;padding:0 10px 0 6px;height:100%;position:relative;z-index:1;box-shadow:6px 0 10px rgba(127,29,29,.8)}",
+    "#cpTicker .tk svg{width:24px;height:24px;animation:cpShake 1.6s ease-in-out infinite}",
+    "#cpTicker .tm{flex:1;overflow:hidden;white-space:nowrap}",
+    "#cpTicker .tr{display:inline-block;white-space:nowrap;padding-left:100%;animation:cpLeft 22s linear infinite}",
+    "#cpTicker .tr a,#cpTicker .tr span{color:#fff;text-decoration:none;margin-right:34px}#cpTicker .tr b{color:#fde68a}#cpTicker .tr em{font-style:normal;font-weight:800}",
+    "@keyframes cpLeft{from{transform:translateX(0)}to{transform:translateX(-100%)}}",
+    "#cpTicker .tx{flex:none;background:none;border:0;color:#fde68a;font-size:18px;padding:0 10px;cursor:pointer}",
+    "@media(prefers-reduced-motion:reduce){.cproll,#cpTicker .tr,.cpmeg,#cpTicker .tk svg,.cpcard .cc{animation:none}}"
+  ].join("");
+
+  function track(e) { var a = e.target.closest && e.target.closest("a"); if (a && window.gtag) gtag("event", "promo_click", { link: a.getAttribute("href") }); }
+
   function show() {
-    if (document.getElementById("chouPromo")) return;
+    if (document.getElementById("cpTicker")) return;
     var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
-    var d = document.createElement("div"); d.id = "chouPromo"; d.setAttribute("role", "region"); d.setAttribute("aria-label", T.h);
-    d.innerHTML = '<div class="ph"><span class="pmeg" aria-hidden="true">📣</span> ' + T.h + '<span style="font-size:13px;font-weight:600;margin-left:8px;background:rgba(255,255,255,.22);border-radius:6px;padding:1px 8px">' + T.d + '</span></div>' +
-      '<div class="ps">' + T.s + '</div><div>' + items + '<a class="pl" href="' + LINE + '" target="_blank" rel="noopener">' + T.line + '</a></div>' +
-      '<button class="px" type="button" aria-label="' + T.x + '">×</button>';
-    d.querySelector(".px").onclick = function () { d.remove(); try { sessionStorage.setItem("chou_promo_x", END); } catch (e) { } };
-    d.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest("a"); if (a && window.gtag) gtag("event", "promo_click", { link: a.getAttribute("href") }); });
-    document.body.insertBefore(d, document.body.firstChild);
+    var hidden = false; try { hidden = sessionStorage.getItem("chou_promo_x") === END; } catch (e) { }
+    var news = NEWS.join("");
+
+    // 左：喇叭＋直向跑馬燈
+    var L = document.createElement("aside"); L.className = "cpside l"; L.setAttribute("aria-label", T.head);
+    L.innerHTML = '<div class="cpbox"><button class="cpx" type="button" aria-label="' + T.x + '">×</button>' +
+      '<span class="cpmeg">' + MEG + '</span><div class="cphead">' + T.head + '</div><div class="cpsub">' + T.sub + '</div>' +
+      '<div class="cpwin"><div class="cproll">' + news + news + '</div></div>' +
+      '<a class="cpline" href="' + LINE + '" target="_blank" rel="noopener">' + T.line + '</a></div>';
+    // 右：限定優惠物件卡
+    var R = document.createElement("aside"); R.className = "cpside r"; R.setAttribute("aria-label", T.sub);
+    R.innerHTML = '<div class="cpbox"><button class="cpx" type="button" aria-label="' + T.x + '">×</button>' +
+      '<div class="cphead" style="font-size:20px;margin-top:12px">' + (lang === "ja" ? "限定価格" : cn("限定優惠")) + '</div><div class="cpdays">' + T.left + '</div>' +
+      ITEMS.map(function (it) {
+        return '<a class="cpcard" href="' + href(it) + '"><img src="' + it.img + '" alt="" loading="lazy" width="148" height="78">' +
+          '<div class="ct">' + nm(it) + '</div><span class="cc">' + cut(it) + '</span><div class="cw">' + it.was + '円</div><div class="cn">' + it.now + '円</div></a>';
+      }).join("") +
+      '<div style="font-size:11.5px;margin:0 8px 2px;color:#fde68a">' + T.only + '</div>' +
+      '<a class="cpline" href="' + LINE + '" target="_blank" rel="noopener">' + T.line + '</a></div>';
+    // 窄螢幕：頁首新聞跑馬燈
+    var K = document.createElement("div"); K.id = "cpTicker"; K.setAttribute("role", "region"); K.setAttribute("aria-label", T.head);
+    K.innerHTML = '<div class="tk">' + MEG + T.head + '</div><div class="tm"><div class="tr">' + news + '</div></div><button class="tx" type="button" aria-label="' + T.x + '">×</button>';
+
+    function close() { [L, R, K].forEach(function (n) { n.remove(); }); try { sessionStorage.setItem("chou_promo_x", END); } catch (e) { } }
+    [L, R, K].forEach(function (n) { n.addEventListener("click", track); var b = n.querySelector(".cpx,.tx"); if (b) b.onclick = function (e) { e.preventDefault(); close(); }; });
+    if (hidden) return;
+    document.body.appendChild(L); document.body.appendChild(R);
+    document.body.insertBefore(K, document.body.firstChild);
   }
   if (document.body) show(); else document.addEventListener("DOMContentLoaded", show);
 })();
