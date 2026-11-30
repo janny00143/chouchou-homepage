@@ -4,6 +4,7 @@
  * 窄螢幕（手機／平板）：頁首一條細的新聞跑馬燈。
  * 收合鈕（–／︿）＝縮成畫面左緣的小喇叭標籤，點了再展開（周周 11/30：「×改成縮起來，萬一有人又想看呢」）；狀態記在 sessionStorage。
  * 由 imgguard.js 載入（全站產生頁都有），手寫頁可直接加 <script src="promo.js" defer>。
+ * ⚠️ 周周 11/30：「保留到12/31，除非下架或售出」——物件下架／成約當天要從 ITEMS 拿掉（patrol.cjs D13 每天檢查）。
  * ⚠️ END 過了就自動不顯示。活動結束時記得把 properties.js 的價格改回原價（排程 1/1 會提醒）。
  * 要換活動：改 END、ITEMS、TXT 就好。 */
 (function () {
@@ -13,6 +14,9 @@
     { id: "hatanodai3", img: "prop/prop-hatanodai3-1.webp", tw: "旗の台3丁目 新築", ja: "旗の台3丁目 新築戸建", cut: { tw: "降 1,500 萬", ja: "1,500万円値下げ" }, was: "1億8,980万", now: "1億7,480万" },
     { id: "yutaka4-p3", img: "prop/prop-yutaka4-p3-1.webp", tw: "豊町4丁目 part3 新築", ja: "豊町4丁目 part3 新築戸建", cut: { tw: "降 2,000 萬", ja: "2,000万円値下げ" }, was: "1億8,980万", now: "1億6,980万" }
   ];
+  // 物件專區／物件頁有載入 properties.js：已經不是在售的就不放進公告（周周 11/30：「保留到12/31，除非下架或售出」）
+  if (window.PROPERTIES && window.PROPERTIES.length) ITEMS = ITEMS.filter(function (it) { var p = window.PROPERTIES.filter(function (x) { return x.id === it.id; })[0]; return p && p.status === "在售"; });
+  if (!ITEMS.length) return;
   var LINE = "https://lin.ee/RscRWCp";
   var p = location.pathname.split("/").pop() || "index.html";
   if (/^(threads-|stats|members-admin|magazine-)/.test(p) || /\/t\//.test(location.pathname)) return;
