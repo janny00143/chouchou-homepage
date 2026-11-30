@@ -136,10 +136,12 @@ function s5() {
   sh("git fetch -q origin main");
   const log = sh(`git log origin/main --since="24 hours ago" --format="%h|%an|%ae|%s"`);
   const commits = log ? log.split("\n") : [];
-  const odd = [], del = [], touch = [];
+  const odd = [], del = [], touch = [], auto = [];
   for (const line of commits) {
     const [h, an, ae, s] = line.split("|");
-    if (!(ae === "noreply@anthropic.com" || /janny00143/i.test(ae + an))) odd.push(`${h} 由「${an}」推的：${(s || "").slice(0, 60)}`);
+    // GitHub 自己的自動排程（ward-gomi.yml 等）不算陌生人，但它動到的檔案照樣檢查（名字可以假冒，所以只放行、不跳過檢查）
+    if (an === "github-actions[bot]" && ae === "41898282+github-actions[bot]@users.noreply.github.com") auto.push(h);
+    else if (!(ae === "noreply@anthropic.com" || /janny00143/i.test(ae + an))) odd.push(`${h} 由「${an}」推的：${(s || "").slice(0, 60)}`);
     const files = sh(`git show --name-status --format= ${h}`).split("\n").filter(Boolean);
     for (const x of files) {
       const [st, f] = x.split("\t");
@@ -149,7 +151,7 @@ function s5() {
   }
   const status = odd.length ? "FAIL" : (touch.length ? "WARN" : (del.length ? "INFO" : "OK"));
   add("S5", "最近 24 小時的提交", status,
-    `${commits.length} 個提交${odd.length ? `，${odd.length} 個不是我們推的` : "，都是我（各工作階段）推的"}${del.length ? `，刪除 ${del.length} 個檔` : "，沒有刪檔"}`,
+    `${commits.length} 個提交${auto.length ? `（其中 ${auto.length} 個是 GitHub 自動排程）` : ""}${odd.length ? `，${odd.length} 個不是我們推的` : "，都是我（各工作階段）推的"}${del.length ? `，刪除 ${del.length} 個檔` : "，沒有刪檔"}`,
     odd.map(x => "⚠️ " + x).concat(touch, del.slice(0, 15), del.length > 15 ? [`…另外 ${del.length - 15} 個`] : []));
 }
 

@@ -1,4 +1,4 @@
-/* promo.js — 限時活動喇叭公告（周周 2026-11-30：「設置一個限時活動，這兩間都降價1500萬，找周周才有，放成大公告喇叭」）
+/* promo.js — 限時活動喇叭公告（周周 2026-11-30：「設置一個限時活動，這兩間都降價1500萬，找周周才有，放成大公告喇叭」；同日改：豊町4丁目降2000萬）
  * 由 imgguard.js 載入（全站產生頁都有），手寫頁可直接加 <script src="promo.js" defer>。
  * ⚠️ END 過了就自動不顯示。活動結束時記得把 properties.js 的價格改回原價（排程會提醒）。
  * 要換活動：改 END 與 ITEMS 就好。 */
@@ -7,7 +7,7 @@
   var END = "2026-12-31";                 // 活動最後一天（日本時間，含當天）
   var ITEMS = [
     { id: "hatanodai3", tw: "旗の台3丁目 新築", ja: "旗の台3丁目 新築戸建", was: "1億8,980万", now: "1億7,480万" },
-    { id: "yutaka4-p3", tw: "豊町4丁目 part3 新築", ja: "豊町4丁目 part3 新築戸建", was: "1億8,980万", now: "1億7,480万" }
+    { id: "yutaka4-p3", tw: "豊町4丁目 part3 新築", ja: "豊町4丁目 part3 新築戸建", was: "1億8,980万", now: "1億6,980万" }
   ];
   var LINE = "https://lin.ee/RscRWCp";
   var p = location.pathname.split("/").pop() || "index.html";
@@ -20,9 +20,9 @@
   var md = END.slice(5).replace("-", "/").replace(/^0/, "");
   var suf = lang === "ja" ? "-ja" : (lang === "cn" ? "-cn" : "");
   var T = {
-    tw: { h: "限時降價 1,500 萬！", s: "只有找周周才有這個價格", d: "倒數 " + days + " 天（至 " + md + "）", line: "LINE 問周周", x: "關閉" },
-    cn: { h: "限时降价 1,500 万！", s: "只有找周周才有这个价格", d: "倒数 " + days + " 天（至 " + md + "）", line: "LINE 问周周", x: "关闭" },
-    ja: { h: "期間限定 1,500万円値下げ", s: "周周経由のお問い合わせ限定価格です", d: "残り" + days + "日（" + md + "まで）", line: "LINEで問い合わせ", x: "閉じる" }
+    tw: { h: "限時降價最多 2,000 萬！", s: "只有找周周才有這個價格", d: "倒數 " + days + " 天（至 " + md + "）", line: "LINE 問周周", x: "關閉" },
+    cn: { h: "限时降价最多 2,000 万！", s: "只有找周周才有这个价格", d: "倒数 " + days + " 天（至 " + md + "）", line: "LINE 问周周", x: "关闭" },
+    ja: { h: "期間限定 最大2,000万円値下げ", s: "周周経由のお問い合わせ限定価格です", d: "残り" + days + "日（" + md + "まで）", line: "LINEで問い合わせ", x: "閉じる" }
   }[lang];
   var items = ITEMS.map(function (it) {
     var nm = lang === "ja" ? it.ja : (lang === "cn" ? it.tw.replace("新築", "新筑") : it.tw);

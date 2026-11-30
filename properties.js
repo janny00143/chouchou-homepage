@@ -3422,7 +3422,7 @@ window.PROPERTIES = [
     cat: "house",
     title: "豊町4丁目 part3 新築戸建",
     title_cn: "品川區豊町 下神明站6分 新築一戶建",
-    price: "1億7,480万円（含稅）",
+    price: "1億6,980万円（含稅）",
     location: "東京都品川區豊町4丁目11-4",
     station: "東急大井町線「下神明」站 徒步約6分／JR横須賀線・湘南新宿ライン「西大井」站 徒步約9分／東急大井町線「大井町」站 徒步約15分",
     layout: "3層戸建・LDK約24.0帖（總樓地板約160.69㎡）",
@@ -3433,7 +3433,7 @@ window.PROPERTIES = [
     right: "所有權",
     yield: "",
     photos: ["prop/prop-yutaka4-p3-1.webp", "prop/prop-yutaka4-p3-plan.webp", "prop/prop-yutaka4-p3-2.webp", "prop/prop-yutaka4-p3-3.webp", "prop/prop-yutaka4-p3-4.webp", "prop/prop-yutaka4-p3-5.webp", "prop/prop-yutaka4-p3-6.webp", "prop/prop-yutaka4-p3-7.webp", "prop/prop-yutaka4-p3-8.webp", "prop/prop-yutaka4-p3-9.webp", "prop/prop-yutaka4-p3-10.webp", "prop/prop-yutaka4-p3-11.webp", "prop/prop-yutaka4-p3-12.webp", "prop/prop-yutaka4-p3-13.webp", "prop/prop-yutaka4-p3-14.webp", "prop/prop-yutaka4-p3-15.webp", "prop/prop-yutaka4-p3-16.webp"],
-    note: "<b>📣 限時優惠：原價1億8,980万円，現降1,500万円＝1億7,480万円，只有透過周周洽詢才有這個價格（至2026年12月31日）。</b>\n■ 這間是什麼\n品川區豊町、下神明站徒步約6分的<b>新築一戶建</b>，從設計、施工到銷售都是我們公司自己來的自社物件。<b>現況已完工</b>，2026年12月上旬交屋預定，相簿都是實景照片，可以直接約看。\n■ 格局與亮點\nLDK約24.0帖，居室約6.1帖、約6.0帖。耐震等級2、Flat 35 房貸（フラット35）S 適合證明書取得預定。學區是區立豊葉の杜學園（小中一貫校）。\n■ 自社物件，問到底都可以\n房子是我們自己設計、自己蓋的，用什麼材料、工程走到哪、哪些地方還能微調，我這邊都問得到，不必經過第三家。想看現場或先抓貸款，加LINE跟我說一聲，我用中文一步一步陪你走完。"
+    note: "<b>📣 限時優惠：原價1億8,980万円，現降2,000万円＝1億6,980万円，只有透過周周洽詢才有這個價格（至2026年12月31日）。</b>\n■ 這間是什麼\n品川區豊町、下神明站徒步約6分的<b>新築一戶建</b>，從設計、施工到銷售都是我們公司自己來的自社物件。<b>現況已完工</b>，2026年12月上旬交屋預定，相簿都是實景照片，可以直接約看。\n■ 格局與亮點\nLDK約24.0帖，居室約6.1帖、約6.0帖。耐震等級2、Flat 35 房貸（フラット35）S 適合證明書取得預定。學區是區立豊葉の杜學園（小中一貫校）。\n■ 自社物件，問到底都可以\n房子是我們自己設計、自己蓋的，用什麼材料、工程走到哪、哪些地方還能微調，我這邊都問得到，不必經過第三家。想看現場或先抓貸款，加LINE跟我說一聲，我用中文一步一步陪你走完。"
   },
 
   {
