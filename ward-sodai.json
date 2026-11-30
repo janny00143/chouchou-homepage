@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-23",
+ "updated": "2026-11-30",
  "wards": [
   {
    "ward": "千代田區",
@@ -141,8 +141,8 @@
    "wardJa": "目黒区",
    "pageOk": true,
    "from": "https://www.city.meguro.tokyo.jp/recycle/kurashi/gomi/shigengomipdf.html",
-   "sodaiPage": "https://www.city.meguro.tokyo.jp/kurashi/gomi/bunbetsu/sodaigomi/index.html",
-   "sodaiTitle": "粗大ごみの出し方 | 目黒区",
+   "sodaiPage": "https://www.city.meguro.tokyo.jp/recycle/kurashi/gomi/sodaimaintenance.html",
+   "sodaiTitle": "粗大ごみインターネット受付システム保守メンテナンスのお知らせ | 目黒区",
    "phone": "03-5715-0053",
    "phoneNote": "",
    "phoneFrom": "https://www.city.meguro.tokyo.jp/recycle/kurashi/gomi/tetuzuki.html",
