@@ -20,17 +20,17 @@
     tw: { home: "首頁", prop: "物件", tool: "工具", art: "文章", line: "LINE 諮詢", sheet: "周周的免費工具", close: "關閉",
       tip: "物件地圖、買房試算、房貸計算<br>都在這裡喔",
       tools: [["pin", "物件地圖", "在地圖上看物件大概在哪", "properties.html#pmapSec"], ["target", "買房定位分析", "預算能買到哪一區、什麼房", "tokyo-home-match.html"],
-        ["calc", "房貸試算", "每個月要繳多少", "tool-loan.html"], ["chart", "東京區域行情", "23 區房價、人口一次看", "tokyo-area-guide.html"],
+        ["calc", "房貸試算", "每個月要繳多少", "tool-loan.html"], ["chart", "東京房價地圖", "各町實際成交價、近 1 年／5 年走勢", "tokyo-price-map.html"], ["chart", "東京區域行情", "23 區房價、人口一次看", "tokyo-area-guide.html"],
         ["doc", "圖面翻譯機", "日文販售圖面翻成中文", "translate.html"], ["grid", "全部工具", "稅費、匯率、投報率…", "tools.html"]] },
     cn: { home: "首页", prop: "物件", tool: "工具", art: "文章", line: "LINE 咨询", sheet: "周周的免费工具", close: "关闭",
       tip: "物件地图、买房试算、房贷计算<br>都在这里哦",
       tools: [["pin", "物件地图", "在地图上看物件大概在哪", "properties-cn.html#pmapSec"], ["target", "买房定位分析", "预算能买到哪一区、什么房", "tokyo-home-match-cn.html"],
-        ["calc", "房贷试算", "每个月要缴多少", "tool-loan-cn.html"], ["chart", "东京区域行情", "23 区房价、人口一次看", "tokyo-area-guide-cn.html"],
+        ["calc", "房贷试算", "每个月要缴多少", "tool-loan-cn.html"], ["chart", "东京房价地图", "各町实际成交价、近 1 年／5 年走势", "tokyo-price-map-cn.html"], ["chart", "东京区域行情", "23 区房价、人口一次看", "tokyo-area-guide-cn.html"],
         ["doc", "图面翻译机", "日文销售图面翻成中文", "translate-cn.html"], ["grid", "全部工具", "税费、汇率、投报率…", "tools-cn.html"]] },
     ja: { home: "ホーム", prop: "物件", tool: "ツール", art: "コラム", line: "LINE相談", sheet: "シュウの無料ツール", close: "閉じる",
       tip: "物件マップ・購入診断・ローン計算は<br>こちらからどうぞ",
       tools: [["pin", "物件マップ", "物件のおおよその場所を地図で", "properties-ja.html#pmapSec"], ["target", "住まい診断", "ご予算で狙えるエリア・物件", "tokyo-home-match-ja.html"],
-        ["calc", "ローン計算", "毎月の返済額の目安", "tool-loan-ja.html"], ["chart", "東京エリア相場", "23区の価格・人口をまとめて", "tokyo-area-guide-ja.html"],
+        ["calc", "ローン計算", "毎月の返済額の目安", "tool-loan-ja.html"], ["chart", "東京成約価格マップ", "町丁ごとの成約単価と1年／5年の推移", "tokyo-price-map-ja.html"], ["chart", "東京エリア相場", "23区の価格・人口をまとめて", "tokyo-area-guide-ja.html"],
         ["doc", "図面翻訳ツール", "販売図面を中国語に翻訳", "translate-ja.html"], ["grid", "すべてのツール", "諸費用・為替・利回り…", "tools-ja.html"]] }
   }[L];
   var P = {
@@ -50,7 +50,7 @@
   var ga = function (tab) { try { if (typeof gtag === "function") gtag("event", "tabbar_click", { tab: tab, page: f, lang: L }); } catch (e) { } };
   var cur = f === HOME ? "home"
     : /^(properties|property|prop-)/.test(f) ? "prop"
-    : /^(tool|tools|tokyo-home-match|tokyo-area-guide|translate)/.test(f) ? "tool" : "art";
+    : /^(tool|tools|tokyo-home-match|tokyo-area-guide|tokyo-price-map|translate)/.test(f) ? "tool" : "art";
   if (/^(member|feedback|about|privacy|partners|jisha|faq|service|videos|quiz|404)/.test(f)) cur = "";
 
   function init() {

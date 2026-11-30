@@ -863,7 +863,8 @@ function b7_props() {
   const norm = s => {
     let t = String(s || "");
     for (const [tw, ja] of OK.priceSynonyms) t = t.split(tw).join(ja);
-    return t.replace(/[\s　（）()]/g, "");
+    // 只比數字與「億／万」——說明文字（參考總額／参考総額、含稅／税込…）一律不算（2026-11-30 建築条件付 4 件誤報）
+    return t.replace(/[^0-9億万円,.]/g, "");
   };
   const priceDiff = [];
   for (const p of P) {

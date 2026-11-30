@@ -22,6 +22,7 @@
   if (/^(threads-|stats|members-admin|magazine-)/.test(p) || /\/t\//.test(location.pathname)) return;
   var endT = new Date(END + "T23:59:59+09:00").getTime(), nowT = Date.now();
   if (nowT > endT) return;
+  if (/^tokyo-price-map/.test(p)) document.documentElement.classList.add("cp-ticker-only");   // 房價地圖頁：左右兩塊會蓋到地圖，只留細跑馬燈
   var lang = /-ja\.html$|^ja\.html$/.test(p) || document.documentElement.lang === "ja" ? "ja" : (/-cn\.html$/.test(p) ? "cn" : "tw");
   var days = Math.max(0, Math.ceil((endT - nowT) / 86400000));
   var md = END.slice(5).replace("-", "/").replace(/^0/, "");
@@ -55,6 +56,7 @@
     ".cpside{position:fixed;top:50%;transform:translateY(-50%);width:148px;z-index:40;font-family:inherit;display:none}",
     ".cpside.l{left:10px}.cpside.r{right:10px}",
     "@media(min-width:1500px){.cpside{display:block}#cpTicker{display:none!important}}",
+    ".cp-ticker-only .cpside{display:none!important}.cp-ticker-only #cpTicker{display:flex!important}",
     ".cpbox{background:linear-gradient(180deg,#b91c1c,#7f1d1d);border:2px solid #fbbf24;border-radius:16px;box-shadow:0 10px 28px rgba(127,29,29,.35),inset 0 0 0 3px rgba(255,255,255,.08);color:#fff;text-align:center;overflow:hidden;position:relative}",
     ".cpbox:before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 20% 10%,rgba(255,255,255,.25) 0 2px,transparent 3px),radial-gradient(circle at 80% 30%,rgba(255,255,255,.2) 0 1.5px,transparent 3px),radial-gradient(circle at 30% 70%,rgba(253,230,138,.35) 0 1.5px,transparent 3px);pointer-events:none;animation:cpTw 2.4s ease-in-out infinite alternate}",
     "@keyframes cpTw{from{opacity:.4}to{opacity:1}}",
