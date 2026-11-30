@@ -1,7 +1,8 @@
 /* promo.js — 年末大放送・限定優惠（周周 2026-11-30：「設置一個限時活動，這兩間都降價1500萬，找周周才有」；
  * 同日改：豊町4丁目降2000萬；同日改版面：「公告不要這樣，我要你在左右的空白做成像遊戲/新聞的那種喇叭+跑馬燈，主題是年末大放送，限定優惠」）
  * 寬螢幕（≥1500px）：左邊＝喇叭＋直向跑馬燈、右邊＝兩張優惠物件卡，固定在畫面左右空白處，不蓋到內容。
- * 窄螢幕（手機／平板）：頁首一條細的新聞跑馬燈（可關）。
+ * 窄螢幕（手機／平板）：頁首一條細的新聞跑馬燈。
+ * 收合鈕（–／︿）＝縮成畫面左緣的小喇叭標籤，點了再展開（周周 11/30：「×改成縮起來，萬一有人又想看呢」）；狀態記在 sessionStorage。
  * 由 imgguard.js 載入（全站產生頁都有），手寫頁可直接加 <script src="promo.js" defer>。
  * ⚠️ END 過了就自動不顯示。活動結束時記得把 properties.js 的價格改回原價（排程 1/1 會提醒）。
  * 要換活動：改 END、ITEMS、TXT 就好。 */
@@ -24,10 +25,10 @@
   var cn = function (s) { return lang === "cn" ? s.replace(/萬/g, "万").replace(/實/g, "实").replace(/問/g, "问").replace(/週/g, "周").replace(/數/g, "数").replace(/這/g, "这").replace(/價/g, "价").replace(/優惠/g, "优惠").replace(/限時/g, "限时").replace(/詳情/g, "详情") : s; };
   var T = lang === "ja" ? {
     head: "年末大放送", sub: "期間限定の特別価格", only: "周周経由のお問い合わせ限定", left: "残り" + days + "日（" + md + "まで）",
-    line: "LINEで問い合わせ", more: "詳しく見る", x: "閉じる"
+    line: "LINEで問い合わせ", more: "詳しく見る", x: "小さくする", open: "年末大放送を開く"
   } : {
     head: "年末大放送", sub: cn("限定優惠・限時特價"), only: cn("只有找周周才有這個價格"), left: cn("倒數 " + days + " 天（至 " + md + "）"),
-    line: cn("LINE 問周周"), more: cn("看詳情"), x: lang === "cn" ? "关闭" : "關閉"
+    line: cn("LINE 問周周"), more: cn("看詳情"), x: lang === "cn" ? "收起来" : "收起來", open: lang === "cn" ? "展开年末大放送" : "展開年末大放送"
   };
   var nm = function (it) { return lang === "ja" ? it.ja : cn(it.tw); };
   var cut = function (it) { return lang === "ja" ? it.cut.ja : cn(it.cut.tw); };
@@ -86,7 +87,15 @@
     "#cpTicker .tr a,#cpTicker .tr span{color:#fff;text-decoration:none;margin-right:34px}#cpTicker .tr b{color:#fde68a}#cpTicker .tr em{font-style:normal;font-weight:800}",
     "@keyframes cpLeft{from{transform:translateX(0)}to{transform:translateX(-100%)}}",
     "#cpTicker .tx{flex:none;background:none;border:0;color:#fde68a;font-size:18px;padding:0 10px;cursor:pointer}",
-    "@media(prefers-reduced-motion:reduce){.cproll,#cpTicker .tr,.cpmeg,#cpTicker .tk svg,.cpcard .cc{animation:none}}"
+    /* 縮起來 */
+    ".cp-min .cpside,.cp-min #cpTicker{display:none!important}",
+    "#cpTab{display:none;position:fixed;left:0;top:42%;z-index:45;border:2px solid #fbbf24;border-left:0;border-radius:0 12px 12px 0;background:linear-gradient(180deg,#b91c1c,#7f1d1d);color:#fde68a;padding:8px 5px 10px 4px;cursor:pointer;box-shadow:0 6px 18px rgba(127,29,29,.35);font-family:inherit;font-weight:900;font-size:13px;letter-spacing:.12em}",
+    ".cp-min #cpTab{display:flex;flex-direction:column;align-items:center;gap:4px}",
+    "#cpTab svg{width:26px;height:26px;animation:cpShake 1.6s ease-in-out infinite;transform-origin:30% 60%}",
+    "#cpTab span{writing-mode:vertical-rl}",
+    "#cpTab:hover{filter:brightness(1.1)}",
+    ".cpx{font-size:20px!important;font-weight:900}",
+    "@media(prefers-reduced-motion:reduce){.cproll,#cpTicker .tr,.cpmeg,#cpTicker .tk svg,.cpcard .cc,#cpTab svg{animation:none}}"
   ].join("");
 
   function track(e) { var a = e.target.closest && e.target.closest("a"); if (a && window.gtag) gtag("event", "promo_click", { link: a.getAttribute("href") }); }
@@ -94,18 +103,18 @@
   function show() {
     if (document.getElementById("cpTicker")) return;
     var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
-    var hidden = false; try { hidden = sessionStorage.getItem("chou_promo_x") === END; } catch (e) { }
+    var hidden = false; try { hidden = sessionStorage.getItem("chou_promo_min") === END; } catch (e) { }
     var news = NEWS.join("");
 
     // 左：喇叭＋直向跑馬燈
     var L = document.createElement("aside"); L.className = "cpside l"; L.setAttribute("aria-label", T.head);
-    L.innerHTML = '<div class="cpbox"><button class="cpx" type="button" aria-label="' + T.x + '">×</button>' +
+    L.innerHTML = '<div class="cpbox"><button class="cpx" type="button" aria-label="' + T.x + '" title="' + T.x + '">–</button>' +
       '<span class="cpmeg">' + MEG + '</span><div class="cphead">' + T.head + '</div><div class="cpsub">' + T.sub + '</div>' +
       '<div class="cpwin"><div class="cproll">' + news + news + '</div></div>' +
       '<a class="cpline" href="' + LINE + '" target="_blank" rel="noopener">' + T.line + '</a></div>';
     // 右：限定優惠物件卡
     var R = document.createElement("aside"); R.className = "cpside r"; R.setAttribute("aria-label", T.sub);
-    R.innerHTML = '<div class="cpbox"><button class="cpx" type="button" aria-label="' + T.x + '">×</button>' +
+    R.innerHTML = '<div class="cpbox"><button class="cpx" type="button" aria-label="' + T.x + '" title="' + T.x + '">–</button>' +
       '<div class="cphead" style="font-size:20px;margin-top:12px">' + (lang === "ja" ? "限定価格" : cn("限定優惠")) + '</div><div class="cpdays">' + T.left + '</div>' +
       ITEMS.map(function (it) {
         return '<a class="cpcard" href="' + href(it) + '"><img src="' + it.img + '" alt="" loading="lazy" width="148" height="78">' +
@@ -115,12 +124,20 @@
       '<a class="cpline" href="' + LINE + '" target="_blank" rel="noopener">' + T.line + '</a></div>';
     // 窄螢幕：頁首新聞跑馬燈
     var K = document.createElement("div"); K.id = "cpTicker"; K.setAttribute("role", "region"); K.setAttribute("aria-label", T.head);
-    K.innerHTML = '<div class="tk">' + MEG + T.head + '</div><div class="tm"><div class="tr">' + news + '</div></div><button class="tx" type="button" aria-label="' + T.x + '">×</button>';
+    K.innerHTML = '<div class="tk">' + MEG + T.head + '</div><div class="tm"><div class="tr">' + news + '</div></div><button class="tx" type="button" aria-label="' + T.x + '" title="' + T.x + '">︿</button>';
 
-    function close() { [L, R, K].forEach(function (n) { n.remove(); }); try { sessionStorage.setItem("chou_promo_x", END); } catch (e) { } }
-    [L, R, K].forEach(function (n) { n.addEventListener("click", track); var b = n.querySelector(".cpx,.tx"); if (b) b.onclick = function (e) { e.preventDefault(); close(); }; });
-    if (hidden) return;
-    document.body.appendChild(L); document.body.appendChild(R);
+    // 縮起來的小標籤（貼在畫面左邊邊緣，點了再展開）——周周 11/30：「×改成縮起來，萬一有人又想看呢」
+    var B = document.createElement("button"); B.type = "button"; B.id = "cpTab"; B.setAttribute("aria-label", T.open);
+    B.innerHTML = MEG + '<span>' + T.head + '</span>';
+    function setMin(m) {
+      document.documentElement.classList.toggle("cp-min", m);
+      try { m ? sessionStorage.setItem("chou_promo_min", END) : sessionStorage.removeItem("chou_promo_min"); } catch (e) { }
+      if (window.gtag) gtag("event", m ? "promo_min" : "promo_open");
+    }
+    B.onclick = function () { setMin(false); };
+    [L, R, K].forEach(function (n) { n.addEventListener("click", track); var b = n.querySelector(".cpx,.tx"); if (b) b.onclick = function (e) { e.preventDefault(); setMin(true); }; });
+    if (hidden) document.documentElement.classList.add("cp-min");
+    document.body.appendChild(L); document.body.appendChild(R); document.body.appendChild(B);
     document.body.insertBefore(K, document.body.firstChild);
   }
   if (document.body) show(); else document.addEventListener("DOMContentLoaded", show);

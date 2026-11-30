@@ -2620,6 +2620,7 @@ window.PROPERTIES = [
 
   {
     id: "hatanodai3",
+    pin: 41,   /* 周周 2026-11-30 指示：年末大放送限定優惠，首頁精選物件放前 3（活動 12/31 結束後拿掉） */
     group: "jisha",
     listed: "2026-09-29",
     status: "在售",
@@ -3416,6 +3417,7 @@ window.PROPERTIES = [
 
   {
     id: "yutaka4-p3",
+    pin: 40,   /* 周周 2026-11-30 指示：年末大放送限定優惠，首頁精選物件放前 3（活動 12/31 結束後拿掉） */
     group: "jisha",
     listed: "2026-09-29",
     status: "在售",
