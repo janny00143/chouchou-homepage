@@ -2636,7 +2636,7 @@ window.PROPERTIES = [
     mgmt: "戸建，無管理費與修繕基金",
     right: "所有權",
     yield: "",
-    photos: ["prop/prop-hatanodai3-1.webp", "prop/prop-hatanodai3-plan.webp", "prop/prop-hatanodai3-2.webp", "prop/prop-hatanodai3-3.webp", "prop/prop-hatanodai3-4.webp", "prop/prop-hatanodai3-5.webp", "prop/prop-hatanodai3-6.webp", "prop/prop-hatanodai3-7.webp", "prop/prop-hatanodai3-8.webp", "prop/prop-hatanodai3-9.webp", "prop/prop-hatanodai3-10.webp", "prop/prop-hatanodai3-11.webp"],
+    photos: ["prop/prop-hatanodai3-1.webp", "prop/prop-hatanodai3-plan.webp", "prop/prop-hatanodai3-2.webp", "prop/prop-hatanodai3-3.webp", "prop/prop-hatanodai3-4.webp", "prop/prop-hatanodai3-5.webp", "prop/prop-hatanodai3-6.webp", "prop/prop-hatanodai3-7.webp", "prop/prop-hatanodai3-8.webp", "prop/prop-hatanodai3-9.webp", "prop/prop-hatanodai3-10.webp", "prop/prop-hatanodai3-11.webp", "prop/prop-hatanodai3-12.webp", "prop/prop-hatanodai3-13.webp", "prop/prop-hatanodai3-14.webp", "prop/prop-hatanodai3-15.webp"],
     note: "<b>📣 限時優惠：原價1億8,980万円，現降1,500万円＝1億7,480万円，只有透過周周洽詢才有這個價格（至2026年12月31日）。</b>\n■ 這間是什麼\n品川區旗の台、旗の台站徒步約4分的<b>新築一戶建</b>，從設計、施工到銷售都是我們公司自己來的自社物件。土地85.96㎡、總樓地板158.10㎡的3層樓建，<b>現況已完工</b>，可以即時交屋，也可以直接約看。\n■ 格局與亮點\nLDK約28.7帖，居室約10.1帖、約7.5帖、約5.9帖、約5.6帖。耐震等級2、Flat 35 房貸（フラット35）S 適合證明書取得預定。學區是區立旗台小學校、區立荏原第五中學校。\n■ 自社物件，問到底都可以\n房子是我們自己設計、自己蓋的，用什麼材料、工程走到哪、哪些地方還能微調，我這邊都問得到，不必經過第三家。想看現場或先抓貸款，加LINE跟我說一聲，我用中文一步一步陪你走完。"
   },
 
