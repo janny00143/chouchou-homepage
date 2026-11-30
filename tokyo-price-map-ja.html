@@ -46,7 +46,8 @@ header{position:sticky;top:0;z-index:600;background:#fff;border-bottom:1px solid
 .seg2 .lab{font-size:12.5px;color:var(--mut);padding:0 4px 0 8px;align-self:center}
 #pmLvl{font-size:12.5px;color:var(--mut);margin-left:auto}
 #pmMap{height:calc(100vh - 108px);min-height:460px;background:#e5e7eb}
-@media(max-width:760px){#pmBar{top:49px}#pmBar h1{display:none}#pmLvl{display:none}#pmMap{height:calc(100vh - 170px)}.hn .hs{display:none}}
+#pmBar .pmag{display:none;font-size:13px;font-weight:700;color:var(--navy);margin-left:auto}
+@media(max-width:760px){#pmBar .pmag{display:inline;order:1}#pmBar .seg2{order:2}#pmBar{top:49px}#pmBar h1{display:none}#pmLvl{display:none}#pmMap{height:calc(100vh - 170px)}.hn .hs{display:none}}
 /* 卡片（區・町） */
 .pmci{background:none;border:0}
 #pmToast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#1f2937;color:#fff;font-size:14px;padding:10px 16px;border-radius:12px;z-index:2000;transition:.25s;max-width:90vw}#pmToast.on{opacity:1;transform:translate(-50%,0)}
@@ -129,13 +130,13 @@ body.pm-det{overflow:hidden}
 </style>
 <body>
 <header><div class="hb"><a class="logo" href="ja.html"><img src="logo-mark.webp" alt="" width="420" height="501"><span>周周・日本の不動産</span></a>
-<nav class="hn"><a class="hs" href="ja.html">← トップへ</a><a href="properties-ja.html">物件一覧</a><a class="hs" href="tools-ja.html">ツール</a><a class="ln" href="https://lin.ee/RscRWCp" target="_blank" rel="noopener">LINEで相談</a></nav></div></header>
+<nav class="hn"><a class="hs" href="ja.html">← トップへ</a><a href="properties-ja.html">物件一覧</a><a class="hs" href="tokyo-area-guide-ja.html">エリア相場</a><a class="hs" href="tools-ja.html">ツール</a><a class="ln" href="https://lin.ee/RscRWCp" target="_blank" rel="noopener">LINEで相談</a></nav></div></header>
 <div id="pmBar"><h1>東京価格マップ</h1>
 <select id="pmWard" aria-label="区を選択"></select>
 <input id="pmQ" list="pmQl" type="search" placeholder="町名・区名で検索（例：自由が丘、中目黒、港区）" aria-label="町名・区名で検索（例：自由が丘、中目黒、港区）"><datalist id="pmQl"></datalist>
 <div class="seg2"><button type="button" data-t="ms" class="on">中古マンション</button><button type="button" data-t="house">戸建</button><button type="button" data-t="land">土地</button></div>
 <div class="seg2"><span class="lab">平均</span><button type="button" data-win="y1" class="on">直近1年</button><button type="button" data-win="y5">5年</button></div>
-<span id="pmLvl"></span></div>
+<span id="pmLvl"></span><a class="pmag" href="tokyo-area-guide-ja.html">エリア相場 ›</a></div>
 <div id="pmMap" role="region" aria-label="東京価格マップ"><noscript><p style="padding:20px">23区・町ごとの成約坪単価を地図で。カードを押すと推移と成約事例をご覧いただけます。</p></noscript></div>
 <div id="pmDet" aria-live="polite"></div>
 <article class="seo"><p><b>23区・町ごとの成約坪単価を地図で。カードを押すと推移と成約事例をご覧いただけます。</b></p><h2>東京価格マップの見方</h2>

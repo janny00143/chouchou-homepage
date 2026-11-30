@@ -46,7 +46,8 @@ header{position:sticky;top:0;z-index:600;background:#fff;border-bottom:1px solid
 .seg2 .lab{font-size:12.5px;color:var(--mut);padding:0 4px 0 8px;align-self:center}
 #pmLvl{font-size:12.5px;color:var(--mut);margin-left:auto}
 #pmMap{height:calc(100vh - 108px);min-height:460px;background:#e5e7eb}
-@media(max-width:760px){#pmBar{top:49px}#pmBar h1{display:none}#pmLvl{display:none}#pmMap{height:calc(100vh - 170px)}.hn .hs{display:none}}
+#pmBar .pmag{display:none;font-size:13px;font-weight:700;color:var(--navy);margin-left:auto}
+@media(max-width:760px){#pmBar .pmag{display:inline;order:1}#pmBar .seg2{order:2}#pmBar{top:49px}#pmBar h1{display:none}#pmLvl{display:none}#pmMap{height:calc(100vh - 170px)}.hn .hs{display:none}}
 /* 卡片（區・町） */
 .pmci{background:none;border:0}
 #pmToast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#1f2937;color:#fff;font-size:14px;padding:10px 16px;border-radius:12px;z-index:2000;transition:.25s;max-width:90vw}#pmToast.on{opacity:1;transform:translate(-50%,0)}
@@ -129,13 +130,13 @@ body.pm-det{overflow:hidden}
 </style>
 <body>
 <header><div class="hb"><a class="logo" href="index.html"><img src="logo-mark.webp" alt="" width="420" height="501"><span>周周・日本房仲</span></a>
-<nav class="hn"><a class="hs" href="index.html">← 回首頁</a><a href="properties.html">物件專區</a><a class="hs" href="tools.html">工具</a><a class="ln" href="https://lin.ee/RscRWCp" target="_blank" rel="noopener">加 LINE 諮詢</a></nav></div></header>
+<nav class="hn"><a class="hs" href="index.html">← 回首頁</a><a href="properties.html">物件專區</a><a class="hs" href="tokyo-area-guide.html">區域行情</a><a class="hs" href="tools.html">工具</a><a class="ln" href="https://lin.ee/RscRWCp" target="_blank" rel="noopener">加 LINE 諮詢</a></nav></div></header>
 <div id="pmBar"><h1>東京房價地圖</h1>
 <select id="pmWard" aria-label="選擇區"></select>
 <input id="pmQ" list="pmQl" type="search" placeholder="輸入町名或區名（例：自由が丘、中目黒、港區）" aria-label="輸入町名或區名（例：自由が丘、中目黒、港區）"><datalist id="pmQl"></datalist>
 <div class="seg2"><button type="button" data-t="ms" class="on">中古公寓</button><button type="button" data-t="house">戶建</button><button type="button" data-t="land">土地</button></div>
 <div class="seg2"><span class="lab">均價</span><button type="button" data-win="y1" class="on">近 1 年</button><button type="button" data-win="y5">5 年</button></div>
-<span id="pmLvl"></span></div>
+<span id="pmLvl"></span><a class="pmag" href="tokyo-area-guide.html">區域行情 ›</a></div>
 <div id="pmMap" role="region" aria-label="東京房價地圖"><noscript><p style="padding:20px">23 區・各町的實際成交坪單價，放大地圖一路看到町，點進去看走勢和成交明細。</p></noscript></div>
 <div id="pmDet" aria-live="polite"></div>
 <article class="seo"><p><b>23 區・各町的實際成交坪單價，放大地圖一路看到町，點進去看走勢和成交明細。</b></p><h2>怎麼看這張東京房價地圖？</h2>

@@ -82,7 +82,7 @@ L = {
    title="東京房價地圖｜23 區・各町實際成交坪單價與走勢｜周周・日本房仲",
    desc="東京 23 區房價地圖：用國土交通省的實際成交資料，看每一區、每一個町的公寓・戶建・土地坪單價（萬円/坪）、近 1 年漲跌與 5 年走勢，點進去看成交明細、房貸試算，地圖上還有周周在賣的物件。",
    h1="東京房價地圖", lead="23 區・各町的實際成交坪單價，放大地圖一路看到町，點進去看走勢和成交明細。",
-   home="← 回首頁", props="物件專區", tools="工具", line="加 LINE 諮詢",
+   home="← 回首頁", props="物件專區", area="區域行情", tools="工具", line="加 LINE 諮詢",
    ward="選擇區", search="輸入町名或區名（例：自由が丘、中目黒、港區）", types=("中古公寓", "戶建", "土地"), win=("近 1 年", "5 年"), avg="均價",
    hint="點卡片看走勢・成交明細",
    seo="""<h2>怎麼看這張東京房價地圖？</h2>
@@ -97,7 +97,7 @@ L = {
    title="東京価格マップ｜23区・町ごとの成約坪単価と推移｜周周・日本の不動産",
    desc="東京23区の価格マップ。国土交通省の成約価格データをもとに、区・町ごとの中古マンション・戸建・土地の坪単価（万円/坪）、前年比、5年推移を表示。成約事例やローン試算、周周の紹介物件もご覧いただけます。",
    h1="東京価格マップ", lead="23区・町ごとの成約坪単価を地図で。カードを押すと推移と成約事例をご覧いただけます。",
-   home="← トップへ", props="物件一覧", tools="ツール", line="LINEで相談",
+   home="← トップへ", props="物件一覧", area="エリア相場", tools="ツール", line="LINEで相談",
    ward="区を選択", search="町名・区名で検索（例：自由が丘、中目黒、港区）", types=("中古マンション", "戸建", "土地"), win=("直近1年", "5年"), avg="平均",
    hint="カードを押すと推移・成約事例",
    seo="""<h2>東京価格マップの見方</h2>
@@ -126,7 +126,8 @@ header{position:sticky;top:0;z-index:600;background:#fff;border-bottom:1px solid
 .seg2 .lab{font-size:12.5px;color:var(--mut);padding:0 4px 0 8px;align-self:center}
 #pmLvl{font-size:12.5px;color:var(--mut);margin-left:auto}
 #pmMap{height:calc(100vh - 108px);min-height:460px;background:#e5e7eb}
-@media(max-width:760px){#pmBar{top:49px}#pmBar h1{display:none}#pmLvl{display:none}#pmMap{height:calc(100vh - 170px)}.hn .hs{display:none}}
+#pmBar .pmag{display:none;font-size:13px;font-weight:700;color:var(--navy);margin-left:auto}
+@media(max-width:760px){#pmBar .pmag{display:inline;order:1}#pmBar .seg2{order:2}#pmBar{top:49px}#pmBar h1{display:none}#pmLvl{display:none}#pmMap{height:calc(100vh - 170px)}.hn .hs{display:none}}
 /* 卡片（區・町） */
 .pmci{background:none;border:0}
 #pmToast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#1f2937;color:#fff;font-size:14px;padding:10px 16px;border-radius:12px;z-index:2000;transition:.25s;max-width:90vw}#pmToast.on{opacity:1;transform:translate(-50%,0)}
@@ -248,13 +249,13 @@ def page(k):
 <style>{css}</style>
 <body>
 <header><div class="hb"><a class="logo" href="{"ja" if k=="ja" else "index"}.html"><img src="logo-mark.webp" alt="" width="420" height="501"><span>{"周周・日本の不動産" if k=="ja" else "周周・日本房仲"}</span></a>
-<nav class="hn"><a class="hs" href="{"ja" if k=="ja" else "index"}.html">{c["home"]}</a><a href="properties{suf}.html">{c["props"]}</a><a class="hs" href="tools{suf}.html">{c["tools"]}</a><a class="ln" href="https://lin.ee/RscRWCp" target="_blank" rel="noopener">{c["line"]}</a></nav></div></header>
+<nav class="hn"><a class="hs" href="{"ja" if k=="ja" else "index"}.html">{c["home"]}</a><a href="properties{suf}.html">{c["props"]}</a><a class="hs" href="tokyo-area-guide{suf}.html">{c["area"]}</a><a class="hs" href="tools{suf}.html">{c["tools"]}</a><a class="ln" href="https://lin.ee/RscRWCp" target="_blank" rel="noopener">{c["line"]}</a></nav></div></header>
 <div id="pmBar"><h1>{c["h1"]}</h1>
 <select id="pmWard" aria-label="{c["ward"]}"></select>
 <input id="pmQ" list="pmQl" type="search" placeholder="{c["search"]}" aria-label="{c["search"]}"><datalist id="pmQl"></datalist>
 <div class="seg2">{ty}</div>
 <div class="seg2"><span class="lab">{c["avg"]}</span><button type="button" data-win="y1" class="on">{c["win"][0]}</button><button type="button" data-win="y5">{c["win"][1]}</button></div>
-<span id="pmLvl"></span></div>
+<span id="pmLvl"></span><a class="pmag" href="tokyo-area-guide{suf}.html">{c["area"]} ›</a></div>
 <div id="pmMap" role="region" aria-label="{c["h1"]}"><noscript><p style="padding:20px">{c["lead"]}</p></noscript></div>
 <div id="pmDet" aria-live="polite"></div>
 <article class="seo"><p><b>{c["lead"]}</b></p>{c["seo"]}</article>
