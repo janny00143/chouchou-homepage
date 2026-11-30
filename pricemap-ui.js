@@ -61,6 +61,11 @@
 
   /* 周周 11/30：「你不覺得很亂嗎」→ 底圖淡化成灰階、路線變細變淡、車站名只在很近才出現；
      物件先擺（同一帶的合併成「3 件」），町卡片避開物件與彼此，擠不下的就先不顯示，放大自然會出來。 */
+  function toast(t) {
+    var el = document.getElementById("pmToast");
+    if (!el) { el = document.createElement("div"); el.id = "pmToast"; document.body.appendChild(el); }
+    el.textContent = t; el.className = "on"; clearTimeout(el._t); el._t = setTimeout(function () { el.className = ""; }, 4500);
+  }
   function hit(a, list) { return list.some(function (q) { return a.x1 < q.x2 && a.x2 > q.x1 && a.y1 < q.y2 && a.y2 > q.y1; }); }
   function draw() {
     cardLayer.clearLayers(); propLayer.clearLayers(); if (stLayer) stLayer.clearLayers();
@@ -230,12 +235,12 @@
     }).join("") + '</div>' : '<p class="mut">' + esc(T.noProps) + '</p>') + '<a class="more" href="properties' + SUF + '.html">' + esc(T.allProps) + '</a></section>');
     // 快速問問題
     h.push('<section><h3>' + esc(T.askTitle) + '</h3><div class="ask">' + T.asks.map(function (q) {
-      var msg = T.askMsg(nm, q); return '<a target="_blank" rel="noopener" data-q="' + esc(q) + '" href="https://line.me/R/oaMessage/' + LINE_ID + '/?' + encodeURIComponent(msg) + '">' + esc(q) + ' ›</a>';
+      var msg = T.askMsg(nm, q); return '<a target="_blank" rel="noopener" data-q="' + esc(q) + '" data-m="' + esc(msg) + '" href="https://line.me/R/oaMessage/' + LINE_ID + '/?' + encodeURIComponent(msg) + '">' + esc(q) + ' ›</a>';
     }).join("") + '</div></section>');
     h.push('<p class="src">' + T.srcLong(D) + '</p></div>');
     // 右欄：周周名片
     h.push('<aside class="dside"><div class="card"><img src="logo-mark.webp" alt="" width="64" height="64"><b>' + esc(T.agentName) + '</b><p>' + esc(T.agentDesc) + '</p>' +
-      '<a class="ln" target="_blank" rel="noopener" href="https://line.me/R/oaMessage/' + LINE_ID + '/?' + encodeURIComponent(T.askMsg(nm, T.askDefault)) + '">' + esc(T.lineBtn) + '</a>' +
+      '<a class="ln" target="_blank" rel="noopener" data-m="' + esc(T.askMsg(nm, T.askDefault)) + '" href="https://line.me/R/oaMessage/' + LINE_ID + '/?' + encodeURIComponent(T.askMsg(nm, T.askDefault)) + '">' + esc(T.lineBtn) + '</a>' +
       '<a class="sub" href="tokyo-home-match' + SUF + '.html">' + esc(T.matchBtn) + '</a></div></aside></div>');
     var det = $("pmDet"); det.innerHTML = h.join("");
     det.querySelector(".x").onclick = close;
@@ -243,7 +248,16 @@
     det.querySelectorAll("[data-b]").forEach(function (b) { b.onclick = function () { st.band = +b.getAttribute("data-b"); render(); draw(); }; });
     det.querySelectorAll("[data-d]").forEach(function (a) { a.onclick = function (e) { e.preventDefault(); var x = w.d.filter(function (y) { return y.name === a.getAttribute("data-d"); })[0]; if (x) { map.setView(x.ll, 15); open(w, x); } }; });
     var bw = det.querySelector("[data-w]"); if (bw) bw.onclick = function (e) { e.preventDefault(); open(w, null); };
-    det.querySelectorAll(".ask a,.ln").forEach(function (a) { a.addEventListener("click", function () { track("pricemap_ask", { q: a.getAttribute("data-q") || "line", town: nm }); }); });
+    det.querySelectorAll(".ask a,.ln").forEach(function (a) { a.addEventListener("click", function (e) {
+      track("pricemap_ask", { q: a.getAttribute("data-q") || "line", town: nm });
+      // 電腦上 line.me/R/oaMessage 打不開（會跳到 LINE 官網首頁）→ 先把問題複製起來，再開加好友頁（周周 11/30 回報）
+      if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) return;
+      e.preventDefault();
+      var m = a.getAttribute("data-m") || "";
+      try { navigator.clipboard && navigator.clipboard.writeText(m); } catch (x) { }
+      toast(T.copiedAsk);
+      window.open("https://lin.ee/RscRWCp", "_blank", "noopener");
+    }); });
     // 小地圖
     if (c && window.L) { setTimeout(function () { var mm = L.map("pmMini", { zoomControl: false, attributionControl: false, dragging: false, scrollWheelZoom: false }).setView(c, d ? 15 : 13); L.tileLayer("https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png").addTo(mm); L.circle(c, { radius: d ? 350 : 1600, color: "#e11d48", weight: 2, fillOpacity: .08 }).addTo(mm); NP.forEach(function (p) { L.circleMarker(PGEO[p.id], { radius: 6, color: "#fff", weight: 2, fillColor: "#e11d48", fillOpacity: 1 }).addTo(mm); }); }, 30); }
     // 房貸
