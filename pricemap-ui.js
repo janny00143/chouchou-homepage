@@ -37,8 +37,8 @@
   function init() {
     var mob = innerWidth < 760;
     map = L.map("pmMap", { zoomControl: false, zoomSnap: .5, minZoom: 10, maxZoom: 18 }).setView(mob ? [35.69, 139.73] : [35.685, 139.71], mob ? 10.5 : 11);
-    L.control.zoom({ position: "topright" }).addTo(map);
-    L.tileLayer("https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png", { maxZoom: 18, attribution: '<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">地理院タイル</a> ｜ ' + esc(T.srcShort) }).addTo(map);
+    L.control.zoom({ position: "topright" }).addTo(map); window.PM_MAP = map;
+    L.tileLayer("https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png", { maxZoom: 18, className: "pmtile", attribution: '<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">地理院タイル</a> ｜ ' + esc(T.srcShort) }).addTo(map);
     if (window.TOKYO23_GEO) {
       wardLayer = L.geoJSON(window.TOKYO23_GEO, {
         style: function () { return { color: "#64748b", weight: 1.4, opacity: .7, fillOpacity: 0 }; },
@@ -48,7 +48,7 @@
     // 鐵道路線（周周 11/30：「她甚至連捷運線都畫了」）——rail.js，車站跟車站之間連線的示意圖
     if (window.PM_RAIL) {
       map.createPane("rail"); map.getPane("rail").style.zIndex = 380;
-      window.PM_RAIL.lines.forEach(function (l) { L.polyline(l.p, { pane: "rail", color: l.c, weight: 3.5, opacity: .8, interactive: false }).addTo(map); });
+      window.PM_RAIL.lines.forEach(function (l) { L.polyline(l.p, { pane: "rail", color: l.c, weight: 2.5, opacity: .55, interactive: false }).addTo(map); });
     }
     stLayer = L.layerGroup().addTo(map);
     cardLayer = L.layerGroup().addTo(map); propLayer = L.layerGroup().addTo(map);
@@ -59,58 +59,74 @@
     if (w) { var W = D.wards.filter(function (x) { return String(x.code) === w; })[0]; if (W) { var DD = d && W.d.filter(function (x) { return x.name === d; })[0]; open(W, DD); } }
   }
 
+  /* 周周 11/30：「你不覺得很亂嗎」→ 底圖淡化成灰階、路線變細變淡、車站名只在很近才出現；
+     物件先擺（同一帶的合併成「3 件」），町卡片避開物件與彼此，擠不下的就先不顯示，放大自然會出來。 */
+  function hit(a, list) { return list.some(function (q) { return a.x1 < q.x2 && a.x2 > q.x1 && a.y1 < q.y2 && a.y2 > q.y1; }); }
   function draw() {
     cardLayer.clearLayers(); propLayer.clearLayers(); if (stLayer) stLayer.clearLayers();
-    var z = map.getZoom(), list = [];
-    if (window.PM_RAIL && z >= 13) {
+    var z = map.getZoom(), list = [], boxes = [];
+    if (window.PM_RAIL && z >= 14) {
       var SB = map.getBounds();
       window.PM_RAIL.st.forEach(function (x) {
         if (!SB.contains(x.ll)) return;
-        var nm = x.n[LANG] || x.n.ja;
-        var cm = L.circleMarker(x.ll, { pane: "rail", radius: z >= 15 ? 5 : 4, color: x.c[0], weight: 2.5, fillColor: "#fff", fillOpacity: 1, interactive: false });
-        if (z >= 14) cm.bindTooltip(nm, { permanent: true, direction: "bottom", offset: [0, 4], className: "pmst" });
+        var cm = L.circleMarker(x.ll, { pane: "rail", radius: 3, color: x.c[0], weight: 2, opacity: .8, fillColor: "#fff", fillOpacity: 1, interactive: false });
+        if (z >= 16) cm.bindTooltip(x.n[LANG] || x.n.ja, { permanent: true, direction: "bottom", offset: [0, 3], className: "pmst" });
         stLayer.addLayer(cm);
       });
     }
+    if (z >= 13) boxes = drawProps();
     if (z <= 12) D.wards.forEach(function (w) { if (w.ll && val(w) != null) list.push({ w: w, ll: w.ll, n: 1e6, lvl: "w" }); });
     else D.wards.forEach(function (w) { w.d.forEach(function (d) { if (val(d) != null && cnt(d) >= (z >= 15 ? 1 : 2)) list.push({ w: w, d: d, ll: d.ll, n: cnt(d), lvl: "d" }); }); });
     var vals = list.map(function (x) { return val(x.d || x.w); }).sort(function (a, b) { return a - b; });
     var B = map.getBounds().pad(.15);
     list = list.filter(function (x) { return B.contains(x.ll); }).sort(function (a, b) { return b.n - a.n; });
-    var placed = [], W = 118, H = 46;
     list.forEach(function (x) {
-      var p = map.latLngToContainerPoint(x.ll);
-      if (x.lvl === "d" && placed.some(function (q) { return Math.abs(q.x - p.x) < W && Math.abs(q.y - p.y) < H; })) return;
-      placed.push(p);
       var o = x.d || x.w, v = val(o), c = chg(o), sel = st.sel && st.sel.o === o;
-      var nm = x.d ? x.d.name : wardName(x.w);
-      var html = '<div class="pmc' + (sel ? " on" : "") + (x.lvl === "w" && z <= 11 ? " sm" : "") + '" style="--c:' + col(scale(v, vals)) + '"><b>' + esc(nm) + '</b><span>' + f2(v) + '<small>' + esc(T.unit) + '</small></span>' +
-        (c != null && Math.abs(c) >= .1 ? '<i class="' + (c >= 0 ? "up" : "dn") + '">' + (c >= 0 ? "+" : "") + f2(c) + '%</i>' : "") + '</div>';
-      var m = L.marker(x.ll, { icon: L.divIcon({ className: "pmci", html: html, iconSize: null, iconAnchor: [0, 0] }), riseOnHover: true, keyboard: true, title: nm });
+      var nm = x.d ? x.d.name : wardName(x.w), sm = x.lvl === "w" && z <= 11;
+      if (x.lvl === "d") {
+        var p = map.latLngToContainerPoint(x.ll), wd = Math.max(nm.length * 13 + 18, 112) / 2;
+        var bx = { x1: p.x - wd, x2: p.x + wd, y1: p.y - 52, y2: p.y + 2 };
+        if (!sel && hit(bx, boxes)) return;
+        boxes.push(bx);
+      }
+      var html = '<div class="pmc' + (sel ? " on" : "") + (sm ? " sm" : "") + '" style="--c:' + col(scale(v, vals)) + '"><b>' + esc(nm) + '</b><span>' + f2(v) + '<small>' + esc(T.unit) + '</small>' +
+        (c != null && Math.abs(c) >= .1 ? '<i class="' + (c >= 0 ? "up" : "dn") + '">' + (c >= 0 ? "+" : "") + f2(c) + '%</i>' : "") + '</span></div>';
+      var m = L.marker(x.ll, { icon: L.divIcon({ className: "pmci", html: html, iconSize: null, iconAnchor: [0, 0] }), riseOnHover: true, keyboard: true, title: nm, zIndexOffset: sel ? 900 : 0 });
       m.on("click", function () { if (x.lvl === "w") { if (GEO[x.w.code]) map.flyToBounds(GEO[x.w.code].getBounds(), { padding: [20, 20], duration: .6 }); open(x.w, null); } else open(x.w, x.d); });
       cardLayer.addLayer(m);
     });
-    if (z >= 13) drawProps();
     $("pmLvl").textContent = z <= 12 ? T.lvlWard : T.lvlTown;
   }
 
-  /* ── 周周的物件（大樓圖示＋價格） ── */
+  /* ── 周周的物件（大樓圖示＋價格；靠太近的合併成「N 件」） ── */
   var PGEO = null;
   function props() { return P.filter(function (p) { return p.status === "在售" && PGEO && PGEO[p.id]; }); }
   function ptxt(p, k) { var j = PJ[p.id] || {}; return LANG === "ja" && j[k] ? j[k] : p[k]; }
-  function priceShort(p) { var s = String(ptxt(p, "price") || "").split("\n").pop(); var m = s.match(/(\d+億)?([\d,]+万)?/); return m && m[0] ? m[0] + T.yen : ""; }
+  function priceShort(p) { var s = String(ptxt(p, "price") || "").split("\n").pop(); var m = s.match(/(\d+億)?([\d,]+万)?/); return m && m[0] ? m[0] : ""; }
   function icon(p) { return p.cat === "land" ? "▦" : (p.cat === "house" ? "⌂" : "▥"); }
   function drawProps() {
-    var B = map.getBounds();
-    props().forEach(function (p, i) {
+    var B = map.getBounds(), groups = [], boxes = [], far = map.getZoom() < 14, RX = far ? 150 : 70, RY = far ? 90 : 30;
+    props().forEach(function (p) {
       var ll = PGEO[p.id]; if (!B.contains(ll)) return;
-      var j = (i % 5 - 2) * 0.00012;            // 同丁目的物件稍微錯開
-      var html = '<div class="pmb"><span class="bi">' + icon(p) + '</span><em>' + esc(priceShort(p)) + '</em></div>';
-      var m = L.marker([ll[0] + j, ll[1] - j], { icon: L.divIcon({ className: "pmbi", html: html, iconSize: null, iconAnchor: [0, 0] }), zIndexOffset: 500, title: ptxt(p, "title") });
-      m.bindPopup(propCard(p), { maxWidth: 280, className: "pmpop" });
-      m.on("popupopen", function () { track("pricemap_prop", { id: p.id }); });
-      propLayer.addLayer(m);
+      var pt = map.latLngToContainerPoint(ll);
+      var g = groups.filter(function (g) { return Math.abs(g.pt.x - pt.x) < RX && Math.abs(g.pt.y - pt.y) < RY; })[0];
+      if (g) g.ps.push(p); else groups.push({ pt: pt, ll: ll, ps: [p] });
     });
+    groups.forEach(function (g) {
+      var one = g.ps.length === 1, p = g.ps[0];
+      var html = '<div class="pmb' + (one ? "" : " multi") + '"><span class="bi">' + (one ? icon(p) : g.ps.length) + '</span>' + ((one ? priceShort(p) : !far) ? '<em>' + esc(one ? priceShort(p) : T.pinN(g.ps.length)) + '</em>' : '') + '</div>';
+      var m = L.marker(g.ll, { icon: L.divIcon({ className: "pmbi", html: html, iconSize: null, iconAnchor: [0, 0] }), zIndexOffset: 800, title: one ? ptxt(p, "title") : "" });
+      m.bindPopup(one ? propCard(p) : '<div class="pmlist">' + g.ps.map(propRow).join("") + '</div>', { maxWidth: 290, className: "pmpop" });
+      m.on("popupopen", function () { track("pricemap_prop", { id: g.ps.map(function (x) { return x.id; }).join(",") }); });
+      propLayer.addLayer(m);
+      var hw = one || !far ? 50 : 16; boxes.push({ x1: g.pt.x - hw, x2: g.pt.x + hw, y1: g.pt.y - 30, y2: g.pt.y + 4 });
+    });
+    return boxes;
+  }
+  function propRow(p) {
+    var ph = (p.photos || [])[0];
+    return '<a class="pr" href="prop-' + p.id + SUF + '.html">' + (ph ? '<img src="' + esc(ph) + '" alt="" loading="lazy">' : '<span class="ph"></span>') +
+      '<span><b>' + esc(ptxt(p, "title")) + '</b><em>' + esc(String(ptxt(p, "price") || "").split("\n").pop()) + '</em></span></a>';
   }
   function propCard(p) {
     var ph = (p.photos || [])[0], ty = T.cat[p.cat] || T.cat.mansion;
