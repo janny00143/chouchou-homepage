@@ -16,6 +16,22 @@
   var sfx = L === "ja" ? "-ja" : (L === "cn" ? "-cn" : "");
   var HOME = L === "ja" ? "ja.html" : (L === "cn" ? "index-cn.html" : "index.html");
   var LINE = "https://lin.ee/RscRWCp";
+  /* 電腦上點「預填訊息」的 LINE 連結（line.me/R/oaMessage/…）會被 LINE 導到官網首頁（周周 2026-11-30 回報）。
+     全站保險：電腦上點到這種連結 → 把訊息複製起來、提示一行、改開加好友頁。手機照舊直接開 LINE。
+     自己已經處理過的（propline／房價地圖等會 preventDefault）不重複處理。 */
+  if (!/Android|iPhone|iPad|iPod/i.test(navigator.userAgent || "")) document.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest && e.target.closest('a[href*="line.me/R/oaMessage"]');
+    if (!a || e.defaultPrevented) return;
+    e.preventDefault();
+    var msg = ""; try { msg = decodeURIComponent((a.getAttribute("href").split("/?")[1] || "")); } catch (x) { }
+    try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(msg); } catch (x) { }
+    var t = document.getElementById("chouLineToast");
+    if (!t) { t = document.createElement("div"); t.id = "chouLineToast"; t.style.cssText = "position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#1f2937;color:#fff;font-size:14px;line-height:1.5;padding:10px 16px;border-radius:12px;z-index:3000;max-width:90vw;box-shadow:0 6px 20px rgba(0,0,0,.25);transition:opacity .25s"; document.body.appendChild(t); }
+    t.textContent = { tw: "訊息已經複製好了！LINE 開啟後，貼上傳給周周就可以了。", cn: "消息已经复制好了！LINE 打开后，粘贴发给周周就可以了。", ja: "メッセージをコピーしました。LINEが開きますので、貼り付けて送信してください。" }[L];
+    t.style.opacity = "1"; clearTimeout(t._h); t._h = setTimeout(function () { t.style.opacity = "0"; }, 4500);
+    try { if (typeof gtag === "function") gtag("event", "line_desktop_fallback", { page: f }); } catch (x) { }
+    window.open(LINE, "_blank", "noopener");
+  });
   var T = {
     tw: { home: "首頁", prop: "物件", tool: "工具", art: "文章", line: "LINE 諮詢", sheet: "周周的免費工具", close: "關閉",
       tip: "物件地圖、買房試算、房貸計算<br>都在這裡喔",
