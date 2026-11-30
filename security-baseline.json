@@ -5,6 +5,7 @@
   ],
   "scriptHosts": [
     "api.qrserver.com",
+    "cdnjs.cloudflare.com",
     "i.ytimg.com",
     "maps.google.com",
     "www.googletagmanager.com",

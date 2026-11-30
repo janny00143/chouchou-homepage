@@ -696,6 +696,9 @@ function pageRentTW() {
 <h2 class="ah">租屋也是買房的第一步</h2>
 <p>很多客人是先租、住一段時間，熟悉了區域與生活圈之後才決定買。如果你也在想這件事，可以看<a href="rent-or-buy-japan.html">在日本該租還是該買</a>；租屋時想避開的格局，<a href="japan-bath-toilet-separate.html">浴室廁所分開</a>那篇也寫了很多看房時的細節。</p>
 
+<h2 class="ah">周周手上的租屋物件</h2>
+<p>目前招租中的物件放在<a href="properties.html?cat=rent">物件專區的「租屋」分頁</a>，有新築、車站附近、家具家電附的房間，每間都列了月租、管理費、押金禮金和其他費用。在 SUUMO 等其他網站看到的租屋，也可以把網址傳給我，我幫你問。</p>
+
 <h2 class="ah">常見問題</h2>
 ${FAQ_RENT.map(q => `<div class="faq"><p style="font-weight:800;margin-bottom:6px">${q[0]}</p><p style="margin:0;color:var(--mut)">${q[1]}</p></div>`).join("\n")}
 

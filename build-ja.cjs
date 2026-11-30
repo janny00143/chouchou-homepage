@@ -777,6 +777,9 @@ function pageRentJa() {
 <h2 class="ah">オーナー様・管理会社様へ</h2>
 <p>外国籍の方の入居をご検討の際は、ぜひご相談ください。ご契約前に、ごみの出し方や騒音、契約上の禁止事項、更新・解約の手続きを中国語でご説明し、ご理解いただいたうえでお申込みいただいております。ご入居後のご連絡窓口としても対応いたします。</p>
 
+<h2 class="ah">掲載中の賃貸物件</h2>
+<p>現在募集中のお部屋は<a href="properties-ja.html?cat=rent">物件一覧の「賃貸」タブ</a>に掲載しております。新築・駅近・家具家電付きなど、賃料・管理費・敷金礼金・その他費用まで明記しています。他のサイトで見つけたお部屋も、URLをお送りいただければ確認いたします。</p>
+
 <h2 class="ah">よくあるご質問</h2>
 ${FAQ_RENT_JA.map(q => `<div class="faq"><p style="font-weight:800;margin-bottom:6px">${q[0]}</p><p style="margin:0;color:var(--mut)">${q[1]}</p></div>`).join("\n")}
 
