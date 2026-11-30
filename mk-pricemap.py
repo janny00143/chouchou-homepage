@@ -22,7 +22,7 @@ bandAll:"全部面積", bands:["40㎡以下","40–60㎡","60–80㎡","80㎡以
 noData:"這個類型在這一帶近 5 年的成交太少，還算不出行情。", loading:"讀取中…", loadFail:"資料讀取失敗，請重新整理再試一次。",
 k1:"近 1 年成交均價", k2:"5 年平均", k3:"5 年最高", k4:"5 年最低", yoy:"比前一年", vs5:"比 5 年前",
 twdFmt:function(v){return "約 "+v+" 萬台幣/坪";}, twdMonth:function(v){return v+" 台幣";},
-n1:function(n){return "近 1 年成交 "+n+" 筆";}, n5:function(n){return "5 年共 "+n+" 筆";}, nProps:function(n){return "周周在附近的物件 "+n+" 件";}, pinN:function(n){return n+" 件物件";}, copiedAsk:"問題已經複製好了！LINE 開啟後，貼上傳給周周就可以了。",
+n1:function(n){return "近 1 年成交 "+n+" 筆";}, n5:function(n){return "5 年共 "+n+" 筆";}, nProps:function(n){return "周周在附近的物件 "+n+" 件";}, pinN:function(n){return n+" 件物件";}, base:{pale:"簡潔",std:"彩色",photo:"衛星"}, copiedAsk:"問題已經複製好了！LINE 開啟後，貼上傳給周周就可以了。",
 nShort:function(n){return n+" 筆";},
 trendTitle:"價格走勢（每年的中位數）", noTrend:"成交筆數太少，畫不出走勢。", trendNote:"每一個點是那一年（4 季）成交坪單價的中位數；筆數少的地方起伏會比較大。「5 年最高／最低」已排除最極端的前後 5%（整棟、持分、親友間交易等）。",
 trendX:function(l){return l.replace(/Q\d$/,"");},
@@ -54,7 +54,7 @@ bandAll:"全面積", bands:["40㎡未満","40〜60㎡","60〜80㎡","80㎡以上
 noData:"このエリアのこの種別は直近5年の成約が少なく、相場を算出できません。", loading:"読み込み中…", loadFail:"データを読み込めませんでした。再読み込みしてください。",
 k1:"直近1年の成約単価", k2:"5年平均", k3:"5年最高", k4:"5年最低", yoy:"前年比", vs5:"5年前比",
 twdFmt:function(v){return "";}, twdMonth:function(v){return "";},
-n1:function(n){return "直近1年の成約 "+n+" 件";}, n5:function(n){return "5年間で "+n+" 件";}, nProps:function(n){return "周辺の周周の物件 "+n+" 件";}, pinN:function(n){return "物件 "+n+" 件";}, copiedAsk:"ご質問をコピーしました。LINEが開きますので、貼り付けて送信してください。",
+n1:function(n){return "直近1年の成約 "+n+" 件";}, n5:function(n){return "5年間で "+n+" 件";}, nProps:function(n){return "周辺の周周の物件 "+n+" 件";}, pinN:function(n){return "物件 "+n+" 件";}, base:{pale:"淡色",std:"標準",photo:"航空写真"}, copiedAsk:"ご質問をコピーしました。LINEが開きますので、貼り付けて送信してください。",
 nShort:function(n){return n+" 件";},
 trendTitle:"価格推移（年ごとの中央値）", noTrend:"成約件数が少なく、推移を表示できません。", trendNote:"各点はその年（4四半期）の成約坪単価の中央値です。件数の少ないエリアは振れ幅が大きくなります。「5年最高／最低」は上下5%の極端な取引（一棟・持分・親族間など）を除いています。",
 trendX:function(l){return l.replace(/Q\d$/,"");},
@@ -130,7 +130,8 @@ header{position:sticky;top:0;z-index:600;background:#fff;border-bottom:1px solid
 /* 卡片（區・町） */
 .pmci{background:none;border:0}
 #pmToast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#1f2937;color:#fff;font-size:14px;padding:10px 16px;border-radius:12px;z-index:2000;transition:.25s;max-width:90vw}#pmToast.on{opacity:1;transform:translate(-50%,0)}
-.pmtile{filter:grayscale(1) brightness(1.04);opacity:.7}
+.pmtile{filter:grayscale(1) brightness(1.04);opacity:.7}.pmtile-std{opacity:.85}
+.pmbase{display:flex;background:#fff;border-radius:10px;box-shadow:0 2px 8px rgba(15,23,42,.2);padding:3px;gap:2px}.pmbase button{border:0;background:none;font:inherit;font-size:12.5px;font-weight:700;color:#64748b;padding:5px 10px;border-radius:8px;cursor:pointer}.pmbase button.on{background:var(--navy);color:#fff}
 .pmc{position:absolute;transform:translate(-50%,-100%);margin-top:-8px;background:#fff;border-radius:9px;padding:5px 10px 6px;box-shadow:0 2px 8px rgba(15,23,42,.18);white-space:nowrap;cursor:pointer;border-top:3px solid var(--c);font-size:12px;line-height:1.35;text-align:left}
 .pmc:after{content:"";position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);border:6px solid transparent;border-bottom:0;border-top-color:#fff}
 .pmc b{display:block;font-size:13.5px;color:var(--navy)}.pmc span{font-weight:800;font-size:13px}.pmc small{font-weight:500;color:var(--mut);margin-left:2px}

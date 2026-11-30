@@ -38,7 +38,25 @@
     var mob = innerWidth < 760;
     map = L.map("pmMap", { zoomControl: false, zoomSnap: .5, minZoom: 10, maxZoom: 18 }).setView(mob ? [35.69, 139.73] : [35.685, 139.71], mob ? 10.5 : 11);
     L.control.zoom({ position: "topright" }).addTo(map); window.PM_MAP = map;
-    L.tileLayer("https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png", { maxZoom: 18, className: "pmtile", attribution: '<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">地理院タイル</a> ｜ ' + esc(T.srcShort) }).addTo(map);
+    // 底圖三選一（周周 11/30：「還有哪種地圖」）：都是國土地理院的免費圖磚，不用金鑰
+    var BASES = { pale: ["https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png", "pmtile"], std: ["https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png", "pmtile-std"], photo: ["https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/{z}/{x}/{y}.jpg", "pmtile-photo"] };
+    var bk = "pale"; try { bk = localStorage.getItem("pm_base") || "pale"; } catch (e) { } if (!BASES[bk]) bk = "pale";
+    var baseL = null;
+    function setBase(k) {
+      if (baseL) map.removeLayer(baseL);
+      baseL = L.tileLayer(BASES[k][0], { maxZoom: 18, className: BASES[k][1], attribution: '<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">地理院タイル</a> ｜ ' + esc(T.srcShort) }).addTo(map); baseL.bringToBack();
+      try { localStorage.setItem("pm_base", k); } catch (e) { }
+      document.querySelectorAll("#pmBase button").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-k") === k); });
+    }
+    var bc = L.control({ position: "topleft" });
+    bc.onAdd = function () {
+      var d = L.DomUtil.create("div", "pmbase"); d.id = "pmBase";
+      d.innerHTML = ["pale", "std", "photo"].map(function (k) { return '<button type="button" data-k="' + k + '">' + esc(T.base[k]) + '</button>'; }).join("");
+      L.DomEvent.disableClickPropagation(d);
+      d.addEventListener("click", function (e) { var k = e.target.getAttribute && e.target.getAttribute("data-k"); if (k) { setBase(k); track("pricemap_base", { base: k }); } });
+      return d;
+    };
+    bc.addTo(map); setBase(bk);
     if (window.TOKYO23_GEO) {
       wardLayer = L.geoJSON(window.TOKYO23_GEO, {
         style: function () { return { color: "#64748b", weight: 1.4, opacity: .7, fillOpacity: 0 }; },

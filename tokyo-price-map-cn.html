@@ -50,7 +50,8 @@ header{position:sticky;top:0;z-index:600;background:#fff;border-bottom:1px solid
 /* 卡片（区・町） */
 .pmci{background:none;border:0}
 #pmToast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#1f2937;color:#fff;font-size:14px;padding:10px 16px;border-radius:12px;z-index:2000;transition:.25s;max-width:90vw}#pmToast.on{opacity:1;transform:translate(-50%,0)}
-.pmtile{filter:grayscale(1) brightness(1.04);opacity:.7}
+.pmtile{filter:grayscale(1) brightness(1.04);opacity:.7}.pmtile-std{opacity:.85}
+.pmbase{display:flex;background:#fff;border-radius:10px;box-shadow:0 2px 8px rgba(15,23,42,.2);padding:3px;gap:2px}.pmbase button{border:0;background:none;font:inherit;font-size:12.5px;font-weight:700;color:#64748b;padding:5px 10px;border-radius:8px;cursor:pointer}.pmbase button.on{background:var(--navy);color:#fff}
 .pmc{position:absolute;transform:translate(-50%,-100%);margin-top:-8px;background:#fff;border-radius:9px;padding:5px 10px 6px;box-shadow:0 2px 8px rgba(15,23,42,.18);white-space:nowrap;cursor:pointer;border-top:3px solid var(--c);font-size:12px;line-height:1.35;text-align:left}
 .pmc:after{content:"";position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);border:6px solid transparent;border-bottom:0;border-top-color:#fff}
 .pmc b{display:block;font-size:13.5px;color:var(--navy)}.pmc span{font-weight:800;font-size:13px}.pmc small{font-weight:500;color:var(--mut);margin-left:2px}
@@ -154,7 +155,7 @@ bandAll:"全部面积", bands:["40㎡以下","40–60㎡","60–80㎡","80㎡以
 noData:"这个类型在这一带近 5 年的成交太少，还算不出行情。", loading:"读取中…", loadFail:"资料读取失败，请重新整理再试一次。",
 k1:"近 1 年成交均价", k2:"5 年平均", k3:"5 年最高", k4:"5 年最低", yoy:"比前一年", vs5:"比 5 年前",
 twdFmt:function(v){return "约 "+v+" 万台币/坪";}, twdMonth:function(v){return v+" 台币";},
-n1:function(n){return "近 1 年成交 "+n+" 笔";}, n5:function(n){return "5 年共 "+n+" 笔";}, nProps:function(n){return "周周在附近的物件 "+n+" 件";}, pinN:function(n){return n+" 件物件";}, copiedAsk:"问题已经复制好了！LINE 开启后，贴上传给周周就可以了。",
+n1:function(n){return "近 1 年成交 "+n+" 笔";}, n5:function(n){return "5 年共 "+n+" 笔";}, nProps:function(n){return "周周在附近的物件 "+n+" 件";}, pinN:function(n){return n+" 件物件";}, base:{pale:"简洁",std:"彩色",photo:"卫星"}, copiedAsk:"问题已经复制好了！LINE 开启后，贴上传给周周就可以了。",
 nShort:function(n){return n+" 笔";},
 trendTitle:"价格走势（每年的中位数）", noTrend:"成交笔数太少，画不出走势。", trendNote:"每一个点是那一年（4 季）成交坪单价的中位数；笔数少的地方起伏会比较大。「5 年最高／最低」已排除最极端的前后 5%（整栋、持分、亲友间交易等）。",
 trendX:function(l){return l.replace(/Q\d$/,"");},
