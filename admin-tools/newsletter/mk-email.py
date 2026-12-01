@@ -8,7 +8,17 @@ MODE = sys.argv[1] if len(sys.argv) > 1 else "mail"
 SP = os.environ.get("NL_OUT", os.path.join(os.path.dirname(os.path.abspath(__file__)), "out"))  # 預覽與寄信檔的輸出夾（不進網站）
 REPO = "/home/user/chouchou-homepage/"
 SITE = "https://chouchouinjapan.com/"
-ISSUE = "2026-11"
+ISSUE = "2026-12"
+MONTH = "12"                     # 刊頭「2026 年 12 月號」
+ASOF = "2026/12/01"              # 頁尾「價格為○○時點」
+# ⭐ 寄信當天才填：臺灣銀行即期賣出（日圓→台幣）。沒填會顯示「寄信前填」，不要用其他來源的匯率頂替。
+FX = os.environ.get("NL_FX", "")           # 例：0.2085
+FXDATE = os.environ.get("NL_FXDATE", "")   # 例：12/05
+# Flat35：讀網站的 flat35-rate.js（每月 1 號排程會更新成當月最頻利率）
+import re as _re
+_f = open("/home/user/chouchou-homepage/flat35-rate.js", encoding="utf-8").read()
+_m = _re.search(r"rate:\s*([\d.]+),\s*year:\s*(\d+),\s*month:\s*(\d+)", _f)
+F35, F35Y, F35M = _m.group(1), _m.group(2), _m.group(3)
 LINE = "https://lin.ee/RscRWCp"
 USED = []
 
@@ -27,13 +37,13 @@ INK = "#3a2f27"; BROWN = "#4a3b30"; GOLD = "#9a7b4c"; RED = "#a3262f"; MUT = "#6
 SERIF = "'Noto Serif TC','Songti TC','PMingLiU',serif"
 SANS = "'Noto Sans TC','PingFang TC','Microsoft JhengHei',Arial,sans-serif"
 
-HERO = dict(id="higashigaoka1-p2", n=16, kicker="本月主打｜新築一戶建", name="目黑區・東が丘 1 丁目",
-    one="駒澤大學站徒步 13 分的低層住宅區，2 層樓、LDK 約 26 帖，附車庫、耐震等級 3。已經完工，可即時交屋。",
-    price=24980, deal="売主（自社物件）")
+HERO = dict(id="hatanodai3", n=1, kicker="年末限定｜新築一戶建 直降 1,500 萬", name="品川區・旗の台 3 丁目",
+    one="旗の台站徒步 4 分、荏原町站 2 分，3 層樓、LDK 約 28.7 帖。已經完工、可即時交屋。年末大放送找周周才有：原價 1億8,980萬円，12/31 前降到下面這個價格。",
+    price=17480, deal="売主（自社物件）")
 PICKS = [
-    dict(id="citytower-azabujuban2211", n=1, area="港區・麻布十番站 5 分", d="38 層制震塔樓 22 樓・東南向 1LDK 57.01㎡・全新翻新", price=21800, deal="仲介"),
-    dict(id="nishishinagawa2-p5", n=2, area="品川區・西品川", d="新築一戶建・大崎站 12 分・LDK 約 26.8 帖・已完工", price=20480, deal="売主（自社物件）"),
-    dict(id="greenpark-higashinihonbashi503", n=1, area="中央區・東日本橋站 1 分", d="東南角間 1LDK＋WIC 40.71㎡・2013 年築・全新翻新", price=8498, deal="仲介"),
+    dict(id="yutaka4-p3", n=1, area="品川區・豐町（下神明站 6 分）", d="新築一戶建・LDK 約 24 帖・已完工｜年末限定直降 2,000 萬（原價 1億8,980萬）", price=16980, deal="売主（自社物件）"),
+    dict(id="newwell-sangenjaya505", n=1, area="世田谷區・三軒茶屋站 7 分", d="5 樓 1LDK 41.70㎡・新耐震・11 月剛全新翻新・可即時交屋", price=5998, deal="仲介"),
+    dict(id="ober-shibuya107", n=1, area="目黑區・神泉站 7 分／澀谷站 13 分", d="2012 年築角間 1LDK 39.10㎡・10 月全新翻新", price=7298, deal="仲介"),
 ]
 
 def btn(href, label, bg=BROWN, fg="#ffffff"):
@@ -59,10 +69,12 @@ def pick(p):
 
 hero_href = utm(f"prop-{HERO['id']}.html", HERO["id"])
 mag_href = utm(f"magazine-{ISSUE}.html", "magazine")
-tax_href = utm("japan-property-tax-guide.html", "tip-tax")
+tax_href = utm("japan-property-buying-guide.html", "tip-yearend")
+map_href = utm("tokyo-price-map.html", "pricemap")
+rent_href = utm("properties.html", "rent").replace("?utm", "?cat=rent&utm")
 all_href = utm("properties.html", "all")
 
-BODY = f'''<div style="display:none;max-height:0;overflow:hidden;font-size:1px;line-height:1px;color:{DESK};">本月主打：目黑區東が丘 新築一戶建，已完工可即時交屋。另有麻布十番、西品川、東日本橋精選 3 間。</div>
+BODY = f'''<div style="display:none;max-height:0;overflow:hidden;font-size:1px;line-height:1px;color:{DESK};">年末大放送：旗の台、豐町兩間新築一戶建限時直降，到 12/31。另有三軒茶屋、神泉全新翻新公寓。</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="{DESK}" style="background:{DESK};"><tr><td align="center" style="padding:20px 10px;">
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" bgcolor="{PAPER}" style="width:100%;max-width:600px;background:{PAPER};border:1px solid {RULE};">
 
@@ -70,15 +82,15 @@ BODY = f'''<div style="display:none;max-height:0;overflow:hidden;font-size:1px;l
 <div style="font-family:Georgia,serif;font-size:10px;letter-spacing:4px;color:{GOLD};">THE TOKYO PROPERTY TIMES</div>
 <div style="font-family:{SERIF};font-size:32px;font-weight:900;letter-spacing:6px;color:{BROWN};padding-top:4px;">周周房市新報</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-top:1.5px solid {BROWN};border-bottom:1px solid {BROWN};margin-top:10px;"><tr>
-<td style="font-family:{SANS};font-size:12px;color:{MUT};padding:5px 0;">2026 年 11 月號</td>
+<td style="font-family:{SANS};font-size:12px;color:{MUT};padding:5px 0;">2026 年 {MONTH} 月號</td>
 <td align="right" style="font-family:{SANS};font-size:12px;color:{MUT};padding:5px 0;">會員限定</td></tr></table>
 </td></tr>
 
 <tr><td style="padding:6px 28px 14px;font-family:{SANS};font-size:15px;line-height:1.8;color:{INK};">
-{{{{ contact.FIRSTNAME | default : '' }}}} 你好，我是周周。<br>這個月挑了幾間「已經蓋好、翻新好，可以直接看」的房子給你。
+{{{{ contact.FIRSTNAME | default : '' }}}} 你好，我是周周。<br>12 月是我們的「年末大放送」：兩間已經蓋好的新築一戶建，找我才有的限時價格，只到 12/31。
 </td></tr>
 
-<tr><td style="padding:0 28px;"><a href="{hero_href}" target="_blank"><img src="{img(HERO['id'], HERO['n'])}" width="544" alt="東が丘 新築一戶建 客廳" style="display:block;width:100%;max-width:544px;height:auto;border:0;"></a></td></tr>
+<tr><td style="padding:0 28px;"><a href="{hero_href}" target="_blank"><img src="{img(HERO['id'], HERO['n'])}" width="544" alt="旗の台 新築一戶建" style="display:block;width:100%;max-width:544px;height:auto;border:0;"></a></td></tr>
 <tr><td style="padding:14px 28px 4px;font-family:{SANS};">
 <div style="font-family:Georgia,serif;font-size:11px;letter-spacing:2px;color:{GOLD};">{HERO['kicker']}</div>
 <div style="font-family:{SERIF};font-size:24px;font-weight:900;color:{BROWN};padding-top:3px;">{HERO['name']}</div>
@@ -92,18 +104,24 @@ BODY = f'''<div style="display:none;max-height:0;overflow:hidden;font-size:1px;l
 {"".join(pick(p) for p in PICKS)}
 <tr><td align="right" style="padding:0 28px 6px;font-family:{SANS};"><a href="{all_href}" target="_blank" style="font-size:13px;font-weight:700;color:{BROWN};">看全部在售物件 →</a></td></tr>
 
-{section_title("TIPS", "年底買房，固定資產稅誰繳？")}
+{section_title("TIPS", "年底想買房，時間要抓好")}
 <tr><td style="padding:0 28px 6px;font-family:{SANS};font-size:14.5px;line-height:1.85;color:{INK};">
-日本的固定資產稅，是由<b>每年 1 月 1 日登記的所有人</b>繳整年份。所以年底前交屋，明年的稅單會寄到你手上；1 月初才交屋，稅單還是寄給賣方。<br>
-實務上買賣雙方通常會在契約裡約定，依交屋日把當年度的稅「按日分攤」，不會有人多繳。具體怎麼算，交屋前我都會幫你核對清楚。<br>
-<a href="{tax_href}" target="_blank" style="color:{BROWN};font-weight:700;">日本買房要繳哪些稅？一次看懂 →</a>
+日本的法務局、區公所 12/29～1/3 休息，銀行 12/31～1/3 也不營業。交屋那天要同時匯款和登記，所以年底這段時間<b>沒辦法交屋</b>，通常是排在年底前，或是 1 月第一個上班週之後。<br>
+如果想在年底前交屋，貸款審查、契約這些都要往前推。有興趣的物件早點跟我說，時程我幫你倒推排好。<br>
+<a href="{tax_href}" target="_blank" style="color:{BROWN};font-weight:700;">日本買房流程一次看懂 →</a>
+</td></tr>
+
+{section_title("NEW", "網站多了兩個新功能")}
+<tr><td style="padding:0 28px 6px;font-family:{SANS};font-size:14.5px;line-height:1.85;color:{INK};">
+<b>東京房價地圖</b>：用國土交通省的實際成交價，看 23 區每個町的公寓、一戶建、土地每坪多少、近 5 年漲了多少。<a href="{map_href}" target="_blank" style="color:{BROWN};font-weight:700;">打開地圖 →</a><br>
+<b>租屋物件</b>：我也有接租屋，物件專區多了「租屋」分頁，王子、日暮里、志茂都有新築的房間。<a href="{rent_href}" target="_blank" style="color:{BROWN};font-weight:700;">看租屋 →</a>
 </td></tr>
 
 {section_title("MARKET", "本月數字")}
 <tr><td style="padding:0 28px 6px;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-top:3px double {BROWN};"><tr>
-<td width="50%" valign="top" style="padding:12px 8px 4px 0;font-family:{SANS};"><div style="font-size:12px;font-weight:700;color:{INK};">Flat35 房貸利率</div><div style="font-family:{SERIF};font-size:26px;font-weight:900;color:{BROWN};">3.81%</div><div style="font-size:11px;color:{MUT};">2026 年 11 月最頻利率</div></td>
-<td width="50%" valign="top" style="padding:12px 0 4px 8px;font-family:{SANS};"><div style="font-size:12px;font-weight:700;color:{INK};">日圓 → 台幣</div><div style="font-family:{SERIF};font-size:26px;font-weight:900;color:{BROWN};">0.2100</div><div style="font-size:11px;color:{MUT};">臺灣銀行即期賣出（11/23）</div></td>
+<td width="50%" valign="top" style="padding:12px 8px 4px 0;font-family:{SANS};"><div style="font-size:12px;font-weight:700;color:{INK};">Flat35 房貸利率</div><div style="font-family:{SERIF};font-size:26px;font-weight:900;color:{BROWN};">{F35}%</div><div style="font-size:11px;color:{MUT};">{F35Y} 年 {F35M} 月最頻利率</div></td>
+<td width="50%" valign="top" style="padding:12px 0 4px 8px;font-family:{SANS};"><div style="font-size:12px;font-weight:700;color:{INK};">日圓 → 台幣</div><div style="font-family:{SERIF};font-size:26px;font-weight:900;color:{BROWN};">{FX or "寄信前填"}</div><div style="font-size:11px;color:{MUT};">臺灣銀行即期賣出{("（" + FXDATE + "）") if FXDATE else ""}</div></td>
 </tr></table></td></tr>
 
 <tr><td style="padding:22px 28px 8px;">
@@ -122,7 +140,7 @@ BODY = f'''<div style="display:none;max-height:0;overflow:hidden;font-size:1px;l
 <b style="font-family:{SERIF};font-size:12.5px;color:{BROWN};">周周・日本房仲</b>　株式会社アンドプラス 住宅営業部<br>
 東京都渋谷区鶯谷町3-1 ＳＵビル301号｜宅地建物取引業 東京都知事(2)第102938号<br>
 <a href="{SITE}" style="color:{MUT};">chouchouinjapan.com</a>｜<a href="{LINE}" style="color:{MUT};">LINE</a><br><br>
-價格含稅，為 2026/11/22 時點，物件可能已售出或變動，以最新資料為準。照片為實景拍攝，家具為展示用、不含在售價內。
+價格含稅，為 {ASOF} 時點，物件可能已售出或變動，以最新資料為準。照片為實景拍攝，家具為展示用、不含在售價內。
 能不能貸款、可貸成數依銀行審查為準；稅額請由稅理士確認，登記與契約由司法書士・宅地建物取引士確認。<br><br>
 這封信寄給在周周網站註冊會員、並同意收到電子報的你。不想再收到的話，可以<a href="{{{{ unsubscribe }}}}" style="color:{MUT};">按這裡取消訂閱</a>。
 </td></tr>
@@ -131,14 +149,14 @@ BODY = f'''<div style="display:none;max-height:0;overflow:hidden;font-size:1px;l
 
 if MODE == "art":
     out = SP + "/mail-art/email.html"
-    html = '<title>電子報寄信版 11 月號</title>\n<style>body{margin:0;background:' + DESK + '}</style>\n' + BODY.replace("{{ contact.FIRSTNAME | default : '' }}", '（會員名字）').replace('{{ unsubscribe }}', '#')
+    html = '<title>電子報寄信版 ' + MONTH + ' 月號</title>\n<style>body{margin:0;background:' + DESK + '}</style>\n' + BODY.replace("{{ contact.FIRSTNAME | default : '' }}", '（會員名字）').replace('{{ unsubscribe }}', '#')
     os.makedirs(SP + "/mail-art/prop", exist_ok=True)
     for f in set(USED):
         shutil.copy(REPO + f, SP + "/mail-art/" + f)
     json.dump({f: f for f in sorted(set(USED))}, open(SP + "/mail-art/files.json", "w"))
 else:
     out = SP + f"/周周房市新報-{ISSUE}-email.html"
-    html = f'''<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>周周房市新報 2026 年 11 月號</title></head><body style="margin:0;padding:0;background:{DESK};">{BODY}</body></html>'''
+    html = f'''<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>周周房市新報 2026 年 {MONTH} 月號</title></head><body style="margin:0;padding:0;background:{DESK};">{BODY}</body></html>'''
 os.makedirs(os.path.dirname(out), exist_ok=True)
 open(out, "w", encoding="utf-8").write(html)
 print("ok", out, len(set(USED)), "images")
