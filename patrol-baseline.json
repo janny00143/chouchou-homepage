@@ -1,6 +1,6 @@
 {
- "date": "2026-11-30",
- "mode": "A",
+ "date": "2026-12-01",
+ "mode": "B",
  "metrics": {
   "pages": 757,
   "inlineJs": 4852,
@@ -12,9 +12,9 @@
   "articles": 74,
   "runtimePages": 6,
   "jaEntries": 73,
-  "cnFiles": 244,
-  "jaFiles": 240,
-  "itemList": 137,
+  "cnFiles": 252,
+  "jaFiles": 248,
+  "itemList": 143,
   "linksTw": 197,
   "linksJa": 189,
   "orphanTw": 0,
@@ -24,7 +24,7 @@
   "unusedImages": 0,
   "imgNoWH": 0,
   "rootItems": 852,
-  "propDatesPast": 0,
+  "propDatesPast": 3,
   "complianceHits": 0,
   "completedCG": 0
  }
