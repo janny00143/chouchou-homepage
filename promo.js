@@ -20,6 +20,7 @@
   var LINE = "https://lin.ee/RscRWCp";
   var p = location.pathname.split("/").pop() || "index.html";
   if (/^(threads-|stats|members-admin|magazine-)/.test(p) || /\/t\//.test(location.pathname)) return;
+  if (p === "en.html" || /-en\.html$/.test(p)) return;   // 英文頁（2026-12-03）：公告只有中日文，不顯示
   var endT = new Date(END + "T23:59:59+09:00").getTime(), nowT = Date.now();
   if (nowT > endT) return;
   if (/^tokyo-price-map/.test(p)) document.documentElement.classList.add("cp-ticker-only");   // 房價地圖頁：左右兩塊會蓋到地圖，只留細跑馬燈

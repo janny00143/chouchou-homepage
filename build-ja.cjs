@@ -565,7 +565,8 @@ ${HEAD_SCRIPTS}
 <link rel="canonical" href="${url}">
 <link rel="alternate" hreflang="ja" href="${url}">
 <link rel="alternate" hreflang="zh-Hant" href="${tw}">
-<link rel="alternate" hreflang="zh-Hans" href="${cn}">
+<link rel="alternate" hreflang="zh-Hans" href="${cn}">${cfg.slug === "buy-property-in-japan" ? `
+<link rel="alternate" hreflang="en" href="${BASE}buy-property-in-japan-en.html">` : ""}
 <link rel="alternate" hreflang="x-default" href="${tw}">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="robots" content="index,follow">

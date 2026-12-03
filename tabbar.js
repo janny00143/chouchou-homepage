@@ -12,6 +12,7 @@
   if (window.__chouTabbar) return; window.__chouTabbar = 1;
   var f = location.pathname.split("/").pop() || "index.html";
   if (/^(threads-|members-admin|property-admin|stats|google|magazine-)/.test(f) || /\/t\//.test(location.pathname)) return;
+  if (f === "en.html" || /-en\.html$/.test(f)) return;   // 英文頁（2026-12-03 小規模 SEO 入口）有自己的選單，不顯示中文導覽列
   var L = (f === "ja.html" || /-ja\.html$/.test(f)) ? "ja" : ((f === "index-cn.html" || /-cn\.html$/.test(f)) ? "cn" : "tw");
   var sfx = L === "ja" ? "-ja" : (L === "cn" ? "-cn" : "");
   var HOME = L === "ja" ? "ja.html" : (L === "cn" ? "index-cn.html" : "index.html");

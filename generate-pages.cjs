@@ -520,7 +520,8 @@ ${HEAD_SCRIPTS}
 <link rel="canonical" href="${url}">
 <link rel="alternate" hreflang="zh-Hant" href="${url}">
 <link rel="alternate" hreflang="zh-Hans" href="${BASE + cfg.slug}-cn.html">${cfg.noJa ? "" : `
-<link rel="alternate" hreflang="ja" href="${BASE + cfg.slug}-ja.html">`}
+<link rel="alternate" hreflang="ja" href="${BASE + cfg.slug}-ja.html">`}${cfg.slug === "buy-property-in-japan" ? `
+<link rel="alternate" hreflang="en" href="${BASE}buy-property-in-japan-en.html">` : ""}
 <link rel="alternate" hreflang="x-default" href="${url}">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="robots" content="index,follow">
@@ -1527,6 +1528,9 @@ urls.push({ loc: BASE + "partners.html", pr: "0.6" });
 urls.push({ loc: BASE + "partners-ja.html", pr: "0.5" });
 // 日本語専用のランディング（売主・同業者向け）。中文版は存在しないので ja だけ。
 urls.push({ loc: BASE + "sell-your-property-ja.html", pr: "0.8" });
+// 英文 SEO 入口（2026-12-03，build-en.cjs 產生；本檔結尾會呼叫它）
+const EN_PAGES = [["en.html", "0.8"], ["buy-property-in-japan-en.html", "0.8"], ["tokyo-property-prices-en.html", "0.8"]];
+for (const [f, pr] of EN_PAGES) urls.push({ loc: BASE + f, pr, cf: "weekly" });
 // 轉址殼頁（<meta http-equiv="refresh">，例如 tools.html／tool-convert.html）不可進 sitemap：
 // sitemap 說「請收錄」、頁面卻立刻轉走，Search Console 會報「網頁會重新導向」而排除。
 // 跟 noindex 頁一樣的道理，統一在這裡過濾掉。
@@ -2315,3 +2319,5 @@ ${LICENSE_TW}
 
 saveUpdated();
 console.log("sitemap.xml + robots.txt + llms.txt 已產生");
+// 英文 SEO 入口頁（2026-12-03）：放在最後，需要上面剛產生的 buy-property-in-japan.html 抄 GA 頁首
+require("./build-en.cjs"); console.log("英文頁 3 頁已產生（build-en.cjs）");
