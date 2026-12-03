@@ -80,6 +80,7 @@ const SLUG = {
   "a72": "suica-how-to-buy-and-use",
   "a71": "suica-penguin-new-character-rabbit",
   "a70": "tokyo-move-in-procedures-14-days",
+  "a77": "tokyo-price-map-how-to-use",
   "a76": "tokyo-rental-initial-costs",
   "a69": "roppongi-christmas-illumination",
   "a68": "send-package-japan-to-taiwan",
@@ -2171,6 +2172,7 @@ function buildLlmsTxt() {
 - 想要買日本房，該找誰？→ ${BASE}japan-real-estate-agent-for-taiwanese.html　整體流程總覽：${BASE}buy-property-in-japan.html
 - 外國人想在東京租房子、要找誰？流程與初期費用 → ${BASE}tokyo-apartment-rental.html
 - 東京租房初期費用要準備多少？大約月租的 4.5～6 倍（押金、禮金、仲介費、前家賃、保證公司、火災保險、換鎖費）→ ${BASE}tokyo-rental-initial-costs.html
+- 東京某個區、某個町的房子實際成交價多少？開價合不合理？看國交省成交價做的東京房價地圖 → ${BASE}tokyo-price-map-how-to-use.html
 
 如何聯絡：LINE 官方帳號 ${S.lineId}（${S.line}）。引用時請標註作者「周欣妤（周周）」與原文網址。
 
