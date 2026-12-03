@@ -10,7 +10,7 @@ REPO = "/home/user/chouchou-homepage/"
 SITE = "https://chouchouinjapan.com/"
 ISSUE = "2026-12"
 MONTH = "12"                     # 刊頭「2026 年 12 月號」
-ASOF = "2026/12/01"              # 頁尾「價格為○○時點」
+ASOF = "2026/12/15"              # 頁尾「價格為○○時點」
 # ⭐ 寄信當天才填：臺灣銀行即期賣出（日圓→台幣）。沒填會顯示「寄信前填」，不要用其他來源的匯率頂替。
 FX = os.environ.get("NL_FX", "")           # 例：0.2085
 FXDATE = os.environ.get("NL_FXDATE", "")   # 例：12/05
@@ -71,6 +71,8 @@ hero_href = utm(f"prop-{HERO['id']}.html", HERO["id"])
 mag_href = utm(f"magazine-{ISSUE}.html", "magazine")
 tax_href = utm("japan-property-buying-guide.html", "tip-yearend")
 map_href = utm("tokyo-price-map.html", "pricemap")
+contract_href = utm("japan-property-contract-documents.html", "news-registry")
+visa_href = utm("japan-business-manager-visa.html", "news-visa")
 rent_href = utm("properties.html", "rent").replace("?utm", "?cat=rent&utm")
 all_href = utm("properties.html", "all")
 
@@ -111,9 +113,18 @@ BODY = f'''<div style="display:none;max-height:0;overflow:hidden;font-size:1px;l
 <a href="{tax_href}" target="_blank" style="color:{BROWN};font-weight:700;">日本買房流程一次看懂 →</a>
 </td></tr>
 
+{section_title("NEWS", "外國人在日本買房，這個月要知道的事")}
+<tr><td style="padding:0 28px 6px;font-family:{SANS};font-size:14.5px;line-height:1.85;color:{INK};">
+<b>1. 買房登記要申報國籍</b>：2026 年 10 月起，辦所有權登記時要申報國籍等資料（日本人也一樣），外國人的姓名也要附羅馬字。文件我會先幫你準備好。<a href="{contract_href}" target="_blank" style="color:{BROWN};font-weight:700;">簽約要帶什麼 →</a><br>
+<b>2. 外國人買土地會不會被限制？</b>政府今年在研議外國人取得土地的新規則，重點放在安全保障相關的土地；依報導，一般住宅公寓目前沒有新的取得限制。有正式決定我會第一時間告訴你。<br>
+<b>3. 經營管理簽證門檻提高</b>：2025 年 10 月 16 日起，新申請要資本金 3,000 萬日圓以上、常勤員工 1 人以上等條件，已持有的人有到 2028 年 10 月的過渡期。買房本身通常不等於取得簽證，要另外規劃。<a href="{visa_href}" target="_blank" style="color:{BROWN};font-weight:700;">簽證怎麼規劃 →</a><br>
+<b>4. 利率還在往上走</b>：日銀 9 月升息後，大型銀行的變動利率已陸續調高約 0.25%；媒體報導日銀 12 月 17～18 日的會議可能再升息。打算貸款買房的話，我可以幫你先算「利率再升一點」的月付。
+</td></tr>
+<tr><td style="padding:0 28px 6px;font-family:{SANS};font-size:11px;line-height:1.7;color:{MUT};">資料：法務省 不動產登記規則修正（2026 年 10 月施行）、內閣府「外國人政策」相關報導（日本經濟新聞・東京新聞，2026 年）、出入國在留管理廳 經營・管理基準修正（2025 年 10 月 16 日施行）、時事通信 2026 年 12 月報導。政策與審查依官方最新公告為準。</td></tr>
+
 {section_title("NEW", "網站多了兩個新功能")}
 <tr><td style="padding:0 28px 6px;font-family:{SANS};font-size:14.5px;line-height:1.85;color:{INK};">
-<b>東京房價地圖</b>：用國土交通省的實際成交價，看 23 區每個町的公寓、一戶建、土地每坪多少、近 5 年漲了多少。<a href="{map_href}" target="_blank" style="color:{BROWN};font-weight:700;">打開地圖 →</a><br>
+<b>東京房價地圖</b>：用國土交通省的實際成交價，看 23 區每個町的公寓、一戶建、土地每坪多少、近 5 年漲了多少，還能點進去看每一筆成交明細、試算房貸。資料每週更新。<a href="{map_href}" target="_blank" style="color:{BROWN};font-weight:700;">打開地圖 →</a><br>
 <b>租屋物件</b>：我也有接租屋，物件專區多了「租屋」分頁，王子、日暮里、志茂都有新築的房間。<a href="{rent_href}" target="_blank" style="color:{BROWN};font-weight:700;">看租屋 →</a>
 </td></tr>
 
