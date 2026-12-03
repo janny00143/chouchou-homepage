@@ -25,7 +25,9 @@ USED = []
 def utm(path, content):
     return f"{SITE}{path}?utm_source=newsletter&utm_medium=email&utm_campaign={ISSUE}&utm_content={content}"
 def img(pid, n):
-    f = f"prop/prop-{pid}-{n}.webp"; USED.append(f)
+    return asset(f"prop/prop-{pid}-{n}.webp")
+def asset(f):
+    USED.append(f)
     return f if MODE == "art" else SITE + f
 def man(v):
     if v >= 10000:
@@ -38,17 +40,49 @@ SERIF = "'Noto Serif TC','Songti TC','PMingLiU',serif"
 SANS = "'Noto Sans TC','PingFang TC','Microsoft JhengHei',Arial,sans-serif"
 
 HERO = dict(id="hatanodai3", n=1, kicker="年末限定｜新築一戶建 直降 1,500 萬", name="品川區・旗の台 3 丁目",
-    one="旗の台站徒步 4 分、荏原町站 2 分，3 層樓、LDK 約 28.7 帖。已經完工、可即時交屋。年末大放送找周周才有：原價 1億8,980萬円，12/31 前降到下面這個價格。",
-    price=17480, deal="売主（自社物件）")
+    one="旗の台站徒步 4 分、荏原町站 2 分，3 層樓、LDK 約 28.7 帖。已經完工、可即時交屋。年末大放送找周周才有的限時價格。",
+    price=17480, orig=18980, deal="売主（自社物件）")
 PICKS = [
-    dict(id="yutaka4-p3", n=1, area="品川區・豐町（下神明站 6 分）", d="新築一戶建・LDK 約 24 帖・已完工｜年末限定直降 2,000 萬（原價 1億8,980萬）", price=16980, deal="売主（自社物件）"),
-    dict(id="newwell-sangenjaya505", n=1, area="世田谷區・三軒茶屋站 7 分", d="5 樓 1LDK 41.70㎡・新耐震・11 月剛全新翻新・可即時交屋", price=5998, deal="仲介"),
-    dict(id="ober-shibuya107", n=1, area="目黑區・神泉站 7 分／澀谷站 13 分", d="2012 年築角間 1LDK 39.10㎡・10 月全新翻新", price=7298, deal="仲介"),
+    dict(id="yutaka4-p3", n=1, badge=("年末限定 直降 2,000 萬", "#a3262f"), area="品川區・豐町（下神明站 6 分）", d="新築一戶建・LDK 約 24 帖・已完工｜年末限定直降 2,000 萬（原價 1億8,980萬）", price=16980, deal="売主（自社物件）"),
+    dict(id="newwell-sangenjaya505", n=1, badge=("全新翻新・可即時交屋", "#4d7a5a"), area="世田谷區・三軒茶屋站 7 分", d="5 樓 1LDK 41.70㎡・新耐震・11 月剛全新翻新・可即時交屋", price=5998, deal="仲介"),
+    dict(id="ober-shibuya107", n=1, badge=("角間・全新翻新", "#2f5d7c"), area="目黑區・神泉站 7 分／澀谷站 13 分", d="2012 年築角間 1LDK 39.10㎡・10 月全新翻新", price=7298, deal="仲介"),
 ]
 
 def btn(href, label, bg=BROWN, fg="#ffffff"):
     return (f'<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="{bg}" style="border-radius:999px;">'
             f'<a href="{href}" target="_blank" style="display:inline-block;padding:11px 22px;font-family:{SANS};font-size:15px;font-weight:700;color:{fg};text-decoration:none;border-radius:999px;">{label}</a></td></tr></table>')
+
+def badge(t, c):
+    return f'<span style="display:inline-block;background:{c};color:#ffffff;font-family:{SANS};font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:3px;">{t}</span>'
+
+# 年底月曆：12/26〜1/5。type：w=週末 h=法務局・區公所休（銀行有開） x=全部休 l=年內最後營業日 o=開工
+CAL = [("26","六","w"),("27","日","w"),("28","一","l"),("29","二","h"),("30","三","h"),("31","四","x"),("1","五","x"),("2","六","x"),("3","日","x"),("4","一","o"),("5","二","")]
+CALC = {"w":("#ebe5da",MUT,""),"h":("#f3d9a8","#7a5a1c","區休"),"x":("#e8b4ae","#8a1f1f","全休"),"l":("#4a3b30","#ffffff","最後"),"o":("#cfe3d2","#2f5a3a","開工"),"":("#ffffff",INK,"")}
+def calendar():
+    cells = ""
+    for d, wd, t in CAL:
+        bg, fg, tag = CALC[t]
+        cells += (f'<td align="center" bgcolor="{bg}" style="background:{bg};border:2px solid {PAPER};padding:6px 0;font-family:{SANS};color:{fg};">'
+                  f'<div style="font-size:12px;font-weight:700;line-height:1.2;">{d}</div><div style="font-size:10.5px;line-height:1.3;">{wd}</div>'
+                  f'<div style="font-size:9.5px;font-weight:700;line-height:1.3;height:13px;">{tag}</div></td>')
+    leg = "".join(f'<span style="display:inline-block;margin-right:10px;"><span style="display:inline-block;width:10px;height:10px;background:{CALC[k][0]};vertical-align:-1px;"></span> {t}</span>'
+                  for k, t in [("l", "年內最後能交屋"), ("h", "法務局・區公所休（銀行有開）"), ("x", "銀行也休"), ("o", "1/4 開工")])
+    return (f'<tr><td style="padding:4px 28px 4px;"><div style="font-family:{SANS};font-size:12px;font-weight:700;color:{BROWN};padding:0 0 4px 2px;">12 月 26 日 → 1 月 5 日</div><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="table-layout:fixed;"><tr>{cells}</tr></table>'
+            f'<div style="font-family:{SANS};font-size:11px;color:{MUT};padding-top:6px;line-height:1.8;">{leg}</div></td></tr>')
+
+NEWS = [
+    ("登記", "#2f5d7c", "買房登記要申報國籍", "2026 年 10 月起，辦所有權登記時要申報國籍等資料（日本人也一樣），外國人的姓名也要附羅馬字。文件我會先幫你準備好。", "contract", "簽約要帶什麼 →"),
+    ("土地", "#4d7a5a", "外國人買土地會不會被限制？", "政府今年在研議外國人取得土地的新規則，重點放在安全保障相關的土地；依報導，一般住宅公寓目前沒有新的取得限制。有正式決定我會第一時間告訴你。", "", ""),
+    ("簽證", "#9a7b4c", "經營管理簽證門檻提高", "2025 年 10 月 16 日起，新申請要資本金 3,000 萬日圓以上、常勤員工 1 人以上等條件，已持有的人有到 2028 年 10 月的過渡期。買房本身通常不等於取得簽證，要另外規劃。", "visa", "簽證怎麼規劃 →"),
+    ("利率", "#a3262f", "利率還在往上走", "日銀 9 月升息後，大型銀行的變動利率已陸續調高約 0.25%；媒體報導日銀 12 月 17～18 日的會議可能再升息。打算貸款買房的話，我可以幫你先算「利率再升一點」的月付。", "", ""),
+]
+def news_card(tag, c, title, text, link, label):
+    a = f' <a href="{LINKS[link]}" target="_blank" style="color:{c};font-weight:700;">{label}</a>' if link else ""
+    return (f'<tr><td style="padding:0 28px 10px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f5efe5" style="background:#f5efe5;border-left:5px solid {c};"><tr>'
+            f'<td style="padding:13px 16px 14px;font-family:{SANS};">'
+            f'<span style="display:inline-block;background:{c};color:#ffffff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:3px;">{tag}</span>'
+            f'<div style="font-family:{SERIF};font-size:16.5px;font-weight:700;color:{INK};padding-top:6px;line-height:1.45;">{title}</div>'
+            f'<div style="font-size:14px;line-height:1.8;color:{INK};padding-top:4px;">{text}{a}</div></td></tr></table></td></tr>')
 
 def section_title(en, zh):
     return (f'<tr><td style="padding:26px 28px 10px;"><div style="font-family:Georgia,serif;font-size:11px;letter-spacing:3px;color:{GOLD};">{en}</div>'
@@ -60,7 +94,7 @@ def pick(p):
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-bottom:1px solid {RULE};"><tr>
 <td width="42%" valign="top" style="padding:0 0 14px;"><a href="{href}" target="_blank"><img src="{img(p['id'], p['n'])}" width="220" alt="{p['area']}" style="display:block;width:100%;max-width:220px;height:auto;border:0;"></a></td>
 <td valign="top" style="padding:0 0 14px 14px;font-family:{SANS};">
-<div style="font-family:{SERIF};font-size:16px;font-weight:700;color:{INK};line-height:1.4;">{p['area']}</div>
+{badge(*p['badge']) if p.get('badge') else ''}<div style="font-family:{SERIF};font-size:16px;font-weight:700;color:{INK};line-height:1.4;padding-top:5px;">{p['area']}</div>
 <div style="font-size:13px;color:{MUT};line-height:1.6;padding-top:3px;">{p['d']}</div>
 <div style="font-family:{SERIF};font-size:19px;font-weight:700;color:{RED};padding-top:5px;">{man(p['price'])}<span style="font-family:{SANS};font-size:11px;font-weight:400;color:{MUT};">（含稅）</span></div>
 <div style="font-size:11px;color:{MUT};padding-top:1px;">取引態様：{p['deal']}</div>
@@ -74,6 +108,7 @@ map_href = utm("tokyo-price-map.html", "pricemap")
 contract_href = utm("japan-property-contract-documents.html", "news-registry")
 visa_href = utm("japan-business-manager-visa.html", "news-visa")
 rent_href = utm("properties.html", "rent").replace("?utm", "?cat=rent&utm")
+LINKS = {"contract": contract_href, "visa": visa_href}
 all_href = utm("properties.html", "all")
 
 BODY = f'''<div style="display:none;max-height:0;overflow:hidden;font-size:1px;line-height:1px;color:{DESK};">年末大放送：旗の台、豐町兩間新築一戶建限時直降，到 12/31。另有三軒茶屋、神泉全新翻新公寓。</div>
@@ -88,6 +123,9 @@ BODY = f'''<div style="display:none;max-height:0;overflow:hidden;font-size:1px;l
 <td align="right" style="font-family:{SANS};font-size:12px;color:{MUT};padding:5px 0;">會員限定</td></tr></table>
 </td></tr>
 
+<tr><td style="padding:2px 28px 12px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="{RED}" style="background:{RED};"><tr>
+<td align="center" style="padding:9px 10px;font-family:{SANS};font-size:15px;font-weight:700;letter-spacing:2px;color:#ffffff;">年末大放送　限時到 12/31</td></tr></table></td></tr>
+
 <tr><td style="padding:6px 28px 14px;font-family:{SANS};font-size:15px;line-height:1.8;color:{INK};">
 {{{{ contact.FIRSTNAME | default : '' }}}} 你好，我是周周。<br>12 月是我們的「年末大放送」：兩間已經蓋好的新築一戶建，找我才有的限時價格，只到 12/31。
 </td></tr>
@@ -97,8 +135,11 @@ BODY = f'''<div style="display:none;max-height:0;overflow:hidden;font-size:1px;l
 <div style="font-family:Georgia,serif;font-size:11px;letter-spacing:2px;color:{GOLD};">{HERO['kicker']}</div>
 <div style="font-family:{SERIF};font-size:24px;font-weight:900;color:{BROWN};padding-top:3px;">{HERO['name']}</div>
 <div style="font-size:15px;line-height:1.8;color:{INK};padding-top:6px;">{HERO['one']}</div>
-<div style="font-family:{SERIF};font-size:26px;font-weight:900;color:{RED};padding-top:8px;">{man(HERO['price'])}<span style="font-family:{SANS};font-size:12px;font-weight:400;color:{MUT};">（含稅）</span></div>
-<div style="font-size:11px;color:{MUT};">取引態様：{HERO['deal']}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#fbeae6" style="background:#fbeae6;border:1px solid #e8b4ae;margin-top:12px;"><tr>
+<td style="padding:12px 16px;font-family:{SANS};">
+<div style="font-size:13px;color:{MUT};">原價 <span style="text-decoration:line-through;">{man(HERO['orig'])}</span>　{badge("直降 " + format(HERO['orig'] - HERO['price'], ',') + " 萬", RED)}</div>
+<div style="font-family:{SERIF};font-size:30px;font-weight:900;color:{RED};padding-top:2px;">{man(HERO['price'])}<span style="font-family:{SANS};font-size:12px;font-weight:400;color:{MUT};">（含稅）</span></div>
+<div style="font-size:11px;color:{MUT};">取引態様：{HERO['deal']}｜價格到 12/31</div></td></tr></table>
 </td></tr>
 <tr><td style="padding:12px 28px 6px;">{btn(hero_href, "看照片與格局 →")}</td></tr>
 
@@ -110,30 +151,31 @@ BODY = f'''<div style="display:none;max-height:0;overflow:hidden;font-size:1px;l
 <tr><td style="padding:0 28px 6px;font-family:{SANS};font-size:14.5px;line-height:1.85;color:{INK};">
 日本的法務局、區公所 12/29～1/3 休息，銀行 12/31～1/3 也不營業。交屋那天要同時匯款和登記，所以年底這段時間<b>沒辦法交屋</b>，通常是排在年底前，或是 1 月第一個上班週之後。<br>
 如果想在年底前交屋，貸款審查、契約這些都要往前推。有興趣的物件早點跟我說，時程我幫你倒推排好。<br>
-<a href="{tax_href}" target="_blank" style="color:{BROWN};font-weight:700;">日本買房流程一次看懂 →</a>
 </td></tr>
+{calendar()}
+<tr><td style="padding:6px 28px 6px;font-family:{SANS};font-size:14px;"><a href="{tax_href}" target="_blank" style="color:{BROWN};font-weight:700;">日本買房流程一次看懂 →</a></td></tr>
 
 {section_title("NEWS", "外國人在日本買房，這個月要知道的事")}
-<tr><td style="padding:0 28px 6px;font-family:{SANS};font-size:14.5px;line-height:1.85;color:{INK};">
-<b>1. 買房登記要申報國籍</b>：2026 年 10 月起，辦所有權登記時要申報國籍等資料（日本人也一樣），外國人的姓名也要附羅馬字。文件我會先幫你準備好。<a href="{contract_href}" target="_blank" style="color:{BROWN};font-weight:700;">簽約要帶什麼 →</a><br>
-<b>2. 外國人買土地會不會被限制？</b>政府今年在研議外國人取得土地的新規則，重點放在安全保障相關的土地；依報導，一般住宅公寓目前沒有新的取得限制。有正式決定我會第一時間告訴你。<br>
-<b>3. 經營管理簽證門檻提高</b>：2025 年 10 月 16 日起，新申請要資本金 3,000 萬日圓以上、常勤員工 1 人以上等條件，已持有的人有到 2028 年 10 月的過渡期。買房本身通常不等於取得簽證，要另外規劃。<a href="{visa_href}" target="_blank" style="color:{BROWN};font-weight:700;">簽證怎麼規劃 →</a><br>
-<b>4. 利率還在往上走</b>：日銀 9 月升息後，大型銀行的變動利率已陸續調高約 0.25%；媒體報導日銀 12 月 17～18 日的會議可能再升息。打算貸款買房的話，我可以幫你先算「利率再升一點」的月付。
-</td></tr>
+{"".join(news_card(*n) for n in NEWS)}
 <tr><td style="padding:0 28px 6px;font-family:{SANS};font-size:11px;line-height:1.7;color:{MUT};">資料：法務省 不動產登記規則修正（2026 年 10 月施行）、內閣府「外國人政策」相關報導（日本經濟新聞・東京新聞，2026 年）、出入國在留管理廳 經營・管理基準修正（2025 年 10 月 16 日施行）、時事通信 2026 年 12 月報導。政策與審查依官方最新公告為準。</td></tr>
 
-{section_title("NEW", "網站多了兩個新功能")}
-<tr><td style="padding:0 28px 6px;font-family:{SANS};font-size:14.5px;line-height:1.85;color:{INK};">
-<b>東京房價地圖</b>：用國土交通省的實際成交價，看 23 區每個町的公寓、一戶建、土地每坪多少、近 5 年漲了多少，還能點進去看每一筆成交明細、試算房貸。資料每週更新。<a href="{map_href}" target="_blank" style="color:{BROWN};font-weight:700;">打開地圖 →</a><br>
-<b>租屋物件</b>：我也有接租屋，物件專區多了「租屋」分頁，王子、日暮里、志茂都有新築的房間。<a href="{rent_href}" target="_blank" style="color:{BROWN};font-weight:700;">看租屋 →</a>
-</td></tr>
+{section_title("NEW", "物件專區多了「租屋」")}
+<tr><td style="padding:0 28px 6px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+<td width="40%" valign="top"><a href="{rent_href}" target="_blank"><img src="{asset('prop/prop-rent-nishinippori702-1.webp')}" width="210" alt="日暮里 新築租屋" style="display:block;width:100%;max-width:210px;height:auto;border:0;"></a><div style="font-family:{SANS};font-size:10px;color:{MUT};padding-top:3px;">日暮里・家具為佈置示意</div></td>
+<td valign="top" style="padding-left:14px;font-family:{SANS};">{badge("新築・租屋", "#2f5d7c")}
+<div style="font-size:14px;line-height:1.8;color:{INK};padding-top:6px;">我也有接租屋。王子、日暮里、志茂都有新築的房間，自己住、或是家人小孩來東京念書都可以問我。租屋動得很快，空房請直接私訊我確認。</div>
+<div style="padding-top:6px;"><a href="{rent_href}" target="_blank" style="font-size:13px;font-weight:700;color:{BROWN};">看租屋物件 →</a></div></td></tr></table></td></tr>
 
 {section_title("MARKET", "本月數字")}
 <tr><td style="padding:0 28px 6px;">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-top:3px double {BROWN};"><tr>
-<td width="50%" valign="top" style="padding:12px 8px 4px 0;font-family:{SANS};"><div style="font-size:12px;font-weight:700;color:{INK};">Flat35 房貸利率</div><div style="font-family:{SERIF};font-size:26px;font-weight:900;color:{BROWN};">{F35}%</div><div style="font-size:11px;color:{MUT};">{F35Y} 年 {F35M} 月最頻利率</div></td>
-<td width="50%" valign="top" style="padding:12px 0 4px 8px;font-family:{SANS};"><div style="font-size:12px;font-weight:700;color:{INK};">日圓 → 台幣</div><div style="font-family:{SERIF};font-size:26px;font-weight:900;color:{BROWN};">{FX or "寄信前填"}</div><div style="font-size:11px;color:{MUT};">臺灣銀行即期賣出{("（" + FXDATE + "）") if FXDATE else ""}</div></td>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+<td width="50%" valign="top" bgcolor="#e9eff3" style="background:#e9eff3;border-top:4px solid #2f5d7c;padding:12px 14px;font-family:{SANS};"><div style="font-size:12px;font-weight:700;color:{INK};">Flat35 房貸利率</div><div style="font-family:{SERIF};font-size:26px;font-weight:900;color:#2f5d7c;">{F35}%</div><div style="font-size:11px;color:{MUT};">{F35Y} 年 {F35M} 月最頻利率</div></td>
+<td width="8" style="font-size:0;">&nbsp;</td>
+<td width="50%" valign="top" bgcolor="#f6ecd9" style="background:#f6ecd9;border-top:4px solid {GOLD};padding:12px 14px;font-family:{SANS};"><div style="font-size:12px;font-weight:700;color:{INK};">日圓 → 台幣</div><div style="font-family:{SERIF};font-size:26px;font-weight:900;color:{BROWN};">{FX or "寄信前填"}</div><div style="font-size:11px;color:{MUT};">臺灣銀行即期賣出{("（" + FXDATE + "）") if FXDATE else ""}</div></td>
 </tr></table></td></tr>
+<tr><td style="padding:16px 28px 4px;"><a href="{map_href}" target="_blank"><img src="{asset('img/nl-2026-12-wards.jpg')}" width="544" alt="23 區中古公寓每坪成交價" style="display:block;width:100%;max-width:544px;height:auto;border:1px solid {RULE};"></a></td></tr>
+<tr><td style="padding:8px 28px 4px;font-family:{SANS};font-size:14px;line-height:1.8;color:{INK};">這張是區的平均。想看你家附近、或想買的那個町，每坪成交多少、5 年漲了多少，我做了一個<b>東京房價地圖</b>，資料每週更新，點進去還能看每一筆成交明細、試算房貸。</td></tr>
+<tr><td style="padding:8px 28px 6px;">{btn(map_href, "打開東京房價地圖 →", bg="#2f5d7c")}</td></tr>
 
 <tr><td style="padding:22px 28px 8px;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f1ebe0" style="background:#f1ebe0;border-left:4px solid {GOLD};"><tr><td style="padding:16px 18px;font-family:{SANS};">
@@ -161,8 +203,8 @@ BODY = f'''<div style="display:none;max-height:0;overflow:hidden;font-size:1px;l
 if MODE == "art":
     out = SP + "/mail-art/email.html"
     html = '<title>電子報寄信版 ' + MONTH + ' 月號</title>\n<style>body{margin:0;background:' + DESK + '}</style>\n' + BODY.replace("{{ contact.FIRSTNAME | default : '' }}", '（會員名字）').replace('{{ unsubscribe }}', '#')
-    os.makedirs(SP + "/mail-art/prop", exist_ok=True)
     for f in set(USED):
+        os.makedirs(os.path.dirname(SP + "/mail-art/" + f), exist_ok=True)
         shutil.copy(REPO + f, SP + "/mail-art/" + f)
     json.dump({f: f for f in sorted(set(USED))}, open(SP + "/mail-art/files.json", "w"))
 else:
