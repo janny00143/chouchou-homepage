@@ -1,7 +1,10 @@
 """周周房市新報 寄信版（Brevo 用）— 周周 2026-11-22 定版：
 ① 本月主打 1 間 ② 精選 3 間 ③ 實用小知識 ④ 行情數字 ⑤ 周周一句話＋LINE ⑥ 翻頁看雜誌。
 信件只能用 table＋inline style（Gmail／LINE 不跑 JS、不吃外部字型），圖一律用正式站絕對網址。
-用法：python3 mk-email.py        → nl/周周房市新報-2026-11-email.html（貼進 Brevo）
+用法：python3 mk-email.py        → out/周周房市新報-YYYY-MM-email.html（貼進 Brevo）
+      python3 mk-email.py hand   → out/周周房市新報-YYYY-MM-手貼版.html（周周自己用 Gmail 寄給客戶：瀏覽器打開→按「複製信件」→貼進 Gmail）
+                                   ＋ out/周周房市新報-YYYY-MM-LINE.txt（直接貼到 LINE 的文字版）
+                                   周周 2026-12-03：「同時可以新增我手貼給客戶的版本嗎」。沒有 Brevo 的名字／取消訂閱標籤，連結 utm 另外標記。
       python3 mk-email.py art    → mail-art/email.html（Artifact 試看，圖改相對路徑）"""
 import os, sys, shutil, json
 MODE = sys.argv[1] if len(sys.argv) > 1 else "mail"
@@ -23,7 +26,10 @@ LINE = "https://lin.ee/RscRWCp"
 USED = []
 
 def utm(path, content):
-    return f"{SITE}{path}?utm_source=newsletter&utm_medium=email&utm_campaign={ISSUE}&utm_content={content}"
+    if MODE == "line":   # LINE 版網址要短，客人看到一長串會怕
+        return f"{SITE}{path}?utm_source=line&utm_campaign=nl{ISSUE[-2:]}"
+    med = {"hand": "email_manual"}.get(MODE, "email")
+    return f"{SITE}{path}?utm_source=newsletter&utm_medium={med}&utm_campaign={ISSUE}&utm_content={content}"
 def img(pid, n):
     return asset(f"prop/prop-{pid}-{n}.webp")
 def asset(f):
@@ -200,7 +206,58 @@ BODY = f'''<div style="display:none;max-height:0;overflow:hidden;font-size:1px;l
 
 </table></td></tr></table>'''
 
-if MODE == "art":
+if MODE == "hand":
+    # 手貼版：拿掉 Brevo 標籤，頁首換成「給周周的朋友」，頁尾不放取消訂閱連結（個人寄信，回覆一聲就好）
+    body = (BODY.replace("{{ contact.FIRSTNAME | default : '' }} 你好，我是周周。", "你好，我是周周。")
+                .replace(">會員限定</td>", ">周周的客戶限定</td>"))
+    a = body.index("這封信寄給在周周網站註冊會員")
+    b = body.index("</td></tr>", a)
+    body = body[:a] + "這封信是周周寄給曾經聊過買房、租屋的你。不想再收到的話，回我一聲就好。<br>想第一時間收到新物件，也可以到網站加入會員：" + f'<a href="{utm("member.html", "join")}" style="color:{MUT};">加入周周會員</a>。' + body[b:]
+    assert "{{" not in body
+    out = SP + f"/周周房市新報-{ISSUE}-手貼版.html"
+    html = f'''<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>手貼版｜周周房市新報 {MONTH} 月號</title>
+<style>#bar{{position:sticky;top:0;z-index:9;background:#2f5d7c;color:#fff;font:14px/1.6 {SANS};padding:10px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}}
+#bar button{{font:700 15px {SANS};background:#fff;color:#2f5d7c;border:0;border-radius:999px;padding:8px 18px;cursor:pointer}}#ok{{font-weight:700;color:#ffe9a8}}</style></head>
+<body style="margin:0;padding:0;background:{DESK};">
+<div id="bar"><button id="cp">複製信件</button><span>按了之後到 Gmail 開新郵件，在內文按「貼上」（Ctrl＋V／⌘V）。主旨建議：周周房市新報 {MONTH} 月號｜年末大放送到 12/31</span><span id="ok"></span></div>
+<div id="mail">{body}</div>
+<script>document.getElementById("cp").onclick=function(){{var r=document.createRange();r.selectNodeContents(document.getElementById("mail"));var s=getSelection();s.removeAllRanges();s.addRange(r);
+var ok=false;try{{ok=document.execCommand("copy")}}catch(e){{}}document.getElementById("ok").textContent=ok?"✓ 已複製，去 Gmail 貼上":"已經幫你全選了，請按 Ctrl＋C（⌘C）複製";if(ok)s.removeAllRanges();}};</script>
+</body></html>'''
+    open(out, "w", encoding="utf-8").write(html)
+    print("ok", out)
+    # LINE 文字版（LINE 不吃 HTML；一則訊息 5,000 字以內）
+    MODE = "line"
+    yen = lambda v: man(v).replace("萬円", "萬").replace("億円", "億") + "日圓"
+    L = [f"📰 周周房市新報｜{MONTH} 月號", "",
+         "你好，我是周周～",
+         "12 月是「年末大放送」：兩間已經蓋好的新築一戶建，找我才有的限時價格，到 12/31 為止。", "",
+         f"🏠 {HERO['name']}｜新築一戶建",
+         "旗の台站徒步 4 分・LDK 約 28.7 帖・已完工可即時交屋",
+         f"原價 {yen(HERO['orig'])} → {yen(HERO['price'])}（含稅）",
+         utm(f"prop-{HERO['id']}.html", HERO["id"]), ""]
+    SHORT = {"yutaka4-p3": "新築一戶建・LDK 約 24 帖・已完工｜限時直降 2,000 萬",
+             "newwell-sangenjaya505": "5 樓 1LDK 41.70㎡・11 月全新翻新・可即時交屋",
+             "ober-shibuya107": "角間 1LDK 39.10㎡・10 月全新翻新"}
+    for p_ in PICKS:
+        L += [f"🏠 {p_['area']}", SHORT.get(p_["id"], p_["d"]), f"{yen(p_['price'])}（含稅）", utm(f"prop-{p_['id']}.html", p_["id"]), ""]
+    L += ["📌 年底交屋提醒",
+          "法務局、區公所 12/29～1/3 休息，銀行 12/31～1/3 也休，年內能交屋的最後一天是 12/28（一）。想年前交屋，貸款和契約要早點開始，我幫你倒推時程。", "",
+          "🌏 外國人買房，這個月要知道的事"]
+    L += ["・" + n[0] + "｜" + {"登記": "2026/10 起，所有權登記要申報國籍（日本人也一樣）", "土地": "政府在研議，依報導一般住宅公寓目前沒有新限制",
+                               "簽證": "經營管理簽證要資本金 3,000 萬日圓起；買房本身不等於取得簽證", "利率": "日銀 12/17～18 開會，可能再升息"}[n[0]] for n in NEWS]
+    L += ["", "🗺 東京房價地圖：23 區每個町實際成交多少、5 年漲多少，每週更新", utm("tokyo-price-map.html", "pricemap"), "",
+          "🔑 租屋也可以找我：王子、日暮里、志茂有新築的房間（空房請私訊確認）", utm("properties.html", "rent").replace("?utm", "?cat=rent&utm"), "",
+          "有興趣的直接回我訊息就好，在其他網站看到的物件也可以丟給我 🙌", "",
+          f"※ 價格含稅、為 {ASOF} 時點，可能已售出或變動。旗の台・豐町為売主（自社物件），其他為仲介。貸款依銀行審查為準。",
+          "株式会社アンドプラス｜宅地建物取引業 東京都知事(2)第102938号"]
+    txt = "\n".join(L)
+    assert len(txt) < 5000, len(txt)
+    out2 = SP + f"/周周房市新報-{ISSUE}-LINE.txt"
+    open(out2, "w", encoding="utf-8").write(txt)
+    print("ok", out2, len(txt), "字")
+    sys.exit(0)
+elif MODE == "art":
     out = SP + "/mail-art/email.html"
     html = '<title>電子報寄信版 ' + MONTH + ' 月號</title>\n<style>body{margin:0;background:' + DESK + '}</style>\n' + BODY.replace("{{ contact.FIRSTNAME | default : '' }}", '（會員名字）').replace('{{ unsubscribe }}', '#')
     for f in set(USED):
