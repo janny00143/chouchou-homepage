@@ -18,6 +18,9 @@ const API = "https://www.reinfolib.mlit.go.jp/ex-api/external/XIT001";
 const CODES = Array.from({ length: 23 }, (_, i) => String(13101 + i));
 const MS_BANDS = [[0, 40], [40, 60], [60, 80], [80, 100], [100, 9999]];   // 跟 match.js 的公寓面積帶一致
 const AGE_BANDS = [[0, 10], [10, 20], [20, 30], [30, 999]];
+// 2026-12-03 周周：「一戶建和土地也接上成交價」——面積帶跟 souba.json 的 types.hnew／hused（建物面積）、land（土地面積）一致
+const HOUSE_BANDS = [[0, 80], [80, 100], [100, 120], [120, 9999]];
+const LAND_BANDS = [[0, 60], [60, 80], [80, 100], [100, 120], [120, 9999]];
 
 function get(url) {
   const args = ["-sS", "-m", "60", "--compressed", "-w", "\n%{http_code}", "-H", "Accept: application/json"];
@@ -46,6 +49,7 @@ function builtAge(s, period) {
   let ok = 0;
   for (const code of CODES) {
     const ms = MS_BANDS.map(() => AGE_BANDS.map(() => [])), all = MS_BANDS.map(() => []), land = [];
+    const hNew = HOUSE_BANDS.map(() => []), hUsed = HOUSE_BANDS.map(() => []), landT = LAND_BANDS.map(() => []), landU = LAND_BANDS.map(() => []);
     let n = 0;
     for (const [y, k] of qs) {
       const r = get(`${API}?year=${y}&quarter=${k}&area=13&city=${code}&priceClassification=01&language=ja`);
@@ -58,7 +62,15 @@ function builtAge(s, period) {
           const a = +t.Area, ag = builtAge(t.BuildingYear, t.Period), bi = bandIdx(MS_BANDS, a), ai = ag == null ? -1 : bandIdx(AGE_BANDS, ag);
           if (bi >= 0) all[bi].push(Math.round(price));   // 不分屋齡（屋齡不明的也算進來）
           if (bi >= 0 && ai >= 0) { ms[bi][ai].push(Math.round(price)); n++; }
-        } else if (/宅地\(土地\)/.test(t.Type) && +t.UnitPrice > 0) { land.push(Math.round(+t.UnitPrice / 1000) / 10); n++; }   // ㎡單價（萬円）
+        } else if (/宅地\(土地\)/.test(t.Type) && +t.UnitPrice > 0) {
+          land.push(Math.round(+t.UnitPrice / 1000) / 10); n++;   // ㎡單價（萬円）
+          const la = +t.Area, li = la > 0 ? bandIdx(LAND_BANDS, la) : -1;
+          if (li >= 0) { landT[li].push(Math.round(price)); landU[li].push(Math.round(price / (la / 3.30579) * 10) / 10); }   // 總價（萬円）・坪單價（萬円/坪）
+        } else if (/宅地\(土地と建物\)/.test(t.Type)) {
+          // 一戶建：建物面積（延床）分帶；屋齡 ≤1 年算新築、其餘算中古（建築年不明的不算）
+          const fa = +t.TotalFloorArea, hi = fa > 0 ? bandIdx(HOUSE_BANDS, fa) : -1, ag = builtAge(t.BuildingYear, t.Period);
+          if (hi >= 0 && ag != null) { (ag <= 1 ? hNew : hUsed)[hi].push(Math.round(price)); n++; }
+        }
       }
       await new Promise(r => setTimeout(r, 1200));
     }
@@ -66,7 +78,9 @@ function builtAge(s, period) {
       n,
       ms: ms.map(row => row.map(v => ({ n: v.length, med: median(v) }))),
       all: all.map(v => ({ n: v.length, med: median(v) })),   // 面積帶 × 全部屋齡（match.js 的「實際成交」欄用這個）
-      land: { n: land.length, sqm: median(land) }
+      land: { n: land.length, sqm: median(land) },
+      house: { new: hNew.map(v => ({ n: v.length, med: median(v) })), used: hUsed.map(v => ({ n: v.length, med: median(v) })) },
+      landB: landT.map((v, i) => ({ n: v.length, med: median(v), tsubo: median(landU[i]) }))
     };
     if (n) ok++;
   }

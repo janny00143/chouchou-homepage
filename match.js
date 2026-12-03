@@ -350,15 +350,17 @@
   }
   function secWard() {
     var ws = st.wards.slice(0, 3), isLand = TY() === "land";
-    /* 國交省實際成交價（mlit.js，fetch-mlit.cjs 產生）：只用在公寓，跟 SUUMO 開價並列；成交不到 3 筆顯示「—」 */
-    var ML = window.MLIT, showDeal = TY() === "ms" && ML && ML.wards;
+    /* 國交省實際成交價（mlit.js，fetch-mlit.cjs 產生），跟 SUUMO 開價並列；成交不到 3 筆顯示「—」。
+       2026-12-03 周周：一戶建（新築／中古，建物面積帶）與土地（土地面積帶，總價）也接上 */
+    var ML = window.MLIT, ty = TY(), showDeal = !!(ML && ML.wards && (ty === "ms" || (ty === "hnew" || ty === "hused") && ML.wards["13101"] && ML.wards["13101"].house || ty === "land" && ML.wards["13101"] && ML.wards["13101"].landB));
+    var dealArr = function (MW) { return !MW ? null : ty === "ms" ? MW.all : ty === "hnew" ? (MW.house || {}).new : ty === "hused" ? (MW.house || {}).used : ty === "land" ? MW.landB : null; };
     return '<div class="msec"><h3>' + fmt(T.secWard, { noun: T.typeNoun[TY()] }) + '</h3>' + ws.map(function (c) {
       var w = DATA().wards[c], lp = W[c];
       if (!w) return '<div class="mward"><div class="mwh"><b>' + T.wardNames[c] + '</b></div><p class="msub">' + T.fewData + '</p></div>';
       var MW = showDeal ? ML.wards[c] : null;
       var rows = w.bands.map(function (b, i) {
         var has = b.n >= 2 && b.med != null, okB = st.budget ? (has && b.med <= st.budget) : null;
-        var dl = MW && MW.all && MW.all[i], dcell = showDeal ? '<td class="num">' + (dl && dl.n >= 3 && dl.med != null ? fmtMan(dl.med) + '<small class="dn">' + fmt(T.dealN, { n: dl.n }) + '</small>' : '—') + '</td>' : '';
+        var da = dealArr(MW), dl = da && da[i], dcell = showDeal ? '<td class="num">' + (dl && dl.n >= 3 && dl.med != null ? fmtMan(dl.med) + '<small class="dn">' + fmt(T.dealN, { n: dl.n }) + '</small>' : '—') + '</td>' : '';
         var rng = isLand ? (b.tsubo ? fmt(T.tsuboAt2, { t: b.tsubo.toFixed(1) }) : T.fewData) : (has ? fmtMan(b.lo) + '〜' + fmtMan(b.hi) : T.fewData);
         return '<tr' + (st.band === i ? ' class="hl"' : '') + '><td>' + shortL()[i] + '</td><td class="num">' + (has ? fmtMan(b.med) + fxSpan(b.med) : '—') + '</td>' + dcell + '<td class="num rng">' + rng + '</td>' + (st.budget ? '<td>' + (!has ? '' : okB ? '<span class="ok">✓</span>' : '<span class="ng">✕</span>') + '</td>' : '') + '</tr>';
       }).join("");

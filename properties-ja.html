@@ -524,7 +524,7 @@ footer a{color:#d6d3d1;text-decoration:none}
       var h=[RL(r.title),r.name,RL(r.ward),(RL(r.station)||[]).join(" "),r.layout,(RL(r.tags)||[]).join(" ")].join(" ");
       return kw.split(/\s+/).every(function(w){return !w||h.indexOf(w)>-1||conv(h).indexOf(w)>-1;});
     });
-    var intro='<div class="rentintro" style="grid-column:1/-1"><b>賃貸のお部屋探しもお任せください</b><span>掲載中の賃貸物件です。他のサイトで見つけたお部屋も、URLを送っていただければ空室確認・内見のご案内をいたします。</span><a href="tokyo-apartment-rental-ja.html">はじめての東京のお部屋探し ›</a></div>';
+    var intro='<div class="rentintro" style="grid-column:1/-1"><b>賃貸のお部屋探しもお任せください</b><span>掲載中の賃貸物件です。賃貸は動きが早いため、最新の空室状況はLINEで直接お問い合わせください。他のサイトで見つけたお部屋も、URLを送っていただければ空室確認・内見のご案内をいたします。</span><a href="tokyo-apartment-rental-ja.html">はじめての東京のお部屋探し ›</a></div>';
     grid.innerHTML=intro+(items.length?items.map(rentCard).join(""):'<div class="empty" style="grid-column:1/-1"><p>該当する賃貸物件がありません。ご希望のエリアとご予算をお知らせください。</p><div style="margin-top:14px"><a class="btn-line big" href="'+LINE+'" target="_blank" rel="noopener">＋ LINEで条件を伝える</a></div></div>');
     if(window._pmapUpdate)window._pmapUpdate([]);
     var _c1=document.getElementById("msCnt"),_c2=document.getElementById("msCnt2");

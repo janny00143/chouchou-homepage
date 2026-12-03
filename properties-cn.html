@@ -531,7 +531,7 @@ footer a{color:#d6d3d1;text-decoration:none}
       var h=[RL(r.title),r.name,RL(r.ward),(RL(r.station)||[]).join(" "),r.layout,(RL(r.tags)||[]).join(" ")].join(" ");
       return kw.split(/\s+/).every(function(w){return !w||h.indexOf(w)>-1||conv(h).indexOf(w)>-1;});
     });
-    var intro='<div class="rentintro" style="grid-column:1/-1"><b>周周也有接租屋</b><span>这里是我手上的租屋物件。在 SUUMO 等其他网站看到喜欢的租屋，也可以把网址传给我，我帮你问、带你看房、全程中文。</span><a href="tokyo-apartment-rental-cn.html">第一次在东京租房？看这篇 ›</a></div>';
+    var intro='<div class="rentintro" style="grid-column:1/-1"><b>周周也有接租屋</b><span>这里是我手上的租屋物件。租屋流动很快，空房状况请直接私讯我确认最准确。在 SUUMO 等其他网站看到喜欢的租屋，也可以把网址传给我，我帮你问、带你看房、全程中文。</span><a href="tokyo-apartment-rental-cn.html">第一次在东京租房？看这篇 ›</a></div>';
     grid.innerHTML=intro+(items.length?items.map(rentCard).join(""):'<div class="empty" style="grid-column:1/-1"><p>目前没有符合的租屋。告诉我你想住的区域和预算，我帮你找。</p><div style="margin-top:14px"><a class="btn-line big" href="'+LINE+'" target="_blank" rel="noopener">＋ LINE 告诉周周你的条件</a></div></div>');
     if(window._pmapUpdate)window._pmapUpdate([]);
     var _c1=document.getElementById("msCnt"),_c2=document.getElementById("msCnt2");

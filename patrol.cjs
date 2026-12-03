@@ -44,7 +44,7 @@ const OK = {
   // D1：日期已過、但周周說「晚點處理」的物件（站上先維持原樣，不每天報 FAIL）
   //  ・tsuruhashi-ren（大阪・鶴橋）：「11月上旬開始營運」沒有新資料，周周 2026-11 說晚點處理
   //  ・kyoto-uta（京都・十條 町家民宿）：「2026年9月中旬預計營運」過期，2026-11-19 巡邏新抓到、已問周周（同一家リアルエステート）
-  knownExpired: new Set(["tsuruhashi-ren", "kyoto-uta"]),
+  knownExpired: new Set(["tsuruhashi-ren", "kyoto-uta", "bentencho"]),  // bentencho：周周 2026-12-03「大阪就繼續留著」
   // D3：介面／文案提到其他公司，但屬於制度說明、不是叫客人去找別人的（逐條確認後才加）
   /* D11：周周確認過、現場感受說法沒問題的物件（id → 確認過的字）。新物件上架寫了這類字，D11 會列出來給周周看一次，她說 OK 就加進來。 */
   feelOk: {},
