@@ -39,13 +39,12 @@
     map = L.map("pmMap", { zoomControl: false, zoomSnap: .5, minZoom: 10, maxZoom: 18 }).setView(mob ? [35.69, 139.73] : [35.685, 139.71], mob ? 10.5 : 11);
     L.control.zoom({ position: "topright" }).addTo(map); window.PM_MAP = map;
     // 底圖三選一（周周 11/30：「還有哪種地圖」）：都是國土地理院的免費圖磚，不用金鑰
-    /* 周周 12/03「這個地圖太花」→「簡潔」改用國土地理院白地図（沒有地名、路名、符號，只剩輪廓；原生只到 zoom 14，再放大用 14 的圖磚撐） */
-    var BASES = { pale: ["https://cyberjapandata.gsi.go.jp/xyz/blank/{z}/{x}/{y}.png", "pmtile-blank", 14], std: ["https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png", "pmtile-std"], photo: ["https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/{z}/{x}/{y}.jpg", "pmtile-photo"] };
+    var BASES = { pale: ["https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png", "pmtile"], std: ["https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png", "pmtile-std"], photo: ["https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/{z}/{x}/{y}.jpg", "pmtile-photo"] };
     var bk = "pale"; try { bk = localStorage.getItem("pm_base") || "pale"; } catch (e) { } if (!BASES[bk]) bk = "pale";
     var baseL = null;
     function setBase(k) {
       if (baseL) map.removeLayer(baseL);
-      baseL = L.tileLayer(BASES[k][0], { maxZoom: 18, maxNativeZoom: BASES[k][2] || 18, className: BASES[k][1], attribution: '<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">地理院タイル</a> ｜ ' + esc(T.srcShort) }).addTo(map); baseL.bringToBack();
+      baseL = L.tileLayer(BASES[k][0], { maxZoom: 18, className: BASES[k][1], attribution: '<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">地理院タイル</a> ｜ ' + esc(T.srcShort) }).addTo(map); baseL.bringToBack();
       try { localStorage.setItem("pm_base", k); } catch (e) { }
       document.querySelectorAll("#pmBase button").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-k") === k); });
     }
@@ -100,7 +99,7 @@
     }
     if (z >= 13) boxes = drawProps();
     if (z <= 12) D.wards.forEach(function (w) { if (w.ll && val(w) != null) list.push({ w: w, ll: w.ll, n: 1e6, lvl: "w" }); });
-    else D.wards.forEach(function (w) { w.d.forEach(function (d) { if (val(d) != null && cnt(d) >= (z >= 15 ? 1 : z >= 14 ? 2 : 3)) list.push({ w: w, d: d, ll: d.ll, n: cnt(d), lvl: "d" }); }); });
+    else D.wards.forEach(function (w) { w.d.forEach(function (d) { if (val(d) != null && cnt(d) >= (z >= 15 ? 1 : 2)) list.push({ w: w, d: d, ll: d.ll, n: cnt(d), lvl: "d" }); }); });
     var vals = list.map(function (x) { return val(x.d || x.w); }).sort(function (a, b) { return a - b; });
     var B = map.getBounds().pad(.15);
     list = list.filter(function (x) { return B.contains(x.ll); }).sort(function (a, b) { return b.n - a.n; });
