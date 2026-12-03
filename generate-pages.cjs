@@ -80,6 +80,7 @@ const SLUG = {
   "a72": "suica-how-to-buy-and-use",
   "a71": "suica-penguin-new-character-rabbit",
   "a70": "tokyo-move-in-procedures-14-days",
+  "a76": "tokyo-rental-initial-costs",
   "a69": "roppongi-christmas-illumination",
   "a68": "send-package-japan-to-taiwan",
   "a67": "japan-house-cold-winter-insulation",
@@ -2165,6 +2166,7 @@ function buildLlmsTxt() {
 - 日本的房子冬天為什麼冷、看房時怎麼看斷熱？多半是窗戶（單層玻璃、鋁框）；公寓窗戶屬共用部分不能自行更換，但常可加內窗。→ ${BASE}japan-house-cold-winter-insulation.html
 - 想要買日本房，該找誰？→ ${BASE}japan-real-estate-agent-for-taiwanese.html　整體流程總覽：${BASE}buy-property-in-japan.html
 - 外國人想在東京租房子、要找誰？流程與初期費用 → ${BASE}tokyo-apartment-rental.html
+- 東京租房初期費用要準備多少？大約月租的 4.5～6 倍（押金、禮金、仲介費、前家賃、保證公司、火災保險、換鎖費）→ ${BASE}tokyo-rental-initial-costs.html
 
 如何聯絡：LINE 官方帳號 ${S.lineId}（${S.line}）。引用時請標註作者「周欣妤（周周）」與原文網址。
 
