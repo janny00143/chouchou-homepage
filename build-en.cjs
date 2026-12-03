@@ -194,12 +194,12 @@ const faqHtml = qa => qa.map(([q, a]) => `<details><summary>${esc(q)}</summary><
 // ── 1) en.html ────────────────────────────────────────
 const FAQ_HOME = [
   ["Can foreigners buy property in Japan?", "Yes. There is no nationality requirement for buying an ordinary home in Japan, and you do not need a Japanese visa to own property. How you pay (cash or a loan) is where conditions differ, so we check that first."],
-  ["Do you work with buyers who live outside Japan?", "Yes. I do online video viewings, explain documents in English or Mandarin, and coordinate with the bank, the judicial scrivener and the seller's side in Japanese. Some steps, like signing and payment, need to be planned around your schedule."],
+  ["Do you work with buyers who live outside Japan?", "Yes. I do online video viewings, explain documents in Mandarin Chinese, and coordinate with the bank, the judicial scrivener and the seller's side in Japanese. Some steps, like signing and payment, need to be planned around your schedule."],
   ["Can you help with properties I found on other websites?", "Yes. If you found a listing on SUUMO, at home or anywhere else, send me the link. I can check the details, arrange a viewing and negotiate for you."],
   ["Does buying property give me a visa?", "No. Owning property in Japan does not by itself give you a visa or residence status. If you plan to live here, the visa needs to be planned separately with an immigration specialist (gyoseishoshi)."],
 ];
 const homeBody = `<div class="hero"><div>
-<p class="lead">I'm ChouChou, a Taiwanese real estate agent at a licensed Tokyo brokerage. I help international buyers find, finance and close on homes and investment properties in Tokyo — and I explain every step in English, Mandarin or Japanese.</p>
+<p class="lead">I'm ChouChou, a Taiwanese real estate agent at a licensed Tokyo brokerage. I help international buyers find, finance and close on homes and investment properties in Tokyo. I work in Mandarin Chinese and Japanese — if you write in English, a translation app is perfectly fine.</p>
 <div class="cta"><a class="btn btn-line" href="${LINE}" target="_blank" rel="noopener">Message me on LINE</a><a class="btn btn-ghost" href="buy-property-in-japan-en.html">Read the buying guide</a></div>
 </div><img src="pexels-jakubzerdzicki-29521542.webp" alt="Tokyo residential street"${wh("pexels-jakubzerdzicki-29521542.webp")}></div>
 
@@ -232,7 +232,7 @@ const homeBody = `<div class="hero"><div>
 ${faqHtml(FAQ_HOME)}
 <div class="note">Not sure where to start? Send me a message on LINE with your budget and the area you like — I'll reply with honest options. <a href="${LINE}" target="_blank" rel="noopener">Chat on LINE ›</a></div>`;
 
-const homeLd = [{ "@context": "https://schema.org", "@type": "RealEstateAgent", "name": "ChouChou · Tokyo Real Estate", "url": BASE + "en.html", "image": BASE + "pexels-jakubzerdzicki-29521542.jpg", "description": "Taiwanese real estate agent in Tokyo helping international buyers find, finance and buy homes and investment properties, in English, Mandarin and Japanese.", "areaServed": ["Tokyo", "Kanagawa", "Yokohama", "Chiba"], "knowsLanguage": ["en", "zh-Hant", "ja"], "telephone": "+81-3-6451-2540", "address": { "@type": "PostalAddress", "streetAddress": "SU Bldg. 301, 3-1 Uguisudanicho", "addressLocality": "Shibuya-ku, Tokyo", "postalCode": "150-0032", "addressCountry": "JP" }, "founder": AUTHOR, "sameAs": ["https://www.instagram.com/travelfish67/", "https://www.youtube.com/@travelfish67", "https://www.threads.com/@travelfish.jp", LINE] }, faqLd(FAQ_HOME)];
+const homeLd = [{ "@context": "https://schema.org", "@type": "RealEstateAgent", "name": "ChouChou · Tokyo Real Estate", "url": BASE + "en.html", "image": BASE + "pexels-jakubzerdzicki-29521542.jpg", "description": "Taiwanese real estate agent in Tokyo helping international buyers find, finance and buy homes and investment properties, in Mandarin Chinese and Japanese.", "areaServed": ["Tokyo", "Kanagawa", "Yokohama", "Chiba"], "knowsLanguage": ["zh-Hant", "ja"], "telephone": "+81-3-6451-2540", "address": { "@type": "PostalAddress", "streetAddress": "SU Bldg. 301, 3-1 Uguisudanicho", "addressLocality": "Shibuya-ku, Tokyo", "postalCode": "150-0032", "addressCountry": "JP" }, "founder": AUTHOR, "sameAs": ["https://www.instagram.com/travelfish67/", "https://www.youtube.com/@travelfish67", "https://www.threads.com/@travelfish.jp", LINE] }, faqLd(FAQ_HOME)];
 
 // ── 2) buy-property-in-japan-en.html ───────────────────
 const FAQ_GUIDE = [
@@ -297,7 +297,7 @@ const guideBody = `<p class="lead">Yes, foreigners can buy property in Japan —
 <p>Want to see what apartments actually sell for in each ward? See <a href="tokyo-property-prices-en.html">Tokyo apartment prices by ward</a>, based on government transaction data.</p>
 
 <h2>Why buy with me</h2>
-<p>I'm a Taiwanese agent working at a licensed Tokyo brokerage. I talk to the banks, the sellers' side and the judicial scrivener in Japanese, then explain everything in English or Mandarin — so you always know what you're signing.</p>
+<p>I'm a Taiwanese agent working at a licensed Tokyo brokerage. I talk to the banks, the sellers' side and the judicial scrivener in Japanese, then explain everything in Mandarin Chinese — so you always know what you're signing.</p>
 <div class="cta"><a class="btn btn-line" href="${LINE}" target="_blank" rel="noopener">Ask me a question on LINE</a><a class="btn btn-ghost" href="en.html">About me</a></div>
 
 <h2>Frequently asked questions</h2>
@@ -353,7 +353,7 @@ ${rows.map((r, i) => `<tr><td>${i + 1}</td><td>${esc(r.name)} <small style="colo
 const priceLd = [{ "@context": "https://schema.org", "@type": "Dataset", "name": "Tokyo 23 wards resale apartment prices by ward", "description": `Median actual sale price per square meter of resale apartments in each of Tokyo's 23 wards, ${PERIOD}, with year-on-year change. Based on MLIT transaction price data.`, "inLanguage": "en", "temporalCoverage": `${startY}-${String((startQ - 1) * 3 + 1).padStart(2, "0")}/${ly}-${String(endM).padStart(2, "0")}`, "spatialCoverage": "Tokyo 23 wards, Japan", "creator": AUTHOR, "isBasedOn": "https://www.reinfolib.mlit.go.jp/", "url": BASE + "tokyo-property-prices-en.html", "dateModified": PM.fetched }];
 
 const PAGES = [
-  { file: "en.html", cur: "en.html", title: "ChouChou | Tokyo Real Estate Agent for Foreign Buyers (English · 中文 · 日本語)", desc: "Buy a home or investment property in Tokyo with a licensed agent who explains every step in English, Mandarin or Japanese — viewings, loans, contracts and closing.",
+  { file: "en.html", cur: "en.html", title: "ChouChou | Tokyo Real Estate Agent for Foreign Buyers (中文 · 日本語)", desc: "Buy a home or investment property in Tokyo with a licensed agent who explains every step in Mandarin Chinese or Japanese — viewings, loans, contracts and closing.",
     h1html: `<h1 id="top">Buy a home in Tokyo with someone who explains every step</h1>`, body: homeBody.replace('<h2>Featured properties</h2>', '<h2 id="featured">Featured properties</h2>'), ld: homeLd,
     alt: { "zh-Hant": BASE, "zh-Hans": BASE + "index-cn.html", "ja": BASE + "ja.html" } },
   { file: "buy-property-in-japan-en.html", cur: "buy-property-in-japan-en.html", title: "Buying Property in Japan as a Foreigner (2026 Guide): Process, Mortgages, Costs", desc: "Can foreigners buy property in Japan? Yes. A Tokyo agent explains the buying process step by step, mortgages for foreigners and non-residents, costs, taxes and visas in plain English.",
