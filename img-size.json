@@ -3456,12 +3456,12 @@
   720
  ],
  "prop/prop-shinmachi2-1-pers.webp": [
-  1280,
-  853
+  1063,
+  709
  ],
  "prop/prop-shinmachi2-plan.webp": [
-  1169,
-  834
+  1280,
+  557
  ],
  "prop/prop-nishinakanobu1-p2-plan.webp": [
   1048,
@@ -6094,5 +6094,29 @@
  "img/nl-2026-12-wards.jpg": [
   1088,
   1278
+ ],
+ "prop/prop-shinmachi2-2-pers.webp": [
+  798,
+  449
+ ],
+ "prop/prop-shinmachi2-3-pers.webp": [
+  798,
+  449
+ ],
+ "prop/prop-sasazuka2-1-pers.webp": [
+  857,
+  857
+ ],
+ "prop/prop-sasazuka2-2-pers.webp": [
+  798,
+  449
+ ],
+ "prop/prop-sasazuka2-3-pers.webp": [
+  798,
+  449
+ ],
+ "prop/prop-sasazuka2-plan.webp": [
+  1280,
+  558
  ]
 }
