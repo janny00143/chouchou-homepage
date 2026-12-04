@@ -110,10 +110,6 @@ header{position:sticky;top:0;z-index:600;background:#fff;border-bottom:1px solid
 .rk a:hover{background:#f8fafc}.rk .no{color:var(--mut);font-weight:700}.rk .nm{font-weight:700;color:var(--navy)}.rk .v{font-weight:800}.rk small{font-weight:500;color:var(--mut);font-size:11px}.rk .n{color:var(--mut);font-size:12px;text-align:right}
 #pmMini{height:220px;border-radius:12px;overflow:hidden}
 .gmap{display:inline-block;margin-top:8px;font-size:13.5px;color:var(--navy);font-weight:700}
-.loan{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}@media(max-width:560px){.loan{grid-template-columns:1fr 1fr}}
-.loan label{font-size:12.5px;color:var(--mut);display:flex;flex-direction:column;gap:3px;position:relative}
-.loan input{height:38px;border:1px solid var(--line);border-radius:9px;padding:0 34px 0 10px;font:inherit;font-size:15px;width:100%}
-.loan span{position:absolute;right:9px;bottom:9px;font-size:12px}
 .lres{margin-top:10px;background:#f0f9ff;border-radius:12px;padding:12px 14px;font-size:14px}.lres b{font-size:16px}.lres .big{font-size:22px;color:var(--navy)}
 .nps{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
 .np{border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:13px}.np img,.np .noimg{width:100%;height:110px;object-fit:cover;display:block;background:#f1f5f9}
@@ -170,11 +166,7 @@ area:"专有面积", floorArea:"建物面积", landArea:"土地面积", age:"屋
 noRecent:"近 1 年这个类型在这里没有成交纪录。", recentNote:"国土交通省公开的成交资料只到「町」，不公开大楼名称和门牌；同一笔交易的价格与面积以官方公布为准。",
 rankTitle:function(w){return w+" 各町行情排行（近 1 年）";},
 mapTitle:"位置", gmap:"用 Google 地图看这一带的街景 ›",
-loanTitle:"房贷试算", loanPrice:"房价", loanDown:"头期款", loanRate:"利率（年）", loanYears:"年限", yearsU:"年",
-loanAmt:"贷款金额", monthly:"每月约", yenPerMonth:"円",
 refMs:"这一带近 1 年均价 × 约 60㎡（18 坪）", refHouse:"这一带近 1 年均价 × 30 坪",
-loanNote:function(r,f){return "房价预设＝"+r+"；利率预设＝Flat35 "+(f?f.year+" 年 "+f.month+" 月最频利率":"")+"。能不能贷、可贷成数依个案与银行审查为准。";},
-loanMore:"更完整的房贷试算 ›",
 propsTitle:"周周在这一带的物件", propsNote:"上面的行情是这一带「所有屋龄、屋况」的成交中位数，连屋龄 40、50 年的老公寓也算在里面；新筑、全新翻新、离车站近的房子，价格本来就会比较高。想比条件接近的，可以切换上面的屋龄、新耐震或「已翻新」（新耐震是用建造年 1982 年后粗估，实际要看建筑确认日）。成交资料是几个月前的纪录，这一年行情还在往上。", noProps:"这一带目前没有周周的物件。在 SUUMO、at home 看到喜欢的房子，也可以把网址传给周周，我帮你看、帮你谈。", allProps:"看全部物件 ›",
 askTitle:"快速问周周", asks:["这一带治安好吗","学区怎么样","适合自住还是出租","这一带的房子好卖吗","生活机能方便吗","外国人可以在这里贷款买房吗","我的预算在这里买得到什么"],
 askMsg:function(nm,q){return "周周你好，我在网站的东京房价地图看到「"+nm+"」，想问："+q;}, askDefault:"想了解这一带的房子",
@@ -188,7 +180,7 @@ wardNames:{"千代田区": "千代田区", "中央区": "中央区", "港区": "
 <script src="area-viz.js"></script>
 <script src="properties.js"></script>
 
-<script src="pricemap-ui.js"></script>
+<script src="pricemap-ui.js?v=69332034"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" onload="document.dispatchEvent(new Event('pm-leaflet'))"></script>
 <script src="imgguard.js" defer></script>
 </body>

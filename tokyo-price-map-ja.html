@@ -110,10 +110,6 @@ header{position:sticky;top:0;z-index:600;background:#fff;border-bottom:1px solid
 .rk a:hover{background:#f8fafc}.rk .no{color:var(--mut);font-weight:700}.rk .nm{font-weight:700;color:var(--navy)}.rk .v{font-weight:800}.rk small{font-weight:500;color:var(--mut);font-size:11px}.rk .n{color:var(--mut);font-size:12px;text-align:right}
 #pmMini{height:220px;border-radius:12px;overflow:hidden}
 .gmap{display:inline-block;margin-top:8px;font-size:13.5px;color:var(--navy);font-weight:700}
-.loan{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}@media(max-width:560px){.loan{grid-template-columns:1fr 1fr}}
-.loan label{font-size:12.5px;color:var(--mut);display:flex;flex-direction:column;gap:3px;position:relative}
-.loan input{height:38px;border:1px solid var(--line);border-radius:9px;padding:0 34px 0 10px;font:inherit;font-size:15px;width:100%}
-.loan span{position:absolute;right:9px;bottom:9px;font-size:12px}
 .lres{margin-top:10px;background:#f0f9ff;border-radius:12px;padding:12px 14px;font-size:14px}.lres b{font-size:16px}.lres .big{font-size:22px;color:var(--navy)}
 .nps{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
 .np{border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:13px}.np img,.np .noimg{width:100%;height:110px;object-fit:cover;display:block;background:#f1f5f9}
@@ -165,11 +161,7 @@ area:"専有面積", floorArea:"延床面積", landArea:"土地面積", age:"築
 noRecent:"直近1年、この種別の成約事例はありません。", recentNote:"国土交通省の公開データは町単位までで、建物名・番地は公表されていません。",
 rankTitle:function(w){return w+"の町別相場ランキング（直近1年）";},
 mapTitle:"位置", gmap:"Googleマップでこのエリアを見る ›",
-loanTitle:"住宅ローン試算", loanPrice:"物件価格", loanDown:"頭金", loanRate:"金利（年）", loanYears:"返済期間", yearsU:"年",
-loanAmt:"借入額", monthly:"毎月の返済額", yenPerMonth:"円",
 refMs:"このエリアの直近1年の平均 × 約60㎡（18坪）", refHouse:"このエリアの直近1年の平均 × 30坪",
-loanNote:function(r,f){return "物件価格の初期値＝"+r+"、金利の初期値＝フラット35 "+(f?f.year+"年"+f.month+"月の最頻金利":"")+"。融資の可否・融資額は金融機関の審査によります。";},
-loanMore:"詳しいローン計算 ›",
 propsTitle:"このエリアの周周の物件", propsNote:"上記の相場は、築年数や状態を問わないすべての成約の中央値で、築40〜50年の物件も含まれます。新築・フルリノベーション済み・駅近の物件は、相場より高くなるのが一般的です。条件の近い事例は、上の築年数・新耐震・「リフォーム済」で絞り込めます（新耐震は建築年1982年以降で概算しており、正確には建築確認日でご確認ください）。また、成約データは数か月前のもので、この1年も相場は上昇傾向にあります。", noProps:"このエリアで現在ご紹介中の物件はございません。ポータルサイトで気になる物件があれば、URLをお送りください。", allProps:"物件一覧を見る ›",
 askTitle:"周周に質問する", asks:["治安はどうですか","学区はどうですか","自住と賃貸どちら向きですか","売却しやすいエリアですか","生活の利便性は","外国籍でも住宅ローンを組めますか","予算でどんな物件が買えますか"],
 askMsg:function(nm,q){return "周周さん、東京価格マップで「"+nm+"」を見ました。質問です："+q;}, askDefault:"このエリアの物件について教えてください",
@@ -184,7 +176,7 @@ wardNames:{}
 <script src="properties.js"></script>
 <script src="properties-ja.js"></script>
 
-<script src="pricemap-ui.js"></script>
+<script src="pricemap-ui.js?v=69332034"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" onload="document.dispatchEvent(new Event('pm-leaflet'))"></script>
 <script src="imgguard.js" defer></script>
 </body>

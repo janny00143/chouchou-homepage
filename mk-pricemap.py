@@ -6,6 +6,8 @@
 """
 import json, os, re
 ROOT = os.path.dirname(os.path.abspath(__file__))
+import hashlib
+UIV = hashlib.md5(open(os.path.join(ROOT, "pricemap-ui.js"), "rb").read()).hexdigest()[:8]
 LANGREDIR = open(os.path.join(ROOT, "tool-loan.html"), encoding="utf-8").read().split("\n")[3]
 LANGREDIR_JA = open(os.path.join(ROOT, "tool-loan-ja.html"), encoding="utf-8").read().split("\n")[3]
 BASE = "https://chouchouinjapan.com/"
@@ -32,11 +34,7 @@ area:"專有面積", floorArea:"建物面積", landArea:"土地面積", age:"屋
 noRecent:"近 1 年這個類型在這裡沒有成交紀錄。", recentNote:"國土交通省公開的成交資料只到「町」，不公開大樓名稱和門牌；同一筆交易的價格與面積以官方公布為準。",
 rankTitle:function(w){return w+" 各町行情排行（近 1 年）";},
 mapTitle:"位置", gmap:"用 Google 地圖看這一帶的街景 ›",
-loanTitle:"房貸試算", loanPrice:"房價", loanDown:"頭期款", loanRate:"利率（年）", loanYears:"年限", yearsU:"年",
-loanAmt:"貸款金額", monthly:"每月約", yenPerMonth:"円",
 refMs:"這一帶近 1 年均價 × 約 60㎡（18 坪）", refHouse:"這一帶近 1 年均價 × 30 坪",
-loanNote:function(r,f){return "房價預設＝"+r+"；利率預設＝Flat35 "+(f?f.year+" 年 "+f.month+" 月最頻利率":"")+"。能不能貸、可貸成數依個案與銀行審查為準。";},
-loanMore:"更完整的房貸試算 ›",
 propsTitle:"周周在這一帶的物件", propsNote:"上面的行情是這一帶「所有屋齡、屋況」的成交中位數，連屋齡 40、50 年的老公寓也算在裡面；新築、全新翻新、離車站近的房子，價格本來就會比較高。想比條件接近的，可以切換上面的屋齡、新耐震或「已翻新」（新耐震是用建造年 1982 年後粗估，實際要看建築確認日）。成交資料是幾個月前的紀錄，這一年行情還在往上。", noProps:"這一帶目前沒有周周的物件。在 SUUMO、at home 看到喜歡的房子，也可以把網址傳給周周，我幫你看、幫你談。", allProps:"看全部物件 ›",
 askTitle:"快速問周周", asks:["這一帶治安好嗎","學區怎麼樣","適合自住還是出租","這一帶的房子好賣嗎","生活機能方便嗎","外國人可以在這裡貸款買房嗎","我的預算在這裡買得到什麼"],
 askMsg:function(nm,q){return "周周你好，我在網站的東京房價地圖看到「"+nm+"」，想問："+q;}, askDefault:"想了解這一帶的房子",
@@ -65,11 +63,7 @@ area:"専有面積", floorArea:"延床面積", landArea:"土地面積", age:"築
 noRecent:"直近1年、この種別の成約事例はありません。", recentNote:"国土交通省の公開データは町単位までで、建物名・番地は公表されていません。",
 rankTitle:function(w){return w+"の町別相場ランキング（直近1年）";},
 mapTitle:"位置", gmap:"Googleマップでこのエリアを見る ›",
-loanTitle:"住宅ローン試算", loanPrice:"物件価格", loanDown:"頭金", loanRate:"金利（年）", loanYears:"返済期間", yearsU:"年",
-loanAmt:"借入額", monthly:"毎月の返済額", yenPerMonth:"円",
 refMs:"このエリアの直近1年の平均 × 約60㎡（18坪）", refHouse:"このエリアの直近1年の平均 × 30坪",
-loanNote:function(r,f){return "物件価格の初期値＝"+r+"、金利の初期値＝フラット35 "+(f?f.year+"年"+f.month+"月の最頻金利":"")+"。融資の可否・融資額は金融機関の審査によります。";},
-loanMore:"詳しいローン計算 ›",
 propsTitle:"このエリアの周周の物件", propsNote:"上記の相場は、築年数や状態を問わないすべての成約の中央値で、築40〜50年の物件も含まれます。新築・フルリノベーション済み・駅近の物件は、相場より高くなるのが一般的です。条件の近い事例は、上の築年数・新耐震・「リフォーム済」で絞り込めます（新耐震は建築年1982年以降で概算しており、正確には建築確認日でご確認ください）。また、成約データは数か月前のもので、この1年も相場は上昇傾向にあります。", noProps:"このエリアで現在ご紹介中の物件はございません。ポータルサイトで気になる物件があれば、URLをお送りください。", allProps:"物件一覧を見る ›",
 askTitle:"周周に質問する", asks:["治安はどうですか","学区はどうですか","自住と賃貸どちら向きですか","売却しやすいエリアですか","生活の利便性は","外国籍でも住宅ローンを組めますか","予算でどんな物件が買えますか"],
 askMsg:function(nm,q){return "周周さん、東京価格マップで「"+nm+"」を見ました。質問です："+q;}, askDefault:"このエリアの物件について教えてください",
@@ -194,10 +188,6 @@ header{position:sticky;top:0;z-index:600;background:#fff;border-bottom:1px solid
 .rk a:hover{background:#f8fafc}.rk .no{color:var(--mut);font-weight:700}.rk .nm{font-weight:700;color:var(--navy)}.rk .v{font-weight:800}.rk small{font-weight:500;color:var(--mut);font-size:11px}.rk .n{color:var(--mut);font-size:12px;text-align:right}
 #pmMini{height:220px;border-radius:12px;overflow:hidden}
 .gmap{display:inline-block;margin-top:8px;font-size:13.5px;color:var(--navy);font-weight:700}
-.loan{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}@media(max-width:560px){.loan{grid-template-columns:1fr 1fr}}
-.loan label{font-size:12.5px;color:var(--mut);display:flex;flex-direction:column;gap:3px;position:relative}
-.loan input{height:38px;border:1px solid var(--line);border-radius:9px;padding:0 34px 0 10px;font:inherit;font-size:15px;width:100%}
-.loan span{position:absolute;right:9px;bottom:9px;font-size:12px}
 .lres{margin-top:10px;background:#f0f9ff;border-radius:12px;padding:12px 14px;font-size:14px}.lres b{font-size:16px}.lres .big{font-size:22px;color:var(--navy)}
 .nps{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
 .np{border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:13px}.np img,.np .noimg{width:100%;height:110px;object-fit:cover;display:block;background:#f1f5f9}
@@ -271,7 +261,7 @@ def page(k):
 <script src="area-viz.js"></script>
 <script src="properties.js"></script>
 {pj}
-<script src="pricemap-ui.js"></script>
+<script src="pricemap-ui.js?v={UIV}"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" onload="document.dispatchEvent(new Event('pm-leaflet'))"></script>
 <script src="imgguard.js" defer></script>
 </body>
