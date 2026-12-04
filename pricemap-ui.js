@@ -246,15 +246,6 @@
     // 小地圖＋街景
     var c = d ? d.ll : w.ll;
     if (c) h.push('<section><h3>' + esc(T.mapTitle) + '</h3><div id="pmMini"></div><a class="gmap" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent("東京都" + w.name + (d ? d.name : "")) + '">' + esc(T.gmap) + '</a></section>');
-    // 房貸試算
-    if (s && s.y1) {
-      var ref = st.type === "ms" ? Math.round(s.y1 * 18.15) : (st.type === "house" ? Math.round(s.y1 * 30) : Math.round(s.y1 * 30));
-      h.push('<section><h3>' + esc(T.loanTitle) + '</h3><div class="loan"><label>' + esc(T.loanPrice) + '<input id="lnP" type="number" inputmode="numeric" value="' + ref + '"><span>' + esc(T.man) + esc(T.yen) + '</span></label>' +
-        '<label>' + esc(T.loanDown) + '<input id="lnD" type="number" inputmode="numeric" value="10"><span>%</span></label>' +
-        '<label>' + esc(T.loanRate) + '<input id="lnR" type="number" step="0.01" value="' + ((window.FLAT35 && FLAT35.rate) || 2) + '"><span>%</span></label>' +
-        '<label>' + esc(T.loanYears) + '<input id="lnY" type="number" value="35"><span>' + esc(T.yearsU) + '</span></label></div>' +
-        '<div class="lres" id="lnOut"></div><p class="note">' + esc(T.loanNote(st.type === "ms" ? T.refMs : T.refHouse, window.FLAT35)) + ' <a href="tool-loan' + SUF + '.html">' + esc(T.loanMore) + '</a></p></section>');
-    }
     // 周周的物件
     var NP = near(w, d);
     h.push('<section><h3>' + esc(T.propsTitle) + '</h3>' + (NP.length && T.propsNote ? '<p class="note pn">' + esc(T.propsNote) + '</p>' : "") + (NP.length ? '<div class="nps">' + NP.map(function (p) {
@@ -289,15 +280,6 @@
     }); });
     // 小地圖
     if (c && window.L) { setTimeout(function () { var mm = L.map("pmMini", { zoomControl: false, attributionControl: false, dragging: false, scrollWheelZoom: false }).setView(c, d ? 15 : 13); L.tileLayer("https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png").addTo(mm); L.circle(c, { radius: d ? 350 : 1600, color: "#e11d48", weight: 2, fillOpacity: .08 }).addTo(mm); NP.forEach(function (p) { L.circleMarker(PGEO[p.id], { radius: 6, color: "#fff", weight: 2, fillColor: "#e11d48", fillOpacity: 1 }).addTo(mm); }); }, 30); }
-    // 房貸
-    var calc = function () {
-      var P0 = +($("lnP") || {}).value * 10000, dn = +($("lnD") || {}).value / 100, r = +($("lnR") || {}).value / 100 / 12, n = +($("lnY") || {}).value * 12, out = $("lnOut"); if (!out) return;
-      var Lm = P0 * (1 - dn); if (!(Lm > 0 && n > 0)) { out.textContent = "—"; return; }
-      var m = r > 0 ? Lm * r / (1 - Math.pow(1 + r, -n)) : Lm / n;
-      out.innerHTML = esc(T.loanAmt) + ' <b>' + man(Lm / 10000) + T.yen + '</b>　' + esc(T.monthly) + ' <b class="big">' + Math.round(m).toLocaleString() + '</b> ' + esc(T.yenPerMonth) +
-        (TWD ? ' <small>（≈ ' + esc(T.twdMonth(Math.round(m * TWD).toLocaleString())) + '）</small>' : "");
-    };
-    ["lnP", "lnD", "lnR", "lnY"].forEach(function (id) { var e = $(id); if (e) e.oninput = calc; }); calc();
   }
 
   function setType(t) { st.type = t; st.band = -1; st.age = ""; document.querySelectorAll("#pmBar [data-t]").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-t") === t); }); }
