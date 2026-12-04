@@ -154,6 +154,7 @@ window.PROPERTIES = [
 
 {
  "id": "ober-shibuya107",
+    "down": "2026-12-03",
  "listed": "2026-11-29",
  "layoutTag": "1LDK",
  "status": "在售",
@@ -443,6 +444,7 @@ window.PROPERTIES = [
   },
   {
     id: "thetower-yokohamakitanaka2316",
+    down: "2026-12-03",
     listed: "2026-11-13",
     layoutTag: "2LDK",
     status: "在售",
@@ -464,6 +466,7 @@ window.PROPERTIES = [
   },
   {
     id: "clevia-hatchobori404",
+    down: "2026-12-03",
     listed: "2026-11-13",
     layoutTag: "2LDK",
     status: "在售",
@@ -485,6 +488,7 @@ window.PROPERTIES = [
   },
   {
     id: "citytower-azabujuban2211",
+    down: "2026-12-03",
     listed: "2026-11-13",
     layoutTag: "1LDK",
     status: "在售",
@@ -508,7 +512,8 @@ window.PROPERTIES = [
     id: "cesar-takaidogarden201",
     listed: "2026-11-13",
     layoutTag: "3LDK",
-    status: "在售",
+    status: "已成約",
+    keepPage: true,   /* 周周 2026-12-04 下架；刪頁需密語，先保留頁面標「已成約」 */
     cat: "live",
     title: "セザール高井戸ガーデン 201号室",
     title_cn: "高井戶站徒步4分 東南邊間全新翻新3LDK・67㎡收納充足",
@@ -527,6 +532,7 @@ window.PROPERTIES = [
   },
   {
     id: "niceurban-kinutakoen601",
+    down: "2026-12-03",
     listed: "2026-11-13",
     layoutTag: "3LDK",
     status: "在售",
@@ -548,6 +554,7 @@ window.PROPERTIES = [
   },
   {
     id: "parkhouse-suginamitakaido424",
+    down: "2026-12-03",
     listed: "2026-11-13",
     layoutTag: "2LDK",
     status: "在售",
@@ -590,6 +597,7 @@ window.PROPERTIES = [
   },
   {
     id: "vintage-minamiasagaya402",
+    down: "2026-12-03",
     listed: "2026-11-13",
     layoutTag: "2LDK",
     status: "在售",
@@ -611,6 +619,7 @@ window.PROPERTIES = [
   },
   {
     id: "keikyucity-tamagawa803",
+    down: "2026-12-03",
     listed: "2026-11-13",
     layoutTag: "3LDK",
     status: "在售",
@@ -737,6 +746,7 @@ window.PROPERTIES = [
   },
   {
     id: "bellevillage-shibakoen203",
+    down: "2026-12-03",
     listed: "2026-11-13",
     layoutTag: "1LDK",
     status: "在售",
@@ -758,6 +768,7 @@ window.PROPERTIES = [
   },
   {
     id: "parterre-shirokane603",
+    down: "2026-12-03",
     listed: "2026-11-13",
     layoutTag: "1LDK",
     status: "在售",
@@ -883,27 +894,6 @@ window.PROPERTIES = [
     note: "■ 這間是什麼\n小田急線代代木上原站徒步9分、東北澤站徒步8分的2LDK，專有53.25㎡，位在8層樓大樓的5樓，2026年6月5日剛翻新完工，現況空屋、可即時交屋。想住在都心、又想要安靜住宅區的兩人世界或小家庭，很適合來看看。\n■ 亮點\n<b>代代木上原的安靜住宅區，加上質感很高的翻新</b>。整間採用可調光的間接照明，玄關到走廊一路有柔和燈光，一開門就有飯店感。去澀谷、新宿都近，下北澤也走得到，生活圈很有味道。\n■ 格局與設備\nLDK約11.8帖，加上洋室約5.2帖、洋室約5.4帖，另有步入式衣櫃與LDK收納。LDK與洋室②已裝好冷氣，浴室1216尺寸。瓦斯管、給排水管附10年長期保固，住進去比較安心。販售資料標示為 Flat 35 房貸（フラット35）與住宅貸款減稅（住宅ローン減税）的適合物件。\n■ 管理與生活\n總戶數12戶的小規模大樓，管理全部委託。可養寵物（最多2隻，依管理規約）。附近有便利商店與超市，學區是區立上原小學校／區立上原中學校。\n■ 想看房或試算貸款\n照片中的家具是佈置用，不含在售價內。代代木上原這一帶釋出量不多，想看現場或先試算月付，加LINE跟我說一聲就好，我用中文陪你從看屋、議價到交屋一路走完。能不能貸、可貸成數依銀行審查為準。"
   },
   {
-    id: "towa-koenji402",
-    listed: "2026-11-13",
-    layoutTag: "3LDK",
-    status: "在售",
-    cat: "live",
-    title: "藤和シティホームズ高円寺 402号室",
-    title_cn: "高圓寺站4分 南向寬面寬・全新翻新3LDK＋WIC＋SIC・68㎡",
-    price: "8,998万円（含稅）",
-    location: "東京都杉並區高圓寺南4丁目",
-    station: "JR中央線「高圓寺（高円寺）」站 徒步4分／丸之內線「新高圓寺（新高円寺）」站 徒步8分",
-    layout: "3LDK＋WIC＋SIC（LDK約13.0帖＋洋室約5.8帖＋洋室約5.6帖＋洋室約5.0帖）",
-    size: "專有68.11㎡（約20.60坪）・陽台10.28㎡",
-    age: "1996年7月築・2026年4月17日全新翻新完工・現況空屋・可即時交屋",
-    facing: "SRC造地下1層・地上10層的4樓・南向寬面寬（ワイドスパン）・總戶數26戶・商業地域・可養寵物（依管理規約）・不可作事務所使用",
-    mgmt: "管理費13,800円＋修繕基金（修繕積立金）23,890円／月（合計37,690円・全部委託・管理員通勤）。另有町會費100円＋商店會費100円／月。2024年已實施大規模修繕。停車場目前無空位（月租35,000円）",
-    right: "所有權",
-    yield: "",
-    photos: ["prop/prop-towa-koenji402-1.webp", "prop/prop-towa-koenji402-plan.webp", "prop/prop-towa-koenji402-2.webp", "prop/prop-towa-koenji402-3.webp", "prop/prop-towa-koenji402-4.webp", "prop/prop-towa-koenji402-5.webp", "prop/prop-towa-koenji402-6.webp", "prop/prop-towa-koenji402-7.webp", "prop/prop-towa-koenji402-8.webp", "prop/prop-towa-koenji402-9.webp", "prop/prop-towa-koenji402-10.webp", "prop/prop-towa-koenji402-11.webp", "prop/prop-towa-koenji402-12.webp"],
-    note: "■ 這間是什麼\n杉並區高圓寺，2026年4月完成全新翻新的3LDK，68㎡、三房一廳，適合有小孩的家庭，或想多一間書房、在家工作的人。\n■ 亮點\n<b>JR高圓寺站徒步4分，又是南向寬面寬的格局</b>。高圓寺是商店街、餐廳、個性小店很多的生活區，下雨天穿過高圓寺PAL商店街，幾乎不用淋雨就能走到附近。南向、面寬大，客廳和兩間房都朝陽台，採光很好。\n■ 格局與設備\nLDK約13帖，牆面有調光間接照明與磁磚（エコカラット）。廚房是獨立式，附餐具櫃、食品儲藏櫃（パントリー），煮飯的油煙和生活感不會散到客廳。三間洋室約5.8、5.6、5.0帖，主臥附步入式衣櫃（WIC），玄關還有鞋子收納間（SIC）。浴室有浴室乾燥機與追焚機能，LDK冷氣已裝好。\n■ 管理與生活\n全部委託管理、管理員通勤，2024年剛做完大規模修繕，有宅配箱、防盜攝影機、附螢幕的自動門禁（オートロック）。可養寵物（依管理規約）。附近超市、業務超市、藥妝店都在步行3分內，學區是區立高圓寺小學・高圓寺中學。\n■ 想看房或試算貸款\n照片中的家具是佈置用，不含在售價內。想約看房、或想先試算月付和頭期款，加LINE跟我說一聲就好。能不能貸、可貸成數依銀行審查為準。"
-  },
-  {
     id: "towa-koishikawa1401",
     listed: "2026-11-13",
     layoutTag: "2LDK",
@@ -969,6 +959,7 @@ window.PROPERTIES = [
   },
   {
     id: "atlas-ikejiri601",
+    down: "2026-12-03",
     pin: 30.2,   /* 周周 2026-11-14 指示：森下之後排第 5 */
     listed: "2026-11-02",
     layoutTag: "2LDK",
@@ -1092,6 +1083,7 @@ window.PROPERTIES = [
 
   {
     id: "sunwood-tennozu504",
+    down: "2026-12-03",
     listed: "2026-10-08",
     status: "在售",
     cat: "live",
@@ -1113,6 +1105,7 @@ window.PROPERTIES = [
 
   {
     id: "crest-shiba1813",
+    down: "2026-12-03",
     listed: "2026-10-08",
     status: "在售",
     cat: "live",
@@ -1201,6 +1194,7 @@ window.PROPERTIES = [
   },
   {
     id: "sxl-kinshicho201",
+    down: "2026-12-03",
     listed: "2026-10-01",
     layoutTag: "2SLDK",
     status: "在售",
@@ -1619,6 +1613,7 @@ window.PROPERTIES = [
 
   {
     id: "ebisu1103",
+    down: "2026-12-03",
     listed: "2026-08-14",
     layoutTag: "1LDK",
     view: "night",
@@ -1642,6 +1637,7 @@ window.PROPERTIES = [
 
   {
     id: "ebisu302",
+    down: "2026-12-03",
     listed: "2026-08-14",
     layoutTag: "1LDK",
     status: "在售",
@@ -1806,6 +1802,7 @@ window.PROPERTIES = [
 
   {
     id: "classy-shinjuku",
+    down: "2026-12-03",
     listed: "2026-08-03",
     view: "night",
     status: "在售",
@@ -1950,7 +1947,8 @@ window.PROPERTIES = [
   {
     id: "minamiazabu205",
     listed: "2026-07-24",
-    status: "在售",
+    status: "已成約",
+    keepPage: true,   /* 周周 2026-12-04 下架；刪頁需密語，先保留頁面標「已成約」 */
     cat: "live",
     title: "ルモンド南麻布 205",
     title_cn: "南麻布 精華翻新宅",
@@ -1970,6 +1968,7 @@ window.PROPERTIES = [
 
   {
     id: "taito703",
+    down: "2026-12-03",
     listed: "2026-07-24",
     status: "在售",
     cat: "live",
@@ -2583,6 +2582,7 @@ window.PROPERTIES = [
 
   {
     id: "hatanodai3",
+    down: "2026-11-30",
     pin: 41,   /* 周周 2026-11-30 指示：年末大放送限定優惠，首頁精選物件放前 3（活動 12/31 結束後拿掉） */
     group: "jisha",
     listed: "2026-09-29",
@@ -2606,6 +2606,7 @@ window.PROPERTIES = [
 
   {
     id: "higashigaoka1-p2",
+    down: "2026-11-30",
     group: "jisha",
     listed: "2026-09-29",
     status: "在售",
@@ -2650,6 +2651,7 @@ window.PROPERTIES = [
 
   {
     id: "higashitamagawa-p4a",
+    down: "2026-12-03",
     group: "jisha",
     listed: "2026-09-29",
     status: "在售",
@@ -2672,6 +2674,7 @@ window.PROPERTIES = [
 
   {
     id: "higashitamagawa-p4b",
+    down: "2026-12-03",
     group: "jisha",
     listed: "2026-09-29",
     status: "在售",
@@ -2894,6 +2897,7 @@ window.PROPERTIES = [
 
   {
     id: "komaba1",
+    down: "2026-11-30",
     group: "jisha",
     listed: "2026-09-29",
     status: "在售",
@@ -3358,6 +3362,7 @@ window.PROPERTIES = [
 
   {
     id: "yutaka4-p3",
+    down: "2026-11-30",
     pin: 40,   /* 周周 2026-11-30 指示：年末大放送限定優惠，首頁精選物件放前 3（活動 12/31 結束後拿掉） */
     group: "jisha",
     listed: "2026-09-29",

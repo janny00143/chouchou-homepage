@@ -23,6 +23,21 @@ _f = open("/home/user/chouchou-homepage/flat35-rate.js", encoding="utf-8").read(
 _m = _re.search(r"rate:\s*([\d.]+),\s*year:\s*(\d+),\s*month:\s*(\d+)", _f)
 F35, F35Y, F35M = _m.group(1), _m.group(2), _m.group(3)
 LINE = "https://lin.ee/RscRWCp"
+# 漲跌趨勢（周周 2026-12-04：「電子報也可以寫出上下降趨勢」）：直接讀網站的 pricemap.js（國交省成交價，每週一更新）
+# s[類型] = [近1年每坪均價, 筆數, 漲跌%(近4季 vs 前4季), 5年均價, 筆數, 5年漲跌%]
+import subprocess as _sp
+_PM = json.loads(_sp.run(["node", "-e", "const w={};new Function('window',require('fs').readFileSync(process.argv[1],'utf8'))(w);"
+      "process.stdout.write(JSON.stringify(w.PRICEMAP))", REPO + "pricemap.js"], capture_output=True, text=True, check=True).stdout)
+_TC = {"区": "區", "渋谷": "澀谷", "豊島": "豐島", "江戸川": "江戶川", "目黒": "目黑"}
+def tcw(n):
+    for a, b in _TC.items(): n = n.replace(a, b)
+    return n
+def trend(t, minn=100):
+    r = [(tcw(w["name"]), w["s"][t][0], w["s"][t][2], w["s"][t][1]) for w in _PM["wards"] if w["s"].get(t) and w["s"][t][2] is not None and w["s"][t][1] >= minn]
+    return sorted(r, key=lambda x: -x[2])
+MS = trend("ms"); HS = trend("house")
+MS_UP = sum(1 for x in MS if x[2] > 0)
+HS_DOWN = [x for x in HS if x[2] < 0]
 USED = []
 
 def utm(path, content):
@@ -50,8 +65,9 @@ HERO = dict(id="hatanodai3", n=1, kicker="年末限定｜新築一戶建 直降 
     price=17480, orig=18980, deal="売主（自社物件）")
 PICKS = [
     dict(id="yutaka4-p3", n=1, badge=("年末限定 直降 2,000 萬", "#a3262f"), area="品川區・豐町（下神明站 6 分）", d="新築一戶建・LDK 約 24 帖・已完工｜年末限定直降 2,000 萬（原價 1億8,980萬）", price=16980, deal="売主（自社物件）"),
-    dict(id="newwell-sangenjaya505", n=1, badge=("全新翻新・可即時交屋", "#4d7a5a"), area="世田谷區・三軒茶屋站 7 分", d="5 樓 1LDK 41.70㎡・新耐震・11 月剛全新翻新・可即時交屋", price=5998, deal="仲介"),
-    dict(id="ober-shibuya107", n=1, badge=("角間・全新翻新", "#2f5d7c"), area="目黑區・神泉站 7 分／澀谷站 13 分", d="2012 年築角間 1LDK 39.10㎡・10 月全新翻新", price=7298, deal="仲介"),
+    # 12/4 周周：三軒茶屋 505 已下架 → 換南阿佐谷 402（12/3 降 300 萬）；オーベル渋谷 12/3 降到 6,998 萬
+    dict(id="vintage-minamiasagaya402", n=1, badge=("站 3 分・剛降價", "#4d7a5a"), area="杉並區・南阿佐谷站 3 分", d="2LDK 53.46㎡・LDK 約 14 帖・10 月全新翻新・可即時交屋", price=7699, orig=7999, deal="仲介"),
+    dict(id="ober-shibuya107", n=1, badge=("角間・剛降價", "#2f5d7c"), area="目黑區・神泉站 7 分／澀谷站 13 分", d="2012 年築角間 1LDK 39.10㎡・10 月全新翻新", price=6998, orig=7298, deal="仲介"),
 ]
 
 def btn(href, label, bg=BROWN, fg="#ffffff"):
@@ -94,6 +110,26 @@ def section_title(en, zh):
     return (f'<tr><td style="padding:26px 28px 10px;"><div style="font-family:Georgia,serif;font-size:11px;letter-spacing:3px;color:{GOLD};">{en}</div>'
             f'<div style="font-family:{SERIF};font-size:20px;font-weight:700;color:{BROWN};padding-top:2px;">{zh}</div></td></tr>')
 
+def trend_block():
+    def row(x, c):
+        return (f'<tr><td style="padding:5px 0;border-bottom:1px solid {RULE};font-family:{SANS};font-size:14px;color:{INK};">{x[0]}</td>'
+                f'<td align="right" width="64" style="padding:5px 0;border-bottom:1px solid {RULE};font-family:{SERIF};font-size:16px;font-weight:700;color:{c};">{x[2]:+.1f}%</td></tr>')
+    col = lambda title, rows, c: (f'<td width="46%" valign="top" style="font-family:{SANS};"><div style="font-size:12px;font-weight:700;color:{c};padding-bottom:4px;">{title}</div>'
+                                  f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">{"".join(row(x, c) for x in rows)}</table></td>')
+    up_txt = "23 區全部往上" if MS_UP == len(MS) else f"23 區裡有 {MS_UP} 區往上"
+    core = ("千代田", "中央", "港", "澀谷")
+    top_txt = ("漲最多的反而不是港區、澀谷這些都心區，是價格比較親民的區。" if not any(x[0].startswith(core) for x in MS[:3]) else "")
+    down = HS_DOWN[0] if HS_DOWN else None
+    house_line = (f"一戶建這邊，{down[0]}是 23 區裡少數比去年低的（{down[2]:+.1f}%），其他區也是往上。" if down
+                  else "一戶建這邊，23 區也都是往上。")
+    return f'''<tr><td style="padding:18px 28px 4px;font-family:{SANS};font-size:14px;line-height:1.8;color:{INK};"><b style="font-family:{SERIF};font-size:16px;color:{BROWN};">這一年，哪一區漲最多？</b><br>
+中古公寓的成交價，這一年{up_txt}。{top_txt}</td></tr>
+<tr><td style="padding:4px 28px 4px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+{col("漲最多", MS[:3], RED)}<td width="28" style="font-size:0;">&nbsp;</td>{col("漲最少", MS[-3:][::-1], "#2f5d7c")}
+</tr></table></td></tr>
+<tr><td style="padding:6px 28px 2px;font-family:{SANS};font-size:14px;line-height:1.8;color:{INK};">{house_line}</td></tr>
+<tr><td style="padding:0 28px 4px;font-family:{SANS};font-size:11px;line-height:1.7;color:{MUT};">中古公寓每坪成交均價，最近 4 季（{_PM["latest"]} 為止）跟前 4 季比；只算成交 100 筆以上的區。資料：國土交通省 不動產情報庫（不動産情報ライブラリ）。均價會受當期成交的物件組成影響，不代表個別物件的漲跌。</td></tr>'''
+
 def pick(p):
     href = utm(f"prop-{p['id']}.html", p["id"])
     return f'''<tr><td style="padding:0 28px 14px;">
@@ -102,7 +138,7 @@ def pick(p):
 <td valign="top" style="padding:0 0 14px 14px;font-family:{SANS};">
 {badge(*p['badge']) if p.get('badge') else ''}<div style="font-family:{SERIF};font-size:16px;font-weight:700;color:{INK};line-height:1.4;padding-top:5px;">{p['area']}</div>
 <div style="font-size:13px;color:{MUT};line-height:1.6;padding-top:3px;">{p['d']}</div>
-<div style="font-family:{SERIF};font-size:19px;font-weight:700;color:{RED};padding-top:5px;">{man(p['price'])}<span style="font-family:{SANS};font-size:11px;font-weight:400;color:{MUT};">（含稅）</span></div>
+<div style="font-family:{SERIF};font-size:19px;font-weight:700;color:{RED};padding-top:5px;">{('<span style="font-family:' + SANS + ';font-size:12px;font-weight:400;color:' + MUT + ';text-decoration:line-through;">' + man(p['orig']) + '</span> ') if p.get('orig') else ''}{man(p['price'])}<span style="font-family:{SANS};font-size:11px;font-weight:400;color:{MUT};">（含稅）</span></div>
 <div style="font-size:11px;color:{MUT};padding-top:1px;">取引態様：{p['deal']}</div>
 <div style="padding-top:6px;"><a href="{href}" target="_blank" style="font-size:13px;font-weight:700;color:{BROWN};">看照片與格局 →</a></div>
 </td></tr></table></td></tr>'''
@@ -179,6 +215,7 @@ BODY = f'''<div style="display:none;max-height:0;overflow:hidden;font-size:1px;l
 <td width="8" style="font-size:0;">&nbsp;</td>
 <td width="50%" valign="top" bgcolor="#f6ecd9" style="background:#f6ecd9;border-top:4px solid {GOLD};padding:12px 14px;font-family:{SANS};"><div style="font-size:12px;font-weight:700;color:{INK};">日圓 → 台幣</div><div style="font-family:{SERIF};font-size:26px;font-weight:900;color:{BROWN};">{FX or "寄信前填"}</div><div style="font-size:11px;color:{MUT};">臺灣銀行即期賣出{("（" + FXDATE + "）") if FXDATE else ""}</div></td>
 </tr></table></td></tr>
+{trend_block()}
 <tr><td style="padding:16px 28px 4px;"><a href="{map_href}" target="_blank"><img src="{asset('img/nl-2026-12-wards.jpg')}" width="544" alt="23 區中古公寓每坪成交價" style="display:block;width:100%;max-width:544px;height:auto;border:1px solid {RULE};"></a></td></tr>
 <tr><td style="padding:8px 28px 4px;font-family:{SANS};font-size:14px;line-height:1.8;color:{INK};">這張是區的平均。想看你家附近、或想買的那個町，每坪成交多少、5 年漲了多少，我做了一個<b>東京房價地圖</b>，資料每週更新，點進去還能看每一筆成交明細、試算房貸。</td></tr>
 <tr><td style="padding:8px 28px 6px;">{btn(map_href, "打開東京房價地圖 →", bg="#2f5d7c")}</td></tr>
@@ -237,15 +274,18 @@ var ok=false;try{{ok=document.execCommand("copy")}}catch(e){{}}document.getEleme
          f"原價 {yen(HERO['orig'])} → {yen(HERO['price'])}（含稅）",
          utm(f"prop-{HERO['id']}.html", HERO["id"]), ""]
     SHORT = {"yutaka4-p3": "新築一戶建・LDK 約 24 帖・已完工｜限時直降 2,000 萬",
-             "newwell-sangenjaya505": "5 樓 1LDK 41.70㎡・11 月全新翻新・可即時交屋",
+             "vintage-minamiasagaya402": "2LDK 53.46㎡・10 月全新翻新・可即時交屋",
              "ober-shibuya107": "角間 1LDK 39.10㎡・10 月全新翻新"}
     for p_ in PICKS:
-        L += [f"🏠 {p_['area']}", SHORT.get(p_["id"], p_["d"]), f"{yen(p_['price'])}（含稅）", utm(f"prop-{p_['id']}.html", p_["id"]), ""]
+        pr = (f"{yen(p_['orig'])} → " if p_.get("orig") else "") + f"{yen(p_['price'])}（含稅）"
+        L += [f"🏠 {p_['area']}", SHORT.get(p_["id"], p_["d"]), pr, utm(f"prop-{p_['id']}.html", p_["id"]), ""]
     L += ["📌 年底交屋提醒",
           "法務局、區公所 12/29～1/3 休息，銀行 12/31～1/3 也休，年內能交屋的最後一天是 12/28（一）。想年前交屋，貸款和契約要早點開始，我幫你倒推時程。", "",
           "🌏 外國人買房，這個月要知道的事"]
     L += ["・" + n[0] + "｜" + {"登記": "2026/10 起，所有權登記要申報國籍（日本人也一樣）", "土地": "政府在研議，依報導一般住宅公寓目前沒有新限制",
                                "簽證": "經營管理簽證要資本金 3,000 萬日圓起；買房本身不等於取得簽證", "利率": "日銀 12/17～18 開會，可能再升息"}[n[0]] for n in NEWS]
+    L += ["", f"📈 這一年哪一區漲最多？中古公寓成交價 23 區{"全部往上" if MS_UP == len(MS) else f"有 {MS_UP} 區往上"}，漲最多：" + "、".join(f"{x[0]} {x[2]:+.1f}%" for x in MS[:3])
+          + "；漲最少：" + "、".join(f"{x[0]} {x[2]:+.1f}%" for x in MS[-3:][::-1]) + "（國交省成交資料，近 4 季 vs 前 4 季）"]
     L += ["", "🗺 東京房價地圖：23 區每個町實際成交多少、5 年漲多少，每週更新", utm("tokyo-price-map.html", "pricemap"), "",
           "🔑 租屋也可以找我：王子、日暮里、志茂有新築的房間（空房請私訊確認）", utm("properties.html", "rent").replace("?utm", "?cat=rent&utm"), "",
           "有興趣的直接回我訊息就好，在其他網站看到的物件也可以丟給我 🙌", "",
