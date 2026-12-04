@@ -44,10 +44,11 @@ header{position:sticky;top:0;z-index:600;background:#fff;border-bottom:1px solid
 .seg2 button{border:0;background:none;font:inherit;font-size:13.5px;font-weight:700;padding:6px 12px;border-radius:8px;cursor:pointer;color:var(--mut)}
 .seg2 button.on{background:var(--navy);color:#fff}
 .seg2 .lab{font-size:12.5px;color:var(--mut);padding:0 4px 0 8px;align-self:center}
-#pmLvl{font-size:12.5px;color:var(--mut);margin-left:auto}
+#pmLvl{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:10px;z-index:600;font-size:12.5px;color:#334155;background:rgba(255,255,255,.92);border-radius:999px;padding:5px 12px;box-shadow:0 1px 4px rgba(15,23,42,.15);white-space:nowrap;pointer-events:none}#pmLvl:empty{display:none}
+#pmUpd{margin-left:auto;font-size:12px;color:#166534;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:999px;padding:4px 10px;white-space:nowrap}#pmUpd:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#16a34a;margin-right:6px;vertical-align:1px}#pmUpd:empty{display:none}
 #pmMap{height:calc(100vh - 108px);min-height:460px;background:#e5e7eb}
 #pmBar .pmag{display:none;font-size:13px;font-weight:700;color:var(--navy);margin-left:auto}
-@media(max-width:760px){#pmBar .pmag{display:inline;order:1}#pmBar .seg2{order:2}#pmBar{top:49px}#pmBar h1{display:none}#pmLvl{display:none}#pmMap{height:calc(100vh - 170px)}.hn .hs{display:none}}
+@media(max-width:760px){#pmBar .pmag{display:inline;order:1}#pmBar .seg2{order:2}#pmBar{top:49px}#pmBar h1{display:none}#pmLvl{display:none}#pmUpd{order:3;font-size:11px;padding:3px 8px}#pmMap{height:calc(100vh - 200px)}.hn .hs{display:none}}
 /* 卡片（區・町） */
 .pmci{background:none;border:0}
 #pmToast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#1f2937;color:#fff;font-size:14px;padding:10px 16px;border-radius:12px;z-index:2000;transition:.25s;max-width:90vw}#pmToast.on{opacity:1;transform:translate(-50%,0)}
@@ -136,7 +137,7 @@ body.pm-det{overflow:hidden}
 <input id="pmQ" list="pmQl" type="search" placeholder="町名・区名で検索（例：自由が丘、中目黒、港区）" aria-label="町名・区名で検索（例：自由が丘、中目黒、港区）"><datalist id="pmQl"></datalist>
 <div class="seg2"><button type="button" data-t="ms" class="on">中古マンション</button><button type="button" data-t="house">戸建</button><button type="button" data-t="land">土地</button></div>
 <div class="seg2"><span class="lab">平均</span><button type="button" data-win="y1" class="on">直近1年</button><button type="button" data-win="y5">5年</button></div>
-<span id="pmLvl"></span><a class="pmag" href="tokyo-area-guide-ja.html">エリア相場 ›</a></div>
+<span id="pmUpd"></span><span id="pmLvl"></span><a class="pmag" href="tokyo-area-guide-ja.html">エリア相場 ›</a></div>
 <div id="pmMap" role="region" aria-label="東京価格マップ"><noscript><p style="padding:20px">23区・町ごとの成約坪単価を地図で。カードを押すと推移と成約事例をご覧いただけます。</p></noscript></div>
 <div id="pmDet" aria-live="polite"></div>
 <article class="seo"><p><b>23区・町ごとの成約坪単価を地図で。カードを押すと推移と成約事例をご覧いただけます。</b></p><h2>東京価格マップの見方</h2>
@@ -146,7 +147,7 @@ body.pm-det{overflow:hidden}
 <p>公開データは町単位までで、建物名・番地は公表されていません。同じ町でも築年数や階数、面積で価格は大きく異なりますので、個別物件の評価はお気軽にご相談ください。融資の可否は金融機関の審査によります。</p></article>
 <script>window.PM_T={
 lang:"ja", unit:"万円/坪", man:"万", oku:"億", yen:"円", cur:null,
-srcShort:"成約価格：国土交通省", lvlWard:"23区の平均を表示中。拡大すると町ごとの相場", lvlTown:"町ごとの相場を表示中。さらに拡大すると周周の物件",
+srcShort:"成約価格：国土交通省", lvlWard:"23区の平均を表示中。拡大すると町ごとの相場", upd:"データ更新 ", updWk:"・毎週月曜更新", lvlTown:"町ごとの相場を表示中。さらに拡大すると周周の物件",
 cat:{live:"居住用",invest:"投資用",house:"戸建",land:"土地",mansion:"マンション"}, seeProp:"物件詳細を見る",
 tokyo23:"東京23区", typeName:{ms:"中古マンション",house:"戸建",land:"土地"}, close:"閉じる",
 bandAll:"全面積", bands:["40㎡未満","40〜60㎡","60〜80㎡","80㎡以上"],

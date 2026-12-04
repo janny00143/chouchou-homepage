@@ -5773,11 +5773,11 @@
  ],
  "img/cover-tokyo-christmas.webp": [
   1280,
-  720
+  672
  ],
  "img/cover-tokyo-christmas-ja.webp": [
   1280,
-  720
+  672
  ],
  "img/tokyo-xmas-lobby-tree.webp": [
   1280,
@@ -6013,19 +6013,19 @@
  ],
  "img/cover-rent-initial-cost.webp": [
   1600,
-  900
+  840
  ],
  "img/cover-rent-initial-cost-ja.webp": [
   1600,
-  900
+  840
  ],
  "img/cover-tokyo-price-map.webp": [
   1600,
-  900
+  840
  ],
  "img/cover-tokyo-price-map-ja.webp": [
   1600,
-  900
+  840
  ],
  "img/nl-2026-12-wards.jpg": [
   1088,
@@ -6054,5 +6054,53 @@
  "prop/prop-sasazuka2-plan.webp": [
   1280,
   558
+ ],
+ "img/pricemap-how-1-overview.webp": [
+  1280,
+  860
+ ],
+ "img/pricemap-how-2-town.webp": [
+  1280,
+  775
+ ],
+ "img/pricemap-how-3-detail.webp": [
+  1280,
+  849
+ ],
+ "img/pricemap-how-4-deals.webp": [
+  1280,
+  753
+ ],
+ "img/pricemap-how-5-loan.webp": [
+  1280,
+  1280
+ ],
+ "img/pricemap-how-6-ask.webp": [
+  1280,
+  414
+ ],
+ "img/pricemap-how-1-overview-ja.webp": [
+  1280,
+  860
+ ],
+ "img/pricemap-how-2-town-ja.webp": [
+  1280,
+  775
+ ],
+ "img/pricemap-how-3-detail-ja.webp": [
+  1280,
+  849
+ ],
+ "img/pricemap-how-4-deals-ja.webp": [
+  1280,
+  753
+ ],
+ "img/pricemap-how-5-loan-ja.webp": [
+  1280,
+  1280
+ ],
+ "img/pricemap-how-6-ask-ja.webp": [
+  1280,
+  414
  ]
 }

@@ -36,6 +36,7 @@
   /* ── 地圖 ── */
   function init() {
     var mob = innerWidth < 760;
+    if (D && D.fetched && $("pmUpd") && T.upd) $("pmUpd").textContent = T.upd + D.fetched.replace(/-/g, "/") + (T.updWk || "");
     map = L.map("pmMap", { zoomControl: false, zoomSnap: .5, minZoom: 10, maxZoom: 18 }).setView(mob ? [35.69, 139.73] : [35.685, 139.71], mob ? 10.5 : 11);
     L.control.zoom({ position: "topright" }).addTo(map); window.PM_MAP = map;
     // 底圖三選一（周周 11/30：「還有哪種地圖」）：都是國土地理院的免費圖磚，不用金鑰
