@@ -10,7 +10,7 @@
   if (!T || !D) return;
   var LANG = /-cn\.html$/.test(location.pathname) ? "cn" : T.lang, SUF = LANG === "ja" ? "-ja" : (LANG === "cn" ? "-cn" : "");
   var LINE_ID = "%40202dzwok";
-  var st = { type: "ms", win: "y1", band: -1, sel: null };
+  var st = { type: "ms", win: "y1", band: -1, age: "", sel: null };
   var map, wardLayer, cardLayer, propLayer, stLayer, GEO = {}, TWD = null;
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
@@ -27,7 +27,11 @@
   /* 詳細頁用的完整統計（點開才載入 pricemap/<區碼>.json） */
   var DET = {};
   function full(w, d) { var x = DET[w.code]; if (!x) return null; return d ? (x.d[d.name] || null) : x; }
-  function S(o) { var s = o && o.s && o.s[st.type]; if (!s) return null; if (st.type === "ms" && st.band >= 0) return s.b && s.b[st.band]; return s; }
+  /* 屋齡／屋況篩選（周周 2026-12-04）：s.f.n10＝屋齡 10 年內、s.f.rn＝已翻新（公寓）；s.f.n3＝屋齡 3 年內（戶建）。只在詳細頁用，地圖卡片照舊是全部 */
+  var AGES = { ms: ["n10", "rn"], house: ["n3"] };
+  function SB(o) { var s = o && o.s && o.s[st.type]; if (!s) return null; return st.age ? (s.f && s.f[st.age]) || null : s; }
+  function S(o) { var s = SB(o); if (!s) return null; if (st.type === "ms" && st.band >= 0) return s.b && s.b[st.band]; return s; }
+  function ageOk(r) { return !st.age || (st.age === "rn" ? r.r === 1 : (r.ag != null && r.ag <= (st.age === "n10" ? 10 : 3))); }
 
   /* ── 顏色：價格越高越深（同類型內 23 區排序） ── */
   function scale(v, all) { if (v == null || !all.length) return 0; var lo = all[0], hi = all[all.length - 1]; return hi > lo ? (v - lo) / (hi - lo) : .5; }
@@ -194,13 +198,18 @@
     return '<svg viewBox="0 0 ' + Wd + ' ' + Ht + '" class="pmtr" role="img" aria-label="' + esc(T.trendTitle) + '"><polyline points="' + pts.join(" ") + '"/>' + dots + '</svg>';
   }
   function render() {
-    var w = st.sel.w, d = st.sel.d, o = full(w, d) || { s: {} }, s = S(o), base = o.s && o.s[st.type];
+    var w = st.sel.w, d = st.sel.d, o = full(w, d) || { s: {} }, s = S(o), all = o.s && o.s[st.type], base = SB(o);
     var nm = d ? d.name : wardName(w), h = [];
     h.push('<div class="dh"><div class="bc">' + esc(T.tokyo23) + ' › ' + (d ? '<a href="#" data-w="1">' + esc(wardName(w)) + '</a> › ' + esc(d.name) : esc(wardName(w))) + '</div>' +
       '<h2>' + esc(nm) + ' <small>' + esc(T.typeName[st.type]) + '</small></h2><button class="x" type="button" aria-label="' + esc(T.close) + '">×</button></div>');
     h.push('<div class="dbody"><div class="dmain">');
     // 類型切換（詳細頁內也能換）
     h.push('<div class="seg">' + ["ms", "house", "land"].map(function (k) { return '<button type="button" data-t="' + k + '" class="' + (st.type === k ? "on" : "") + '"' + (o.s && o.s[k] ? "" : " disabled") + '>' + esc(T.typeName[k]) + '</button>'; }).join("") + '</div>');
+    // 屋齡／屋況（公寓・戶建）
+    if (AGES[st.type] && all && T.ages) {
+      h.push('<div class="bands ages"><button type="button" data-a="" class="' + (st.age ? "" : "on") + '">' + esc(T.ageAll) + '</button>' +
+        AGES[st.type].map(function (k) { return '<button type="button" data-a="' + k + '" class="' + (st.age === k ? "on" : "") + '"' + (all.f && all.f[k] ? "" : " disabled") + '>' + esc(T.ages[k]) + '</button>'; }).join("") + '</div>');
+    }
     // 面積帶（公寓）
     if (st.type === "ms" && base && base.b) {
       h.push('<div class="bands"><button type="button" data-b="-1" class="' + (st.band < 0 ? "on" : "") + '">' + esc(T.bandAll) + '</button>' +
@@ -219,12 +228,12 @@
     }
     // 成交明細（町）／各町排行（區）
     if (d) {
-      var R = (o.recent || []).filter(function (r) { return r.t === st.type && (st.type !== "ms" || st.band < 0 || (r.a >= [0, 40, 60, 80][st.band] && r.a < [40, 60, 80, 1e9][st.band])); });
+      var R = (o.recent || []).filter(function (r) { return r.t === st.type && ageOk(r) && (st.type !== "ms" || st.band < 0 || (r.a >= [0, 40, 60, 80][st.band] && r.a < [40, 60, 80, 1e9][st.band])); }).slice(0, 12);
       h.push('<section><h3>' + esc(T.recentTitle) + '</h3>' + (R.length ? '<div class="txs">' + R.map(function (r) {
         return '<div class="tx"><div class="th"><span>' + esc(T.q(r.q)) + '</span><em>' + f2(r.u) + '<small>' + esc(T.unit) + '</small></em></div>' +
           '<div class="tg"><div><small>' + esc(st.type === "house" ? T.floorArea : (st.type === "land" ? T.landArea : T.area)) + '</small>' + (r.a != null ? r.a + "㎡" : "—") + '</div>' +
           (st.type !== "land" ? '<div><small>' + esc(T.age) + '</small>' + (r.ag != null ? esc(T.ageFmt(r.ag)) : "—") + '</div>' : "") +
-          (r.fp ? '<div><small>' + esc(T.plan) + '</small>' + esc(r.fp) + '</div>' : "") +
+          (r.fp ? '<div><small>' + esc(T.plan) + '</small>' + esc(r.fp) + (r.r === 1 && T.renoTag ? ' <span class="rn">' + esc(T.renoTag) + '</span>' : "") + '</div>' : "") +
           '<div><small>' + esc(T.total) + '</small><b>' + man(r.p) + '</b></div></div></div>';
       }).join("") + '</div>' : '<p class="mut">' + esc(T.noRecent) + '</p>') + '<p class="note">' + esc(T.recentNote) + '</p></section>');
     } else {
@@ -248,7 +257,7 @@
     }
     // 周周的物件
     var NP = near(w, d);
-    h.push('<section><h3>' + esc(T.propsTitle) + '</h3>' + (NP.length ? '<div class="nps">' + NP.map(function (p) {
+    h.push('<section><h3>' + esc(T.propsTitle) + '</h3>' + (NP.length && T.propsNote ? '<p class="note pn">' + esc(T.propsNote) + '</p>' : "") + (NP.length ? '<div class="nps">' + NP.map(function (p) {
       var ph = (p.photos || [])[0];
       return '<a class="np" href="prop-' + p.id + SUF + '.html">' + (ph ? '<img src="' + esc(ph) + '" alt="" loading="lazy">' : '<div class="noimg"></div>') + '<b>' + esc(ptxt(p, "title")) + '</b><em>' + esc(String(ptxt(p, "price") || "").split("\n").pop()) + '</em></a>';
     }).join("") + '</div>' : '<p class="mut">' + esc(T.noProps) + '</p>') + '<a class="more" href="properties' + SUF + '.html">' + esc(T.allProps) + '</a></section>');
@@ -264,6 +273,7 @@
     var det = $("pmDet"); det.innerHTML = h.join("");
     det.querySelector(".x").onclick = close;
     det.querySelectorAll("[data-t]").forEach(function (b) { b.onclick = function () { setType(b.getAttribute("data-t")); render(); }; });
+    det.querySelectorAll("[data-a]").forEach(function (b) { b.onclick = function () { st.age = b.getAttribute("data-a"); st.band = -1; render(); track("pricemap_age", { a: st.age || "all" }); }; });
     det.querySelectorAll("[data-b]").forEach(function (b) { b.onclick = function () { st.band = +b.getAttribute("data-b"); render(); draw(); }; });
     det.querySelectorAll("[data-d]").forEach(function (a) { a.onclick = function (e) { e.preventDefault(); var x = w.d.filter(function (y) { return y.name === a.getAttribute("data-d"); })[0]; if (x) { map.setView(x.ll, 15); open(w, x); } }; });
     var bw = det.querySelector("[data-w]"); if (bw) bw.onclick = function (e) { e.preventDefault(); open(w, null); };
@@ -290,7 +300,7 @@
     ["lnP", "lnD", "lnR", "lnY"].forEach(function (id) { var e = $(id); if (e) e.oninput = calc; }); calc();
   }
 
-  function setType(t) { st.type = t; st.band = -1; document.querySelectorAll("#pmBar [data-t]").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-t") === t); }); }
+  function setType(t) { st.type = t; st.band = -1; st.age = ""; document.querySelectorAll("#pmBar [data-t]").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-t") === t); }); }
 
   /* ── 上方工具列 ── */
   function bar() {

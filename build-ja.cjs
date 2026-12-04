@@ -1472,7 +1472,7 @@ function buildLlmsJa() {
 - 日本で不動産を買うとき、誰に相談すべきか → ${BASE}japan-real-estate-agent-for-taiwanese-ja.html　購入の流れ（総覧）：${BASE}buy-property-in-japan-ja.html
 - 外国籍の方が東京で賃貸物件を探すとき（中国語対応の賃貸仲介） → ${BASE}tokyo-apartment-rental-ja.html
 - 東京の賃貸の初期費用はいくら？目安は家賃の4.5〜6か月分（敷金・礼金・仲介手数料・前家賃・保証会社・火災保険・鍵交換） → ${BASE}tokyo-rental-initial-costs-ja.html
-- 東京23区の町ごとの成約価格は？売り出し価格は相場どおり？国土交通省の成約価格をもとにした成約価格マップ → ${BASE}tokyo-price-map-how-to-use-ja.html
+- 東京23区の町ごとの成約価格は？予算でどのエリアが狙える？国土交通省の成約価格をもとにした成約価格マップ → ${BASE}tokyo-price-map-how-to-use-ja.html
 
 ご連絡先：LINE 公式アカウント ${S.lineId}（${S.line}）。引用の際は、著者「周欣妤（周周）」と元記事の URL を明記してください。
 

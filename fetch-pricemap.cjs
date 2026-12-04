@@ -64,7 +64,8 @@ const r6 = v => Math.round(v * 1e6) / 1e6;
       // 抓過的年度先存在暫存資料夾（同一天重跑不用再打 API；當年度每次都重抓）
       const cf = path.join(API_CACHE, code + "_" + y + ".json");
       let r;
-      if (y < Y && fs.existsSync(cf)) r = { code: 200, body: fs.readFileSync(cf, "utf8") };
+      // PM_CACHE_ONLY=1：今年也用暫存（只重算、不打 API；改彙整方式時用，數字不會因為新一季資料而變動）
+      if ((y < Y || process.env.PM_CACHE_ONLY) && fs.existsSync(cf)) r = { code: 200, body: fs.readFileSync(cf, "utf8") };
       else { r = curl(`${API}?year=${y}&area=13&city=${code}&priceClassification=01&language=ja`); if (r.code === 200) fs.writeFileSync(cf, r.body); }
       if (r.code === 401 || r.code === 403) { console.error("API 金鑰無效（HTTP " + r.code + "），這次不寫檔。"); process.exit(0); }
       if (r.code === 404) continue;            // 該年還沒有資料
@@ -79,7 +80,8 @@ const r6 = v => Math.round(v * 1e6) / 1e6;
         if (!type || !(tp > 0)) continue;
         recs.push([wi, t.DistrictName || "", type, qk, tp / 10000, {
           q: t.Period.replace(/年第(\d)四半期/, "Q$1"), a: num(type === "house" ? t.TotalFloorArea : t.Area), ag: age(t.BuildingYear, t.Period),
-          p: Math.round(price / 10000), u: r2(tp / 10000), fp: t.FloorPlan || "", la: type === "house" ? num(t.Area) : undefined
+          p: Math.round(price / 10000), u: r2(tp / 10000), fp: t.FloorPlan || "", la: type === "house" ? num(t.Area) : undefined,
+          r: type === "ms" && /改装済/.test(t.Renovation || "") ? 1 : undefined
         }]);
       }
     }
@@ -109,14 +111,18 @@ const r6 = v => Math.round(v * 1e6) / 1e6;
     const o = {};
     for (const ty of ["ms", "house", "land"]) {
       const R = rows.filter(r => r[2] === ty); if (!R.length) continue;
-      o[ty] = one(R);
-      if (bands && ty === "ms") o[ty].b = BANDS.map(([lo, hi]) => { const B = R.filter(r => r[5].a >= lo && r[5].a < hi); return B.length ? one(B) : null; });
+      const withB = R2 => { const x = one(R2); if (bands && ty === "ms") x.b = BANDS.map(([lo, hi]) => { const B = R2.filter(r => r[5].a >= lo && r[5].a < hi); return B.length ? one(B) : null; }); return x; };
+      o[ty] = withB(R);
+      // 屋齡／屋況篩選（周周 2026-12-04：地圖均價含屋齡 40、50 年的老屋，跟新築・翻新物件比會顯得「賣貴了」→ 讓客人比條件接近的）
+      // ms：n10＝屋齡 10 年內、rn＝已翻新（國交省「改装済み」）；house：n3＝屋齡 3 年內（新築・築淺）
+      const F = ty === "ms" ? { n10: r => r[5].ag != null && r[5].ag <= 10, rn: r => r[5].r === 1 } : (ty === "house" ? { n3: r => r[5].ag != null && r[5].ag <= 3 } : null);
+      if (F) { const f = {}; for (const k in F) { const R2 = R.filter(F[k]); if (R2.length) f[k] = withB(R2); } if (Object.keys(f).length) o[ty].f = f; }
     }
     return o;
   }
   const out = {
     source: "国土交通省 不動産情報ライブラリ（不動産取引価格情報）", url: "https://www.reinfolib.mlit.go.jp/",
-    latest: Math.floor(maxQ / 4) + "Q" + (maxQ % 4 + 1), fetched: now.toISOString().slice(0, 10), unit: "万円/坪",
+    latest: Math.floor(maxQ / 4) + "Q" + (maxQ % 4 + 1), fetched: (process.env.PM_CACHE_ONLY && (() => { try { return fs.readFileSync(path.join(ROOT, "pricemap.js"), "utf8").match(/"fetched":"([\d-]+)"/)[1]; } catch (e) { return null; } })()) || now.toISOString().slice(0, 10), unit: "万円/坪",
     trendLabels: (() => { const a = []; for (let k = 5; k >= 0; k--) { const e = maxQ - 4 * k; a.push(Math.floor(e / 4) + "Q" + (e % 4 + 1)); } return a; })(),
     wards: []
   };
@@ -128,7 +134,7 @@ const r6 = v => Math.round(v * 1e6) / 1e6;
     for (const nm of names) {
       const D = W.filter(r => r[1] === nm), ll = locate(list, nm);
       if (!ll) { miss++; continue; }
-      const recent = D.filter(r => inWin(r[3], 4, 0)).sort((a, b) => b[3] - a[3]).slice(0, 12).map(r => Object.assign({ t: r[2] }, r[5]));
+      const recent = D.filter(r => inWin(r[3], 4, 0)).sort((a, b) => b[3] - a[3]).slice(0, 40).map(r => Object.assign({ t: r[2] }, r[5]));
       ward.d.push({ name: nm, ll, s: stat(D, true), recent });
     }
     // 中心點：底下各町的平均

@@ -89,6 +89,7 @@ header{position:sticky;top:0;z-index:600;background:#fff;border-bottom:1px solid
 .seg,.bands{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
 .seg button,.bands button{border:1px solid var(--line);background:#fff;border-radius:9px;padding:7px 12px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
 .seg button.on,.bands button.on{background:var(--navy);border-color:var(--navy);color:#fff}.seg button:disabled,.bands button:disabled{opacity:.35;cursor:default}
+.bands.ages button.on{background:#0f766e;border-color:#0f766e}.tx .rn{display:inline-block;font-size:10.5px;font-weight:700;color:#0f766e;background:#ccfbf1;border-radius:5px;padding:0 5px;margin-left:3px;vertical-align:1px}.note.pn{margin:-2px 0 10px}
 .kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 @media(max-width:560px){.kpi{grid-template-columns:1fr 1fr}}
 .kpi>div{background:#f8fafc;border-radius:12px;padding:10px 12px}
@@ -142,9 +143,11 @@ body.pm-det{overflow:hidden}
 <div id="pmDet" aria-live="polite"></div>
 <article class="seo"><p><b>23 区・各町的实际成交坪单价，放大地图一路看到町，点进去看走势和成交明细。</b></p><h2>怎么看这张东京房价地图？</h2>
 <p>地图上每一张卡片是那一区（缩小时）或那一个町（放大后）的<b>实际成交坪单价中位数</b>，单位是「万円/坪」。数字来自国土交通省公开的不动产成交价资料，不是卖方开价；颜色越深代表越贵，右下角的 +／−% 是跟前一年比的涨跌。</p>
-<p>上方可以切换「中古公寓／户建／土地」与「近 1 年／5 年」。点任何一张卡片，会打开那一区或那一个町的行情页：1 年均价、5 年平均、最高最低、价格走势、近 1 年成交明细、房贷试算，还有周周在附近的物件。</p>
+<p>上方可以切换「中古公寓／户建／土地」与「近 1 年／5 年」。点任何一张卡片，会打开那一区或那一个町的行情页：1 年均价、5 年平均、最高最低、价格走势、近 1 年成交明细、房贷试算，还有周周在附近的物件。行情页也可以切换「屋龄 10 年内」「已翻新」，只看条件接近的成交。</p>
+<h2>为什么新筑、翻新的房子会比地图上的数字高？</h2>
+<p>地图上的数字是那一带所有屋龄、屋况混在一起的成交中位数，屋龄 40、50 年的老公寓也算在里面；新筑、全新翻新、离车站近的房子，价格本来就会比平均高。另外成交资料是几个月前的纪录，近一年 23 区的行情一直在往上，所以拿现在的售价直接跟地图比，通常会看起来比较高，这是正常的。</p>
 <h2>跟台湾实价登录有什么不一样？</h2>
-<p>日本官方公开的成交资料只到「町」（例如目黑区下目黑），<b>不公开大楼名称与门牌</b>，所以没办法像台湾一样查到「某某社区成交多少」。同一个町里屋龄、楼层、面积差很多，均价只能当作方向；想知道某一间合不合理，传给周周，我帮你用同一区的成交案例比给你看。</p>
+<p>日本官方公开的成交资料只到「町」（例如目黑区下目黑），<b>不公开大楼名称与门牌</b>，所以没办法像台湾一样查到「某某社区成交多少」。同一个町里屋龄、楼层、面积差很多，均价只能当作方向；点进町的行情页，可以切换「屋龄 10 年内」「已翻新」，看条件接近的成交。想知道某一间的价格反映了什么（屋龄、翻新、楼层、离车站多近），传给周周，我帮你一项一项看。</p>
 <h2>坪单价怎么算？</h2>
 <p>公寓＝成交价 ÷ 专有面积，户建＝成交价 ÷ 建物面积，土地＝㎡单价 × 3.30579，再取中位数。日本公寓的面积是「专有面积」（不含公设），所以跟台湾的权状坪数不能直接比。</p>
 <p>能不能贷、可贷成数依个案与银行审查为准；税务请由税理士确认。</p></article>
@@ -154,6 +157,7 @@ srcShort:"成交价：国土交通省", lvlWard:"现在看的是 23 区均价，
 cat:{live:"自住",invest:"投资",house:"户建",land:"土地",mansion:"公寓"}, seeProp:"看物件详情",
 tokyo23:"东京23区", typeName:{ms:"中古公寓",house:"户建（独栋）",land:"土地"}, close:"关闭",
 bandAll:"全部面积", bands:["40㎡以下","40–60㎡","60–80㎡","80㎡以上"],
+ageAll:"全部屋龄", ages:{n10:"屋龄 10 年内",rn:"已翻新",n3:"屋龄 3 年内（新筑）"}, renoTag:"已翻新",
 noData:"这个类型在这一带近 5 年的成交太少，还算不出行情。", loading:"读取中…", loadFail:"资料读取失败，请重新整理再试一次。",
 k1:"近 1 年成交均价", k2:"5 年平均", k3:"5 年最高", k4:"5 年最低", yoy:"比前一年", vs5:"比 5 年前",
 twdFmt:function(v){return "约 "+v+" 万台币/坪";}, twdMonth:function(v){return v+" 台币";},
@@ -171,7 +175,7 @@ loanAmt:"贷款金额", monthly:"每月约", yenPerMonth:"円",
 refMs:"这一带近 1 年均价 × 约 60㎡（18 坪）", refHouse:"这一带近 1 年均价 × 30 坪",
 loanNote:function(r,f){return "房价预设＝"+r+"；利率预设＝Flat35 "+(f?f.year+" 年 "+f.month+" 月最频利率":"")+"。能不能贷、可贷成数依个案与银行审查为准。";},
 loanMore:"更完整的房贷试算 ›",
-propsTitle:"周周在这一带的物件", noProps:"这一带目前没有周周的物件。在 SUUMO、at home 看到喜欢的房子，也可以把网址传给周周，我帮你看、帮你谈。", allProps:"看全部物件 ›",
+propsTitle:"周周在这一带的物件", propsNote:"上面的行情是这一带「所有屋龄、屋况」的成交中位数，连屋龄 40、50 年的老公寓也算在里面；新筑、全新翻新、离车站近的房子，价格本来就会比较高。想比条件接近的，可以切换上面的「屋龄 10 年内」或「已翻新」。成交资料是几个月前的纪录，这一年行情还在往上。", noProps:"这一带目前没有周周的物件。在 SUUMO、at home 看到喜欢的房子，也可以把网址传给周周，我帮你看、帮你谈。", allProps:"看全部物件 ›",
 askTitle:"快速问周周", asks:["这一带治安好吗","学区怎么样","适合自住还是出租","这一带的房子好卖吗","生活机能方便吗","外国人可以在这里贷款买房吗","我的预算在这里买得到什么"],
 askMsg:function(nm,q){return "周周你好，我在网站的东京房价地图看到「"+nm+"」，想问："+q;}, askDefault:"想了解这一带的房子",
 agentName:"周周・日本房仲", agentDesc:"株式会社アンドプラス｜在东京工作的台湾人房仲，买房・自住・投资全程中文。看到喜欢的区域，传给我就好。",

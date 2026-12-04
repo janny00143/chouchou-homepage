@@ -217,7 +217,7 @@ BODY = f'''<div style="display:none;max-height:0;overflow:hidden;font-size:1px;l
 </tr></table></td></tr>
 {trend_block()}
 <tr><td style="padding:16px 28px 4px;"><a href="{map_href}" target="_blank"><img src="{asset('img/nl-2026-12-wards.jpg')}" width="544" alt="23 區中古公寓每坪成交價" style="display:block;width:100%;max-width:544px;height:auto;border:1px solid {RULE};"></a></td></tr>
-<tr><td style="padding:8px 28px 4px;font-family:{SANS};font-size:14px;line-height:1.8;color:{INK};">這張是區的平均。想看你家附近、或想買的那個町，每坪成交多少、5 年漲了多少，我做了一個<b>東京房價地圖</b>，資料每週更新，點進去還能看每一筆成交明細、試算房貸。</td></tr>
+<tr><td style="padding:8px 28px 4px;font-family:{SANS};font-size:14px;line-height:1.8;color:{INK};">這張是區的平均。還不知道要看哪一區的話，可以打開我做的<b>東京房價地圖</b>：預算抓得到哪些町、哪一帶這幾年漲最多，一路放大到町都看得到，資料每週更新。</td></tr>
 <tr><td style="padding:8px 28px 6px;">{btn(map_href, "打開東京房價地圖 →", bg="#2f5d7c")}</td></tr>
 
 <tr><td style="padding:22px 28px 8px;">
@@ -286,7 +286,7 @@ var ok=false;try{{ok=document.execCommand("copy")}}catch(e){{}}document.getEleme
                                "簽證": "經營管理簽證要資本金 3,000 萬日圓起；買房本身不等於取得簽證", "利率": "日銀 12/17～18 開會，可能再升息"}[n[0]] for n in NEWS]
     L += ["", f"📈 這一年哪一區漲最多？中古公寓成交價 23 區{"全部往上" if MS_UP == len(MS) else f"有 {MS_UP} 區往上"}，漲最多：" + "、".join(f"{x[0]} {x[2]:+.1f}%" for x in MS[:3])
           + "；漲最少：" + "、".join(f"{x[0]} {x[2]:+.1f}%" for x in MS[-3:][::-1]) + "（國交省成交資料，近 4 季 vs 前 4 季）"]
-    L += ["", "🗺 東京房價地圖：23 區每個町實際成交多少、5 年漲多少，每週更新", utm("tokyo-price-map.html", "pricemap"), "",
+    L += ["", "🗺 還不知道要看哪一區？東京房價地圖：預算抓得到哪些町、哪一帶漲最多，每週更新", utm("tokyo-price-map.html", "pricemap"), "",
           "🔑 租屋也可以找我：王子、日暮里、志茂有新築的房間（空房請私訊確認）", utm("properties.html", "rent").replace("?utm", "?cat=rent&utm"), "",
           "有興趣的直接回我訊息就好，在其他網站看到的物件也可以丟給我 🙌", "",
           f"※ 價格含稅、為 {ASOF} 時點，可能已售出或變動。旗の台・豐町為売主（自社物件），其他為仲介。貸款依銀行審查為準。",
