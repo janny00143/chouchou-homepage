@@ -1,15 +1,15 @@
 {
- "date": "2026-12-03",
- "mode": "B",
+ "date": "2026-12-04",
+ "mode": "A",
  "metrics": {
-  "pages": 763,
-  "inlineJs": 4882,
-  "jsonLd": 1413,
-  "links": 18008,
-  "sitemap": 744,
+  "pages": 769,
+  "inlineJs": 4912,
+  "jsonLd": 1424,
+  "links": 18122,
+  "sitemap": 750,
   "props": 154,
   "propsOnSale": 143,
-  "articles": 75,
+  "articles": 76,
   "runtimePages": 6,
   "jaEntries": 75,
   "cnFiles": 254,
@@ -26,6 +26,6 @@
   "rootItems": 889,
   "propDatesPast": 0,
   "complianceHits": 0,
-  "completedCG": 0
+  "completedCG": 2
  }
 }
