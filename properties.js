@@ -509,28 +509,6 @@ window.PROPERTIES = [
     note: "■ 這間是什麼\n港區三田、麻布十番站徒步5分的指標性塔樓，22樓東南向的1LDK。2025年12月剛全新翻新完工，空屋隨時可以看房。\n■ 亮點\n<b>22樓東南向的整面落地窗</b>，客廳望出去就是都心天際線，日照也好（眺望依天候、且不保證未來不變）。翻新時加了TES式地暖、電暖壁爐與間接照明，質感像飯店套房。\n■ 格局與設備\n專有約57㎡，LDK約16.5帖、臥室約6.0帖，一個人或兩個人住剛剛好。地板、壁紙、廚房、整體浴室、洗臉台、馬桶與門片全部換新，另新裝兩台冷氣。\n■ 管理與生活\n總戶數501戶的大型社區，制震構造，24小時有人管理（夜間警衛）並有禮賓服務，每層樓都有垃圾間，還有客房、空中交誼廳等共用設施。2025年6月剛做完大規模修繕，修繕基金累積超過8.8億円；可養寵物（最多2隻）。\n■ 想看房或試算貸款\n照片中的家具是佈置用，不含在售價內。這個價位的貸款怎麼配最划算，我可以先幫你問過幾家銀行再一起規劃。能不能貸、可貸成數依銀行審查為準，加LINE跟我說一聲就好。"
   },
   {
-    id: "cesar-takaidogarden201",
-    listed: "2026-11-13",
-    layoutTag: "3LDK",
-    status: "已成約",
-    keepPage: true,   /* 周周 2026-12-04 下架；刪頁需密語，先保留頁面標「已成約」 */
-    cat: "live",
-    title: "セザール高井戸ガーデン 201号室",
-    title_cn: "高井戶站徒步4分 東南邊間全新翻新3LDK・67㎡收納充足",
-    price: "7,799万円（含稅）",
-    location: "東京都杉並區高井戶東2丁目",
-    station: "京王井之頭線（京王井の頭線）「高井戶（高井戸）」站 徒步4分",
-    layout: "3LDK（LDK約12.9帖＋洋室約6.0帖＋洋室約5.1帖＋洋室約4.2帖）＋步入式衣櫃（WIC）＋玄關收納間（SIC）",
-    size: "專有67.55㎡（約20.43坪）・陽台11.36㎡＋服務陽台（サービスバルコニー）1.25㎡",
-    age: "1998年3月築・2026年7月8日全新翻新完工・現況空屋・可即時交屋",
-    facing: "RC造5層建的2樓・總戶數16戶・東南×東北邊間（陽台朝東南）・不可養寵物",
-    mgmt: "管理費15,390円（管委會研議調漲中）＋修繕基金（修繕積立金）24,700円／月（合計40,090円・全部委託〔巡迴管理〕）。2025年電梯更新、2022年屋頂防水工程皆已完成。社區停車場目前無空位（月租23,000〜27,000円，2026年6月）",
-    right: "所有權",
-    yield: "",
-    photos: ["prop/prop-cesar-takaidogarden201-1.webp", "prop/prop-cesar-takaidogarden201-plan.webp", "prop/prop-cesar-takaidogarden201-2.webp", "prop/prop-cesar-takaidogarden201-3.webp", "prop/prop-cesar-takaidogarden201-4.webp", "prop/prop-cesar-takaidogarden201-5.webp", "prop/prop-cesar-takaidogarden201-6.webp", "prop/prop-cesar-takaidogarden201-7.webp", "prop/prop-cesar-takaidogarden201-8.webp", "prop/prop-cesar-takaidogarden201-9.webp", "prop/prop-cesar-takaidogarden201-10.webp"],
-    note: "■ 這間是什麼\n京王井之頭線「高井戶（高井戸）」站徒步4分，總戶數16戶的小規模社區，2樓邊間的3LDK。2026年7月8日剛全新翻新完工，空屋隨時可以看房、也可以馬上交屋。\n■ 亮點\n<b>東南×東北的邊間</b>，陽台朝東南，採光和通風都很好。位置在環八通（環八通り）往內一條巷子，進出方便又不吵。\n■ 格局與設備\n專有約67.55㎡，LDK約12.9帖＋三間洋室（約6.0／5.1／4.2帖），還有步入式衣櫃與玄關收納間，收納很夠用。這次翻新換了地板、壁紙、廚房、整體浴室、洗臉台、馬桶與門片，並新裝一台冷氣；廚房附洗碗機，浴室有追焚與浴室乾燥機。販售圖面標示附家具、照明與冷氣，實際附帶品項以契約為準。\n■ 管理與生活\n管理全部委託（巡迴），有自動鎖與宅配箱；2025年更新了電梯、2022年做了屋頂防水，大樓有在用心維護。想在杉並區住得寬敞一點的小家庭很適合。\n■ 想看房或試算貸款\n1998年的大樓，各家銀行對屋齡的看法不同，我可以先幫你問過幾家再決定怎麼出手。能不能貸、可貸成數依銀行審查為準，加LINE跟我說一聲就好。"
-  },
-  {
     id: "niceurban-kinutakoen601",
     down: "2026-12-03",
     listed: "2026-11-13",
@@ -1942,28 +1920,6 @@ window.PROPERTIES = [
     location: "東京都江東區",
     area: "49.61㎡（約15.01坪）",
     photos: ["prop/prop-kameido209-1.webp"]
-  },
-
-  {
-    id: "minamiazabu205",
-    listed: "2026-07-24",
-    status: "已成約",
-    keepPage: true,   /* 周周 2026-12-04 下架；刪頁需密語，先保留頁面標「已成約」 */
-    cat: "live",
-    title: "ルモンド南麻布 205",
-    title_cn: "南麻布 精華翻新宅",
-    price: "6,699万円",
-    location: "東京都港區南麻布2-2-4",
-    station: "「麻布十番」站 徒步7分（大江戶線・南北線）／「白金高輪」站 徒步10分（三田線）",
-    layout: "1DK",
-    size: "31.84㎡（約9.63坪）",
-    age: "築24年（2001年2月）",
-    facing: "",
-    mgmt: "管理費7,115円＋修繕基金7,900円／月",
-    right: "所有權",
-    yield: "",
-    photos: ["prop/prop-minamiazabu205-1.webp","prop/prop-minamiazabu205-plan.webp","prop/prop-minamiazabu205-2.webp","prop/prop-minamiazabu205-3.webp","prop/prop-minamiazabu205-4.webp","prop/prop-minamiazabu205-5.webp","prop/prop-minamiazabu205-6.webp"],
-    note: "南麻布精華地段、麻布十番徒步7分的翻新住宅，地段保值、環境高級又安靜，可帶寵物（限1隻）。屋況全新、可直接入住，很適合想在都心置產或自住的你。想了解行情與貸款試算，加LINE我幫你評估（實際稅費請由稅理士確認）。"
   },
 
   {

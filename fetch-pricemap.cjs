@@ -114,8 +114,11 @@ const r6 = v => Math.round(v * 1e6) / 1e6;
       const withB = R2 => { const x = one(R2); if (bands && ty === "ms") x.b = BANDS.map(([lo, hi]) => { const B = R2.filter(r => r[5].a >= lo && r[5].a < hi); return B.length ? one(B) : null; }); return x; };
       o[ty] = withB(R);
       // 屋齡／屋況篩選（周周 2026-12-04：地圖均價含屋齡 40、50 年的老屋，跟新築・翻新物件比會顯得「賣貴了」→ 讓客人比條件接近的）
-      // ms：n10＝屋齡 10 年內、rn＝已翻新（國交省「改装済み」）；house：n3＝屋齡 3 年內（新築・築淺）
-      const F = ty === "ms" ? { n10: r => r[5].ag != null && r[5].ag <= 10, rn: r => r[5].r === 1 } : (ty === "house" ? { n3: r => r[5].ag != null && r[5].ag <= 3 } : null);
+      // ms：n10／n20＝屋齡 10／20 年內、sn＝新耐震（建造年 1982 年後，粗估）、rn＝已翻新（國交省「改装済み」）
+      // house：n3＝屋齡 3 年內（新築・築淺）、n10／n20＝屋齡 10／20 年內（周周 2026-12-04：「多寫幾個參考用」）
+      const AG = n => r => r[5].ag != null && r[5].ag <= n;
+      const F = ty === "ms" ? { n10: AG(10), n20: AG(20), sn: r => r[5].ag != null && (parseInt(r[5].q, 10) - r[5].ag) >= 1982, rn: r => r[5].r === 1 }
+        : (ty === "house" ? { n3: AG(3), n10: AG(10), n20: AG(20) } : null);
       if (F) { const f = {}; for (const k in F) { const R2 = R.filter(F[k]); if (R2.length) f[k] = withB(R2); } if (Object.keys(f).length) o[ty].f = f; }
     }
     return o;

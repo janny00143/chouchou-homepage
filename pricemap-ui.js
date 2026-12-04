@@ -27,11 +27,11 @@
   /* 詳細頁用的完整統計（點開才載入 pricemap/<區碼>.json） */
   var DET = {};
   function full(w, d) { var x = DET[w.code]; if (!x) return null; return d ? (x.d[d.name] || null) : x; }
-  /* 屋齡／屋況篩選（周周 2026-12-04）：s.f.n10＝屋齡 10 年內、s.f.rn＝已翻新（公寓）；s.f.n3＝屋齡 3 年內（戶建）。只在詳細頁用，地圖卡片照舊是全部 */
-  var AGES = { ms: ["n10", "rn"], house: ["n3"] };
+  /* 屋齡／屋況篩選（周周 2026-12-04）：公寓 s.f.n10／n20＝屋齡 10／20 年內、sn＝新耐震（1982 年後建）、rn＝已翻新；戶建 n3／n10／n20。只在詳細頁用，地圖卡片照舊是全部 */
+  var AGES = { ms: ["n10", "n20", "sn", "rn"], house: ["n3", "n10", "n20"] };
   function SB(o) { var s = o && o.s && o.s[st.type]; if (!s) return null; return st.age ? (s.f && s.f[st.age]) || null : s; }
   function S(o) { var s = SB(o); if (!s) return null; if (st.type === "ms" && st.band >= 0) return s.b && s.b[st.band]; return s; }
-  function ageOk(r) { return !st.age || (st.age === "rn" ? r.r === 1 : (r.ag != null && r.ag <= (st.age === "n10" ? 10 : 3))); }
+  function ageOk(r) { if (!st.age) return true; if (st.age === "rn") return r.r === 1; if (r.ag == null) return false; if (st.age === "sn") return parseInt(r.q, 10) - r.ag >= 1982; return r.ag <= +st.age.slice(1); }
 
   /* ── 顏色：價格越高越深（同類型內 23 區排序） ── */
   function scale(v, all) { if (v == null || !all.length) return 0; var lo = all[0], hi = all[all.length - 1]; return hi > lo ? (v - lo) / (hi - lo) : .5; }
