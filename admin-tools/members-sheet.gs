@@ -183,7 +183,8 @@ function syncViews() {
   const text = JSON.stringify(data);
   if (file) file.setContent(text);
   else {
-    file = DriveApp.createFile('周周網站點閱數（給Claude讀）', text, MimeType.PLAIN_TEXT);
+    file = DriveApp.createFile('周周網站點閱數（給Claude讀）', '', MimeType.PLAIN_TEXT);
+    file.setContent(text);   // createFile 直接帶內容會變成空檔（2026-12-05 實測），所以建好再寫
     p.setProperty('VIEWS_FILE_ID', file.getId());
     p.deleteProperty('VIEWS_SHARED');
   }
