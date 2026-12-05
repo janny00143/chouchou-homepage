@@ -151,7 +151,6 @@ function syncBrevo(rows) {
 // 檔案內容：{ updated, days: { "YYYY-MM-DD": { 文章id: { n, base } } } }，保留最近 40 天。
 function syncViews() {
   const token = ScriptApp.getOAuthToken();
-  const auth = { Authorization: 'Bearer ' + token };
   const url = 'https://firestore.googleapis.com/v1/projects/' + PROJECT + '/databases/(default)/documents/views?pageSize=300';
   const num = v => (v ? Number(v.integerValue != null ? v.integerValue : (v.doubleValue || 0)) : null);
   const today = {};
@@ -167,13 +166,13 @@ function syncViews() {
     pageToken = j.nextPageToken || '';
   } while (pageToken);
 
+  // 用 Apps Script 內建的 DriveApp 寫檔（2026-12-05：REST 版需要另外開 Drive API，周周的專案開了也不生效）
   const p = PropertiesService.getScriptProperties();
   let id = p.getProperty('VIEWS_FILE_ID');
-  let data = { days: {} };
+  let file = null, data = { days: {} };
   if (id) {
-    const r = UrlFetchApp.fetch('https://www.googleapis.com/drive/v3/files/' + id + '?alt=media', { headers: auth, muteHttpExceptions: true });
-    if (r.getResponseCode() === 200) { try { data = JSON.parse(r.getContentText()); } catch (e) {} }
-    else id = null;   // 檔案被刪了就重建
+    try { file = DriveApp.getFileById(id); if (file.isTrashed()) file = null; } catch (e) { file = null; }   // 檔案被刪了就重建
+    if (file) { try { data = JSON.parse(file.getBlob().getDataAsString('UTF-8')); } catch (e) {} }
   }
   const day = Utilities.formatDate(new Date(), 'Asia/Tokyo', 'yyyy-MM-dd');
   data.days = data.days || {};
@@ -181,23 +180,17 @@ function syncViews() {
   Object.keys(data.days).sort().slice(0, -40).forEach(k => delete data.days[k]);
   data.updated = new Date().toISOString();
 
-  if (!id) {
-    const c = UrlFetchApp.fetch('https://www.googleapis.com/drive/v3/files', {
-      method: 'post', contentType: 'application/json', headers: auth,
-      payload: JSON.stringify({ name: '周周網站點閱數（給Claude讀）', mimeType: 'text/plain' })
-    });
-    id = JSON.parse(c.getContentText()).id;
-    p.setProperty('VIEWS_FILE_ID', id);
+  const text = JSON.stringify(data);
+  if (file) file.setContent(text);
+  else {
+    file = DriveApp.createFile('周周網站點閱數（給Claude讀）', text, MimeType.PLAIN_TEXT);
+    p.setProperty('VIEWS_FILE_ID', file.getId());
+    p.deleteProperty('VIEWS_SHARED');
   }
-  UrlFetchApp.fetch('https://www.googleapis.com/upload/drive/v3/files/' + id + '?uploadType=media', {
-    method: 'patch', contentType: 'text/plain; charset=utf-8', headers: auth, payload: JSON.stringify(data)
-  });
+  id = file.getId();
   const share = p.getProperty('VIEWS_SHARE_TO');
   if (share && p.getProperty('VIEWS_SHARED') !== share) {
-    UrlFetchApp.fetch('https://www.googleapis.com/drive/v3/files/' + id + '/permissions?sendNotificationEmail=false', {
-      method: 'post', contentType: 'application/json', headers: auth,
-      payload: JSON.stringify({ role: 'reader', type: 'user', emailAddress: share })
-    });
+    file.addViewer(share);
     p.setProperty('VIEWS_SHARED', share);
   }
   console.log('點閱數已更新：' + Object.keys(today).length + ' 篇，https://drive.google.com/file/d/' + id);
