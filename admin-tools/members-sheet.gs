@@ -157,7 +157,7 @@ function syncViews() {
   const today = {};
   let pageToken = '';
   do {
-    const res = UrlFetchApp.fetch(url + (pageToken ? '&pageToken=' + encodeURIComponent(pageToken) : ''), { headers: auth, muteHttpExceptions: true });
+    const res = UrlFetchApp.fetch(url + (pageToken ? '&pageToken=' + encodeURIComponent(pageToken) : ''), { headers: { Authorization: 'Bearer ' + token, 'x-goog-user-project': PROJECT }, muteHttpExceptions: true });
     if (res.getResponseCode() !== 200) throw new Error('讀不到點閱數（' + res.getResponseCode() + '）' + res.getContentText().slice(0, 200));
     const j = JSON.parse(res.getContentText());
     (j.documents || []).forEach(d => {
