@@ -2647,8 +2647,8 @@ window.PROPERTIES = [
     mgmt: "戸建，無管理費與修繕基金",
     right: "所有權",
     yield: "",
-    photos: ["prop/prop-higashitamagawa-p4a-2.webp", "prop/prop-higashitamagawa-p4a-3.webp", "prop/prop-higashitamagawa-p4a-4.webp", "prop/prop-higashitamagawa-p4a-5.webp", "prop/prop-higashitamagawa-p4a-6.webp", "prop/prop-higashitamagawa-p4a-7.webp", "prop/prop-higashitamagawa-p4a-8.webp", "prop/prop-higashitamagawa-p4a-9.webp", "prop/prop-higashitamagawa-p4a-10.webp", "prop/prop-higashitamagawa-p4a-1.webp", "prop/prop-higashitamagawa-p4b-plan.webp"],
-    note: "■ 這間是什麼\n世田谷區東玉川、奥沢站徒步約10分的<b>新築一戶建</b>，從設計、施工到銷售都是我們公司自己來的自社物件。<b>現況已完工</b>，2026年12月下旬交屋預定，可以直接約看。照片是同一建案 A 棟完工後、搭配樣品家具拍的實景，B 棟的格局與 A 棟不同，僅供參考，B 棟的格局請看最後一張平面圖。\n■ 格局與亮點\nLDK約20.3帖，居室約7.0帖、約6.1帖。耐震等級3、Flat 35 房貸（フラット35）S 適合證明書取得預定。學區是區立奥沢小學校、區立奥沢中學校。\n■ 自社物件，問到底都可以\n房子是我們自己設計、自己蓋的，用什麼材料、工程走到哪、哪些地方還能微調，我這邊都問得到，不必經過第三家。想看現場或先抓貸款，加LINE跟我說一聲，我用中文一步一步陪你走完。"
+    photos: ["prop/prop-higashitamagawa-p4b-1.webp", "prop/prop-higashitamagawa-p4b-2.webp", "prop/prop-higashitamagawa-p4b-3.webp", "prop/prop-higashitamagawa-p4b-4.webp", "prop/prop-higashitamagawa-p4b-5.webp", "prop/prop-higashitamagawa-p4b-6.webp", "prop/prop-higashitamagawa-p4b-7.webp", "prop/prop-higashitamagawa-p4b-8.webp", "prop/prop-higashitamagawa-p4b-9.webp", "prop/prop-higashitamagawa-p4b-10.webp", "prop/prop-higashitamagawa-p4b-11.webp", "prop/prop-higashitamagawa-p4b-plan.webp"],
+    note: "■ 這間是什麼\n世田谷區東玉川、奥沢站徒步約10分的<b>新築一戶建</b>，從設計、施工到銷售都是我們公司自己來的自社物件。<b>現況已完工</b>，2026年12月下旬交屋預定，可以直接約看。照片是 B 棟完工後實際拍攝、搭配樣品家具佈置的樣子，格局請看最後一張平面圖。\n■ 格局與亮點\nLDK約20.3帖，居室約7.0帖、約6.1帖。耐震等級3、Flat 35 房貸（フラット35）S 適合證明書取得預定。學區是區立奥沢小學校、區立奥沢中學校。\n■ 自社物件，問到底都可以\n房子是我們自己設計、自己蓋的，用什麼材料、工程走到哪、哪些地方還能微調，我這邊都問得到，不必經過第三家。想看現場或先抓貸款，加LINE跟我說一聲，我用中文一步一步陪你走完。"
   },
 
 
