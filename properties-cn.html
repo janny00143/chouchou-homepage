@@ -594,7 +594,15 @@ footer a{color:#d6d3d1;text-decoration:none}
         }
         return out;
       };
-      items=pinned.concat(weave(mo,mj)).concat(land);
+      /* ⭐ 周周 2026-12-05：「有实际相片的物件顺序都往前排一点」。
+         封面（第一张）是完成预想图／平面图／插画（档名 -pers／-plan／-illust…）的算「还没实景照」，
+         主力区与土地区都先排有实景照的、再排只有预想图的；pin 照旧置顶不动。 */
+      var NOREAL=/-(pers|plan|illust|kukaku|zumen|map)\d*\./;
+      var isReal=function(p){var f=(p.photos||[])[0];return !!f&&!NOREAL.test(f);};
+      var noReal=function(p){return !isReal(p);};
+      items=pinned.concat(weave(mo.filter(isReal),mj.filter(isReal)))
+        .concat(weave(mo.filter(noReal),mj.filter(noReal)))
+        .concat(land.filter(isReal)).concat(land.filter(noReal));
     }
     if(sortMode!=="default"){
       items.sort(function(a,b){
