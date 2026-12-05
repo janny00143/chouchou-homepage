@@ -33,6 +33,16 @@
  *   ⚠️ 若結果寫「401 unrecognised IP」：Brevo → Security → Authorised IPs 把「IP 限制」關掉
  *      （Google 的伺服器 IP 不固定，開著會一直被擋）。
  *   沒設定這兩個屬性就自動略過，試算表照常更新。
+ *
+ * ⭐ 文章點閱數 → 給 Claude 讀的檔案（周周 2026-12-05：「回報的時候增加網站分門別類的點閱率數字」）
+ *   Claude 的工作環境讀不到 Firestore（網站開了 App Check），所以由這支程式每天早上 8 點
+ *   把 views（每篇文章的點閱數）抄一份到你 Google 雲端的純文字檔「周周網站點閱數（給Claude讀）」，
+ *   Claude 每天 09:00 回報時讀它，分類加總給你看。只有點閱數，沒有任何會員資料。
+ *   設定（只要做一次）：
+ *     1. 照上面第 3、4 步，把新版 Code.gs 與 appsscript.json 貼上（多了一個「雲端檔案」權限）。
+ *     2. 指令碼屬性新增 VIEWS_SHARE_TO ＝ 你平常跟 Claude 一起用的那個 Gmail（檔案會自動共用給它）。
+ *     3. 重新執行一次 setup（會再問一次授權，照樣按「進階」→「前往」）。
+ *   想馬上更新：試算表選單「周周會員 → 立即更新點閱數」。
  */
 const PROJECT = 'chouchou-homepage';
 const SHEET = '會員名單';
@@ -40,13 +50,16 @@ const HEAD = ['加入日', '更新日', '姓名', '居住地', 'LINE ID', '電�
 const LANG = { tw: '繁中', cn: '簡中', ja: '日文' };
 
 function onOpen() {
-  SpreadsheetApp.getUi().createMenu('周周會員').addItem('立即更新', 'syncMembers').addItem('立即同步 Brevo', 'syncBrevoNow').addToUi();
+  SpreadsheetApp.getUi().createMenu('周周會員').addItem('立即更新', 'syncMembers').addItem('立即同步 Brevo', 'syncBrevoNow').addItem('立即更新點閱數', 'syncViews').addToUi();
 }
 
 function setup() {
   ScriptApp.getProjectTriggers().forEach(t => { if (t.getHandlerFunction() === 'syncMembers') ScriptApp.deleteTrigger(t); });
   ScriptApp.newTrigger('syncMembers').timeBased().everyHours(1).create();
+  ScriptApp.getProjectTriggers().forEach(t => { if (t.getHandlerFunction() === 'syncViews') ScriptApp.deleteTrigger(t); });
+  ScriptApp.newTrigger('syncViews').timeBased().everyDays(1).atHour(8).inTimezone('Asia/Tokyo').create();
   syncMembers();
+  try { syncViews(); } catch (e) { console.log('點閱數同步失敗：' + e); }
 }
 
 function syncMembers() {
@@ -132,4 +145,60 @@ function syncBrevo(rows) {
   const t = Utilities.formatDate(new Date(), 'Asia/Tokyo', 'MM/dd HH:mm');
   if (ng.length) return 'Brevo 同步（' + t + '）：有 ' + ng.length + ' 筆失敗，下次會再試。' + ng[0];
   return 'Brevo 同步（' + t + '）：加入 ' + ok + '、移除 ' + rm.length + '，其餘沒變動';
+}
+
+// ── 文章點閱數 → 雲端純文字檔（每天 8 點，給 Claude 每日回報用）──
+// 檔案內容：{ updated, days: { "YYYY-MM-DD": { 文章id: { n, base } } } }，保留最近 40 天。
+function syncViews() {
+  const token = ScriptApp.getOAuthToken();
+  const auth = { Authorization: 'Bearer ' + token };
+  const url = 'https://firestore.googleapis.com/v1/projects/' + PROJECT + '/databases/(default)/documents/views?pageSize=300';
+  const num = v => (v ? Number(v.integerValue != null ? v.integerValue : (v.doubleValue || 0)) : null);
+  const today = {};
+  let pageToken = '';
+  do {
+    const res = UrlFetchApp.fetch(url + (pageToken ? '&pageToken=' + encodeURIComponent(pageToken) : ''), { headers: auth, muteHttpExceptions: true });
+    if (res.getResponseCode() !== 200) throw new Error('讀不到點閱數（' + res.getResponseCode() + '）' + res.getContentText().slice(0, 200));
+    const j = JSON.parse(res.getContentText());
+    (j.documents || []).forEach(d => {
+      const f = d.fields || {};
+      today[d.name.split('/').pop()] = { n: num(f.n) || 0, base: num(f.base) };
+    });
+    pageToken = j.nextPageToken || '';
+  } while (pageToken);
+
+  const p = PropertiesService.getScriptProperties();
+  let id = p.getProperty('VIEWS_FILE_ID');
+  let data = { days: {} };
+  if (id) {
+    const r = UrlFetchApp.fetch('https://www.googleapis.com/drive/v3/files/' + id + '?alt=media', { headers: auth, muteHttpExceptions: true });
+    if (r.getResponseCode() === 200) { try { data = JSON.parse(r.getContentText()); } catch (e) {} }
+    else id = null;   // 檔案被刪了就重建
+  }
+  const day = Utilities.formatDate(new Date(), 'Asia/Tokyo', 'yyyy-MM-dd');
+  data.days = data.days || {};
+  data.days[day] = today;
+  Object.keys(data.days).sort().slice(0, -40).forEach(k => delete data.days[k]);
+  data.updated = new Date().toISOString();
+
+  if (!id) {
+    const c = UrlFetchApp.fetch('https://www.googleapis.com/drive/v3/files', {
+      method: 'post', contentType: 'application/json', headers: auth,
+      payload: JSON.stringify({ name: '周周網站點閱數（給Claude讀）', mimeType: 'text/plain' })
+    });
+    id = JSON.parse(c.getContentText()).id;
+    p.setProperty('VIEWS_FILE_ID', id);
+  }
+  UrlFetchApp.fetch('https://www.googleapis.com/upload/drive/v3/files/' + id + '?uploadType=media', {
+    method: 'patch', contentType: 'text/plain; charset=utf-8', headers: auth, payload: JSON.stringify(data)
+  });
+  const share = p.getProperty('VIEWS_SHARE_TO');
+  if (share && p.getProperty('VIEWS_SHARED') !== share) {
+    UrlFetchApp.fetch('https://www.googleapis.com/drive/v3/files/' + id + '/permissions?sendNotificationEmail=false', {
+      method: 'post', contentType: 'application/json', headers: auth,
+      payload: JSON.stringify({ role: 'reader', type: 'user', emailAddress: share })
+    });
+    p.setProperty('VIEWS_SHARED', share);
+  }
+  console.log('點閱數已更新：' + Object.keys(today).length + ' 篇，https://drive.google.com/file/d/' + id);
 }
