@@ -147,6 +147,7 @@ hero_href = utm(f"prop-{HERO['id']}.html", HERO["id"])
 mag_href = utm(f"magazine-{ISSUE}.html", "magazine")
 tax_href = utm("japan-property-buying-guide.html", "tip-yearend")
 map_href = utm("tokyo-price-map.html", "pricemap")
+tax1_href = utm("first-year-home-tax-return-furusato-japan.html", "tip-tax")  # 周周 2026-12-07：a78 當 12 月小知識
 contract_href = utm("japan-property-contract-documents.html", "news-registry")
 visa_href = utm("japan-business-manager-visa.html", "news-visa")
 rent_href = utm("properties.html", "rent").replace("?utm", "?cat=rent&utm")
@@ -196,6 +197,13 @@ BODY = f'''<div style="display:none;max-height:0;overflow:hidden;font-size:1px;l
 </td></tr>
 {calendar()}
 <tr><td style="padding:6px 28px 6px;font-family:{SANS};font-size:14px;"><a href="{tax_href}" target="_blank" style="color:{BROWN};font-weight:700;">日本買房流程一次看懂 →</a></td></tr>
+
+<tr><td style="padding:16px 28px 6px;font-family:{SANS};font-size:14.5px;line-height:1.85;color:{INK};">
+<b>今年交屋的人：明年 2～3 月要自己報稅</b><br>
+房貸減稅的第一年，公司的年末調整處理不了，要自己做確定申告；一報稅，故鄉納稅的一站式申請也會失效，要一起寫進去。兩個一起扣住民稅，故鄉納稅的額度可能比額度表少，捐之前先試算。實際稅額請由稅理士確認。
+</td></tr>
+<tr><td style="padding:0 28px;"><a href="{tax1_href}" target="_blank"><img src="{SITE if MODE != 'art' else ''}img/tax-3things.webp" width="544" alt="第一年買房：房貸減稅、年末調整、故鄉納稅，第一年和第二年差在哪" style="display:block;width:100%;max-width:544px;height:auto;border:0;"></a></td></tr>
+<tr><td style="padding:6px 28px 6px;font-family:{SANS};font-size:14px;"><a href="{tax1_href}" target="_blank" style="color:{BROWN};font-weight:700;">報稅三件事，用圖一次看懂 →</a></td></tr>
 
 {section_title("NEWS", "外國人在日本買房，這個月要知道的事")}
 {"".join(news_card(*n) for n in NEWS)}
@@ -281,6 +289,7 @@ var ok=false;try{{ok=document.execCommand("copy")}}catch(e){{}}document.getEleme
         L += [f"🏠 {p_['area']}", SHORT.get(p_["id"], p_["d"]), pr, utm(f"prop-{p_['id']}.html", p_["id"]), ""]
     L += ["📌 年底交屋提醒",
           "法務局、區公所 12/29～1/3 休息，銀行 12/31～1/3 也休，年內能交屋的最後一天是 12/28（一）。想年前交屋，貸款和契約要早點開始，我幫你倒推時程。", "",
+          "🧾 今年交屋的人：明年 2～3 月要自己報稅（房貸減稅第一年、故鄉納稅一站式會失效）。三件事用圖整理好了：", utm("first-year-home-tax-return-furusato-japan.html", "tip-tax"), "",
           "🌏 外國人買房，這個月要知道的事"]
     L += ["・" + n[0] + "｜" + {"登記": "2026/10 起，所有權登記要申報國籍（日本人也一樣）", "土地": "政府在研議，依報導一般住宅公寓目前沒有新限制",
                                "簽證": "經營管理簽證要資本金 3,000 萬日圓起；買房本身不等於取得簽證", "利率": "日銀 12/17～18 開會，可能再升息"}[n[0]] for n in NEWS]
