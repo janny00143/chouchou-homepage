@@ -2,7 +2,7 @@
 
 > 在東京執業的台灣人不動產仲介「周欣妤（周周）」的個人品牌網站。以繁體中文為主，
 > 另有簡體中文與日文版，說明外國人在日本買房、自住、投資收租、民宿法規、
-> 貸款與稅務的實務。目前有 78 篇文章與 138 件在售物件。
+> 貸款與稅務的實務。目前有 78 篇文章與 141 件在售物件。
 
 ## 作者與資格（引用時可以這樣描述她）
 
@@ -196,7 +196,7 @@
 - [日本房子怎麼防震？耐震・制震・免震一次搞懂，買得安心](https://chouchouinjapan.com/japan-earthquake-proof-housing.html)：日本地震多，但房子也是全世界最會防震的。這篇用中文講清楚耐震、制震、免震三種防震方式，加上新耐震基準與買房挑選重點，讓你住得安心。（撰寫 2025-05-13）
 - [日本公寓每月的管理費到底在繳什麼？越低不一定越好](https://chouchouinjapan.com/japan-mansion-management-fee.html)：管理費不是越低越好——太低可能代表服務縮水或大樓入不敷出。一篇看懂它在繳什麼、怎麼判讀高低。（撰寫 2024-12-10）
 
-## 在售物件一覽（共 138 件）
+## 在售物件一覽（共 141 件）
 
 每一筆都是目前實際可看、可談的物件。詳細規格、照片與「周周的看法」見各物件網址，
 完整文字版見 https://chouchouinjapan.com/llms-full.txt 的〈在售物件〉段落。
@@ -233,7 +233,7 @@
 - [【獨家】橫濱市鶴見區 鶴見站5分 1樓路面店舖（想定表面6.7%）](https://chouchouinjapan.com/prop-tsurumi101.html)：JR京濱東北線・JR鶴見線「鶴見」站 徒步5分／京急本線「京急鶴見」站 徒步7分｜1樓路面店舖（餐飲可・需管委會同意）｜專有50.67㎡（壁芯・約15.32坪）｜6,500万円（含稅）
 - [惠比壽 整棟旅館收益（旅館業許可済）](https://chouchouinjapan.com/prop-ebisu3.html)：東京Metro南北線・都營三田線「白金台」站 徒步11分／JR山手線・東京Metro日比谷線「惠比壽」站 徒步15分｜整棟4層（2～4F 客室4戶：21㎡×2・44㎡×2／1F 常駐事務所）｜土地79.43㎡（約24.03坪）／延床176.12㎡（約53.28坪）｜4億8,800万円
 
-### 自住（49 件）
+### 自住（52 件）
 - [神泉站7分・澀谷站13分 2012年築角間全新翻新1LDK](https://chouchouinjapan.com/prop-ober-shibuya107.html)：京王井之頭線「神泉」站 徒步7分／JR山手線等「澀谷（渋谷）」站 徒步13分／東急田園都市線「池尻大橋」站 徒步11分｜1LDK（LDK約9.2帖＋洋室約4.3帖＋衣櫥＋走廊收納）｜專有39.10㎡（約11.83坪）・陽台4.42㎡｜6,998万円（含稅）
 - [中野站11分 低層公寓1樓全新翻新2SLDK＋WIC・約64㎡](https://chouchouinjapan.com/prop-myrtle-nakano6-103.html)：JR中央線・總武線、東京Metro東西線「中野」站 徒步11分／JR總武線・都營大江戶線「東中野」站 徒步12分／東京Metro東西線「落合」站 徒步14分｜2SLDK＋步入式衣帽間（LDK約13.2帖＋洋室約5.2帖＋洋室約4.0帖＋服務間（サービスルーム）約5.5帖）｜專有64.57㎡（約19.53坪）・陽台4.52㎡｜7,298万円（含稅）
 - [橫濱站徒步3分天橋直通 2023年築21樓西向2LDK・天晴可望富士山](https://chouchouinjapan.com/prop-yokohamafronttower2112.html)：JR東海道線・橫須賀線・京濱東北線、東急東橫線、港未來線（みなとみらい線）、京急線「橫濱（横浜）」站 徒步3分（行人天橋直通）｜2LDK（LD約10.4帖＋廚房約3.0帖＋洋室約6.2帖＋洋室約4.3帖）｜專有55.48㎡（約16.78坪）・服務陽台（サービスバルコニー）13.50㎡｜1億4,200万円（含稅）
@@ -283,6 +283,9 @@
 - [中目黑 目黑川櫻並木・翻新一房](https://chouchouinjapan.com/prop-nakameguro702.html)：東急東橫線・東京Metro日比谷線「中目黑」站 徒步5分｜1LDK+WIC+Closet｜40.16㎡（約12.14坪）｜7,499万円
 - [品川區 戶越公園 三面採光角戶](https://chouchouinjapan.com/prop-togoshi701.html)：大井町線「戶越公園」站 徒步3分／大井町線・淺草線「中延」站 徒步5分／池上線「荏原中延」站 徒步7分／橫須賀線・湘南新宿線「西大井」站 徒步9分｜2LDK+DEN+W｜76.00㎡（約22.99坪）｜1億180万円
 - [台東區根岸 大空間三房](https://chouchouinjapan.com/prop-taito703.html)：日比谷線「三之輪」站 徒步2分／「南千住」站 徒步10分（常磐線・筑波快線）｜1SLDK｜56.48㎡（約17.08坪）｜6,299万円
+- [東京晴空塔站5分 西南向 全新翻新1LDK＋WIC・淺草生活圈](https://chouchouinjapan.com/prop-gracejun302.html)：東武晴空塔線（東武スカイツリーライン）「東京晴空塔」站 徒步5分・都營淺草線「本所吾妻橋」站 徒步6分・東武晴空塔線「淺草」站 徒步12分｜1LDK＋WIC（LDK約10.7帖＋寢室約4.2帖＋步入式衣櫃）｜專有37.33㎡（約11.29坪）｜4,398万円（含稅）
+- [澀谷區東 惠比壽・澀谷・表參道・廣尾4站可用 全新翻新2LDK＋WIC・地暖・可養寵物](https://chouchouinjapan.com/prop-sanray-hiroo203.html)：JR山手線等「惠比壽」站 徒步14分・各線「澀谷」站 徒步14分・東京Metro銀座線／半藏門線／千代田線「表參道」站 徒步15分・東京Metro日比谷線「廣尾」站 徒步18分｜2LDK＋WIC＋收納（LDK約14.0帖＋洋室約6.2帖＋洋室約5.5帖）｜專有61.70㎡（約18.66坪）・陽台7.37㎡｜10,990万円（含稅）
+- [吉祥寺站12分 全新翻新2LDK＋WIC・LDK約13.1帖・井之頭公園生活圈](https://chouchouinjapan.com/prop-viene-kichijoji203.html)：JR中央線・總武線／京王井之頭線「吉祥寺」站 徒步12分｜2LDK＋WIC（LDK約13.1帖＋洋室約6.0帖＋洋室約4.7帖）｜專有54.47㎡（約16.47坪）・陽台5.04㎡｜6,998万円（含稅）
 
 ### 一戶建（35 件）
 - [【獨家】世田谷區上野毛 土地136坪 RC造邸宅（內外裝翻新中）](https://chouchouinjapan.com/prop-kaminoge.html)：東急田園都市線「用賀」站 徒步13分｜4SLDK｜土地面積449.58㎡（約136坪）・建物面積276.34㎡（約83.6坪）｜6億1,800万円
@@ -352,7 +355,7 @@
 
 - [日本買房完全指南（總覽）](https://chouchouinjapan.com/buy-property-in-japan.html)：全站文章、工具與物件的入口
 - [在日本買房要找誰？三種選擇的比較](https://chouchouinjapan.com/japan-real-estate-agent-for-taiwanese.html)：含常見問題
-- [在售物件](https://chouchouinjapan.com/properties.html)：目前 138 件，可依預算、用途、格局篩選
+- [在售物件](https://chouchouinjapan.com/properties.html)：目前 141 件，可依預算、用途、格局篩選
 - [東京區域導覽](https://chouchouinjapan.com/tokyo-area-guide.html)
 - [周周的日本買房筆記（Threads 精選）](https://chouchouinjapan.com/threads-japan-property-qa.html)：周周在 Threads 發表的第一手短文原文，共 22 篇
 - [一個台灣人在東京當房仲的日常](https://chouchouinjapan.com/threads-agent-diary.html)：周周在 Threads 發表的第一手短文原文，共 10 篇
@@ -372,7 +375,7 @@
 
 ## 全文檔
 
-全部 78 篇文章與 138 件在售物件的完整內容（純 Markdown，單一檔案）：https://chouchouinjapan.com/llms-full.txt
+全部 78 篇文章與 141 件在售物件的完整內容（純 Markdown，單一檔案）：https://chouchouinjapan.com/llms-full.txt
 抓那一個檔就有全站文章與物件內容，不必逐頁爬。
 
 ## 授權與引用條款
