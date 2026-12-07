@@ -3471,4 +3471,26 @@ window.PROPERTIES = [
     photos: ["prop/prop-viene-kichijoji203-1.webp", "prop/prop-viene-kichijoji203-plan.webp", "prop/prop-viene-kichijoji203-2.webp", "prop/prop-viene-kichijoji203-3.webp", "prop/prop-viene-kichijoji203-4.webp", "prop/prop-viene-kichijoji203-5.webp", "prop/prop-viene-kichijoji203-6.webp", "prop/prop-viene-kichijoji203-7.webp", "prop/prop-viene-kichijoji203-8.webp", "prop/prop-viene-kichijoji203-9.webp", "prop/prop-viene-kichijoji203-10.webp", "prop/prop-viene-kichijoji203-11.webp", "prop/prop-viene-kichijoji203-12.webp"],
     note: "■ 這間是什麼\n武藏野市吉祥寺東町2丁目、吉祥寺站徒步12分的2LDK＋步入式衣櫃，專有54.47㎡，2026年8月21日剛翻新完工，現況空屋、可即時交屋。想在「最想住的街」吉祥寺安頓下來的夫妻或小家庭，很值得看看。\n■ 亮點\n<b>吉祥寺站JR中央線・總武線、井之頭線都能用</b>，往新宿、東京、澀谷都很順。大樓就在吉祥寺通上，沿路有很多有個性的小店；井之頭恩賜公園、善福寺公園都是散步的好去處。便利商店徒步3分、24小時超市徒步5分。\n■ 格局與設備\nLDK約13.1帖，加上約6.0帖和約4.7帖兩間洋室，其中一間有凸窗。廚房附洗碗機與淨水器，浴室有浴室乾燥機、追焚與保溫浴缸，LDK已裝好冷氣，還有步入式衣櫃。\n■ 管理與生活\n總戶數19戶、全部委託管理，有附螢幕的自動門鎖與宅配櫃，也有長期修繕計畫。學區是武藏野市立第四小學／第三中學。本物件不可養寵物。\n■ 想看房或試算貸款\n照片中的家具是佈置用，不含在售價內。能不能貸、可貸成數依銀行審查為準。稅額請由稅理士確認，登記與契約由司法書士・宅建士確認。想看房或想試算月付，加LINE跟我說一聲就好。"
   },
+
+  {
+    id: "sejoli-ochanomizu802",
+    listed: "2026-12-07",
+    layoutTag: "1LDK",
+    status: "在售",
+    cat: "live",
+    title: "セジョリ御茶ノ水Ⅱ 802号室",
+    title_cn: "湯島站4分・御茶之水站8分 2011年築 8樓全新翻新1LDK・可養寵物",
+    price: "6,998万円（含稅）",
+    location: "東京都文京區湯島2丁目",
+    station: "東京Metro千代田線「湯島」站 徒步4分・東京Metro丸之內線／JR中央線・總武線「御茶之水」站 徒步8分・丸之內線／都營大江戶線「本鄉三丁目」站 徒步10分・JR山手線／京濱東北線「御徒町」站 徒步11分",
+    layout: "1LDK（LDK約10.3帖＋臥室約5.0帖）",
+    size: "專有40.71㎡（約12.31坪）・陽台4.81㎡",
+    age: "2011年3月築・2026年9月2日全新翻新完工・現況空屋・可即時交屋",
+    facing: "RC造12層建的8樓・總戶數47戶・商業地域／近隣商業地域・可養寵物（依管理規約）・事務所使用需洽詢",
+    mgmt: "管理費12,200円＋修繕基金（修繕積立金）9,940円／月（合計22,140円・全部委託・管理員巡迴）。停車場目前無空位（月租25,000円）",
+    right: "所有權",
+    yield: "",
+    photos: ["prop/prop-sejoli-ochanomizu802-1.webp", "prop/prop-sejoli-ochanomizu802-plan.webp", "prop/prop-sejoli-ochanomizu802-2.webp", "prop/prop-sejoli-ochanomizu802-3.webp", "prop/prop-sejoli-ochanomizu802-4.webp", "prop/prop-sejoli-ochanomizu802-5.webp", "prop/prop-sejoli-ochanomizu802-6.webp", "prop/prop-sejoli-ochanomizu802-7.webp", "prop/prop-sejoli-ochanomizu802-8.webp", "prop/prop-sejoli-ochanomizu802-9.webp", "prop/prop-sejoli-ochanomizu802-10.webp", "prop/prop-sejoli-ochanomizu802-11.webp", "prop/prop-sejoli-ochanomizu802-12.webp"],
+    note: "■ 這間是什麼\n文京區湯島2丁目、千代田線「湯島」站徒步4分的1LDK，專有40.71㎡，2011年築的12層大樓8樓，2026年9月2日剛翻新完工，現況空屋、可即時交屋。適合想住在都心、通勤方便的單身族或兩人生活。\n■ 亮點\n<b>徒步11分內4個站、6條以上路線</b>：湯島4分、御茶之水8分、本鄉三丁目10分、御徒町11分，往大手町、東京、新宿、上野都很順。徒步7分內有好幾家超市、便利商店與藥妝店，生活很方便。\n■ 格局與設備\nLDK約10.3帖＋臥室約5.0帖，臥室的門打開可以跟LDK連成一個大空間。廚房附洗碗機與淨水器，浴室有浴室乾燥機、追焚與保溫浴缸；客廳收納有可調層板和插座。冷氣是新裝的，入住初期費用可以省一些。\n■ 管理與生活\n總戶數47戶、全部委託管理，有附螢幕的自動門鎖、宅配櫃與監視器，入口大廳也很有質感。可養寵物（依管理規約）。\n■ 想看房或試算貸款\n照片中的家具是佈置用，不含在售價內。能不能貸、可貸成數依銀行審查為準。稅額請由稅理士確認，登記與契約由司法書士・宅建士確認。想看房或想試算月付，加LINE跟我說一聲就好。"
+  },
 ];
