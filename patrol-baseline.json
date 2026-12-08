@@ -1,6 +1,6 @@
 {
- "date": "2026-12-07",
- "mode": "A",
+ "date": "2026-12-08",
+ "mode": "B",
  "metrics": {
   "pages": 772,
   "inlineJs": 4942,
@@ -12,9 +12,9 @@
   "articles": 78,
   "runtimePages": 6,
   "jaEntries": 77,
-  "cnFiles": 251,
-  "jaFiles": 247,
-  "itemList": 138,
+  "cnFiles": 255,
+  "jaFiles": 251,
+  "itemList": 142,
   "linksTw": 207,
   "linksJa": 198,
   "orphanTw": 0,
