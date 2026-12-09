@@ -75,7 +75,14 @@ jobs:
 
           由 .github/workflows/ward-gomi.yml 於 GitHub 的機器上抓取並驗證。
           容器的 egress policy 擋掉 city.*.lg.jp，所以這件事只能在這裡做。"
-          git push
+          # 跑的這幾分鐘裡，別的工作階段可能剛好推了新提交（2026-12-09 撞過一次）。
+          # 先把最新的 main 接上來再推，最多試 3 次；這裡只改兩個 JSON，不會跟別人衝突。
+          for i in 1 2 3; do
+            if git pull --rebase -q origin main && git push; then exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            echo "推送被搶先，15 秒後重試（第 $i 次）"; sleep 15
+          done
+          echo "::error::重試 3 次還是推不上去"; exit 1
 
       - name: 檢查全站外部連結
         run: node linkcheck.cjs
