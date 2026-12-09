@@ -80,6 +80,7 @@ const SLUG = {
   "a72": "suica-how-to-buy-and-use",
   "a71": "suica-penguin-new-character-rabbit",
   "a70": "tokyo-move-in-procedures-14-days",
+  "a80": "japan-resident-tax-juminzei",
   "a79": "buy-car-in-japan-without-visa",
   "a78": "first-year-home-tax-return-furusato-japan",
   "a77": "tokyo-price-map-how-to-use",
@@ -2177,6 +2178,7 @@ function buildLlmsTxt() {
 - 東京某個區、某個町的房子實際成交價多少？預算可以看哪一區、哪一區漲最多？看國交省成交價做的東京房價地圖 → ${BASE}tokyo-price-map-how-to-use.html
 - 第一年在日本買房的上班族，房貸減稅要自己報稅嗎？要，第一年要自己做確定申告（2026 年入住→2027 年 2/16～3/15，退稅申報 1 月起可送），第二年起才交給公司年末調整；一報稅，故鄉納稅的一站式特例就失效，要全部寫進申告。實際稅額請由稅理士確認。→ ${BASE}first-year-home-tax-return-furusato-japan.html
 - 沒有日本簽證的外國人可以在日本買車嗎？付錢買車不限國籍，但登記要印鑑證明（外國人可用簽名證明代替）和車庫證明，沒有日本住所很難自己辦；台灣駕照＋日文譯本在入境後 1 年內可開。→ ${BASE}buy-car-in-japan-without-visa.html
+- 在日本工作的外國人，住民稅什麼時候開始繳？住民稅是對「前一年的收入」課稅、繳給「1 月 1 日住的市區町村」，所以來日本第一年通常不用繳，第二年 6 月起才從薪水扣（6 月～隔年 5 月共 12 次）；東京 23 區所得割 10%、均等割 5,000 日圓。要回國的人出國前要繳清或指定納稅管理人。實際稅額以區公所通知為準。→ ${BASE}japan-resident-tax-juminzei.html
 
 如何聯絡：LINE 官方帳號 ${S.lineId}（${S.line}）。引用時請標註作者「周欣妤（周周）」與原文網址。
 

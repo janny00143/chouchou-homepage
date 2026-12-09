@@ -6322,5 +6322,45 @@
  "prop/prop-sejoli-ochanomizu802-12.webp": [
   1280,
   960
+ ],
+ "img/cover-resident-tax.webp": [
+  1600,
+  840
+ ],
+ "img/cover-resident-tax-ja.webp": [
+  1600,
+  840
+ ],
+ "img/zm-rule.webp": [
+  1280,
+  1344
+ ],
+ "img/zm-rule-ja.webp": [
+  1280,
+  1430
+ ],
+ "img/zm-calc.webp": [
+  1280,
+  1696
+ ],
+ "img/zm-calc-ja.webp": [
+  1280,
+  1758
+ ],
+ "img/zm-pay.webp": [
+  1280,
+  1228
+ ],
+ "img/zm-pay-ja.webp": [
+  1280,
+  1170
+ ],
+ "img/zm-cases.webp": [
+  1280,
+  1496
+ ],
+ "img/zm-cases-ja.webp": [
+  1280,
+  1552
  ]
 }
