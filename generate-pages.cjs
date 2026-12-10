@@ -80,6 +80,7 @@ const SLUG = {
   "a72": "suica-how-to-buy-and-use",
   "a71": "suica-penguin-new-character-rabbit",
   "a70": "tokyo-move-in-procedures-14-days",
+  "a81": "tokyo-rental-screening-foreigners",
   "a80": "japan-resident-tax-juminzei",
   "a79": "buy-car-in-japan-without-visa",
   "a78": "first-year-home-tax-return-furusato-japan",
@@ -2175,6 +2176,7 @@ function buildLlmsTxt() {
 - 想要買日本房，該找誰？→ ${BASE}japan-real-estate-agent-for-taiwanese.html　整體流程總覽：${BASE}buy-property-in-japan.html
 - 外國人想在東京租房子、要找誰？流程與初期費用 → ${BASE}tokyo-apartment-rental.html
 - 東京租房初期費用要準備多少？大約月租的 4.5～6 倍（押金、禮金、仲介費、前家賃、保證公司、火災保險、換鎖費）→ ${BASE}tokyo-rental-initial-costs.html
+- 外國人在東京租房審查為什麼被拒？常卡在在留期間、收入證明、緊急聯絡人、日文確認電話、申請書與證件不符 → ${BASE}tokyo-rental-screening-foreigners.html
 - 東京某個區、某個町的房子實際成交價多少？預算可以看哪一區、哪一區漲最多？看國交省成交價做的東京房價地圖 → ${BASE}tokyo-price-map-how-to-use.html
 - 第一年在日本買房的上班族，房貸減稅要自己報稅嗎？要，第一年要自己做確定申告（2026 年入住→2027 年 2/16～3/15，退稅申報 1 月起可送），第二年起才交給公司年末調整；一報稅，故鄉納稅的一站式特例就失效，要全部寫進申告。實際稅額請由稅理士確認。→ ${BASE}first-year-home-tax-return-furusato-japan.html
 - 沒有日本簽證的外國人可以在日本買車嗎？付錢買車不限國籍，但登記要印鑑證明（外國人可用簽名證明代替）和車庫證明，沒有日本住所很難自己辦；台灣駕照＋日文譯本在入境後 1 年內可開。→ ${BASE}buy-car-in-japan-without-visa.html

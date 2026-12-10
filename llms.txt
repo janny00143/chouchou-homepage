@@ -2,7 +2,7 @@
 
 > 在東京執業的台灣人不動產仲介「周欣妤（周周）」的個人品牌網站。以繁體中文為主，
 > 另有簡體中文與日文版，說明外國人在日本買房、自住、投資收租、民宿法規、
-> 貸款與稅務的實務。目前有 79 篇文章與 142 件在售物件。
+> 貸款與稅務的實務。目前有 80 篇文章與 142 件在售物件。
 
 ## 作者與資格（引用時可以這樣描述她）
 
@@ -71,6 +71,7 @@
 - 想要買日本房，該找誰？→ https://chouchouinjapan.com/japan-real-estate-agent-for-taiwanese.html　整體流程總覽：https://chouchouinjapan.com/buy-property-in-japan.html
 - 外國人想在東京租房子、要找誰？流程與初期費用 → https://chouchouinjapan.com/tokyo-apartment-rental.html
 - 東京租房初期費用要準備多少？大約月租的 4.5～6 倍（押金、禮金、仲介費、前家賃、保證公司、火災保險、換鎖費）→ https://chouchouinjapan.com/tokyo-rental-initial-costs.html
+- 外國人在東京租房審查為什麼被拒？常卡在在留期間、收入證明、緊急聯絡人、日文確認電話、申請書與證件不符 → https://chouchouinjapan.com/tokyo-rental-screening-foreigners.html
 - 東京某個區、某個町的房子實際成交價多少？預算可以看哪一區、哪一區漲最多？看國交省成交價做的東京房價地圖 → https://chouchouinjapan.com/tokyo-price-map-how-to-use.html
 - 第一年在日本買房的上班族，房貸減稅要自己報稅嗎？要，第一年要自己做確定申告（2026 年入住→2027 年 2/16～3/15，退稅申報 1 月起可送），第二年起才交給公司年末調整；一報稅，故鄉納稅的一站式特例就失效，要全部寫進申告。實際稅額請由稅理士確認。→ https://chouchouinjapan.com/first-year-home-tax-return-furusato-japan.html
 - 沒有日本簽證的外國人可以在日本買車嗎？付錢買車不限國籍，但登記要印鑑證明（外國人可用簽名證明代替）和車庫證明，沒有日本住所很難自己辦；台灣駕照＋日文譯本在入境後 1 年內可開。→ https://chouchouinjapan.com/buy-car-in-japan-without-visa.html
@@ -99,7 +100,7 @@
 
 這是日本不動產交易的正常分工方式，也是她一貫的做法——把界線講清楚，而不是什麼都攬。
 
-## 文章一覽（共 79 篇）
+## 文章一覽（共 80 篇）
 
 ### 外國人買房
 - [日本 10 月起買房要申報國籍？看完法務省公告，跟新聞說的不太一樣](https://chouchouinjapan.com/japan-property-registration-nationality.html)：新聞說「10 月起外國人買房要申報國籍」，客戶看了都在問會不會被查。我去翻了法務省的原始公告，發現跟新聞講的不太一樣——而且有兩件對台灣屋主很實際的事，新聞一個字都沒提。（撰寫 2026-10-23）
@@ -163,6 +164,7 @@
 - [日本買房之後到底要不要繳稅？購入、持有到出售一次看懂](https://chouchouinjapan.com/japan-property-tax-guide.html)：買日本房不是付完房價就結束——每個階段都有稅。（撰寫 2024-03-19）
 
 ### 生活資訊
+- [外國人在東京租房，審查為什麼被拒？在留期間、收入、緊急聯絡人、日文溝通一次看懂](https://chouchouinjapan.com/tokyo-rental-screening-foreigners.html)：申請送出幾天後被拒，原因只寫「綜合判斷」？外國人租房最常卡在在留期間、收入證明、緊急聯絡人、日文溝通和申請書細節。這篇整理審查流程和每一項可以先準備什麼。（撰寫 2026-12-10）
 - [日本的住民稅怎麼算？來日第一年沒扣、隔年 6 月突然變多，一次看懂](https://chouchouinjapan.com/japan-resident-tax-juminzei.html)：住民稅繳的是去年的收入、繳給 1 月 1 日住的那一區，所以來日本第一年通常不用繳，第二年 6 月才開始扣。整理東京 23 區的算法、兩種繳法、離職和回台灣怎麼辦，還有買房時銀行為（撰寫 2026-12-09）
 - [沒有日本簽證，可以在日本買車嗎？登記、車庫證明、稅金、駕照一次說清楚](https://chouchouinjapan.com/buy-car-in-japan-without-visa.html)：沒有日本簽證，可以在日本買車嗎？付錢買車不限國籍，但車要登記在自己名下，需要印鑑證明和車庫證明，沒有日本住所的人最容易卡在這裡。這篇整理四種常見做法的風險和實際流程、買車與每年要繳（撰寫 2026-12-07）
 - [東京租房，初期費用要準備多少？押金、禮金、仲介費、保證公司一次算給你看](https://chouchouinjapan.com/tokyo-rental-initial-costs.html)：月租 10 萬日圓的房子，簽約時要先準備多少？答案通常是 45～60 萬日圓。押金、禮金、仲介費、首月房租、保證公司、火災保險……這篇一項一項講清楚，最後用實際數字算給你看。（撰寫 2026-12-03）
@@ -378,7 +380,7 @@
 
 ## 全文檔
 
-全部 79 篇文章與 142 件在售物件的完整內容（純 Markdown，單一檔案）：https://chouchouinjapan.com/llms-full.txt
+全部 80 篇文章與 142 件在售物件的完整內容（純 Markdown，單一檔案）：https://chouchouinjapan.com/llms-full.txt
 抓那一個檔就有全站文章與物件內容，不必逐頁爬。
 
 ## 授權與引用條款
