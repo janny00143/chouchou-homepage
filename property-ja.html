@@ -380,6 +380,23 @@ body.noscroll{overflow:hidden}
        大阪那批共 8 個欄位都印出原始標籤。比照「周周的看法」的做法：
        先全部跳脫，再只把 <b></b> 放回來。 */
     function CB(x){return C(x).replace(/&lt;b&gt;/g,"<b>").replace(/&lt;\/b&gt;/g,"</b>");}
+function bldgName(p){
+  /* 2026-12-10: mansion map links go to the building itself (building names are public). Houses / land / minpaku stay at chome level.
+     Non-ASCII is written as \u escapes so build-cn does not convert the patterns. */
+  var t=String(p.title||"")+" "+String(p.layoutTag||"");
+  if(new RegExp("\u6238\u5efa|\u6236\u5efa|\u4e00\u6238\u5efa|\u571f\u5730|\u58f2\u5730|\u4e00\u68df|\u6c11\u5bbf|\u65c5\u9928|\u5e97\u8217|\u4e8b\u52d9\u6240|\u5009\u5eab|\u30a2\u30d1\u30fc\u30c8").test(t))return "";
+  var n=String(p.title||"").replace(/[（(][^）)]*[）)]/g,"").trim(), parts=n.split(/\s+/);
+  var tail=new RegExp("^([A-Z]?\\d{2,4}(\u53f7\u5ba4)?|\u9ad8\u6a13\u5c64|\u9ad8\u5c64\u968e|\u30bf\u30ef\u30fc\u68df|\\d+\u968e|The|House)$","i");
+  while(parts.length>1&&tail.test(parts[parts.length-1]))parts.pop();
+  n=parts.join(" ");
+  return n.length>=3?n:"";
+}
+function mapQuery(p){
+  var loc=String(p.location||"").replace("\u6e2f\u672a\u4f86\uff08\u307f\u306a\u3068\u307f\u3089\u3044\uff09","\u307f\u306a\u3068\u307f\u3089\u3044").replace(/[（(][^）)]*[）)]/g,""), b=bldgName(p);
+  var M={"\u5340":"\u533a","\u7e23":"\u770c","\u6f80":"\u6e0b","\u9ed1":"\u9ed2","\u9109":"\u90f7","\u7028":"\u702c","\u6236":"\u6238","\u6fa4":"\u6ca2","\u6ff1":"\u6d5c","\u8c50":"\u8c4a","\u58fd":"\u5bff","\u85cf":"\u8535","\u60e0":"\u6075","\u4f86":"\u6765","\u6a6b":"\u6a2a","\u7d93":"\u7d4c"};
+  loc=loc.replace(new RegExp("["+Object.keys(M).join("")+"]","g"),function(c){return M[c];}).replace("\u4ee3\u4ee3\u6728","\u4ee3\u3005\u6728");
+  return {q:(b?b+" ":"")+loc, bldg:!!b};
+}
 function zoneOf(s,ja){
       /* 用途地域：從規格欄（facing，抄自販売図面）把用途地域抓出來，獨立顯示一行（周周 2026-11-12） */
       var re=/\u7b2c[\u4e00\u4e8c]\u7a2e(?:\u4f4e\u5c64|\u4e2d\u9ad8\u5c64)?\u4f4f\u5c45[\u5c08\u5c02]\u7528\u5730\u57df|\u7b2c[\u4e00\u4e8c]\u7a2e\u4f4f\u5c45\u5730\u57df|\u6e96\u4f4f\u5c45\u5730\u57df|\u7530\u5712\u4f4f\u5c45\u5730\u57df|\u8fd1[\u9130\u96a3]\u5546\u696d\u5730\u57df|\u9130\u8fd1\u5546\u696d\u5730\u57df|\u5546\u696d\u5730\u57df|[\u6e96\u51c6]\u5de5\u696d\u5730\u57df|\u5de5\u696d[\u5c08\u5c02]\u7528\u5730\u57df|\u5de5\u696d\u5730\u57df/g;
@@ -410,7 +427,7 @@ function zoneOf(s,ja){
     var spec='<ul class="pspec">'
       +row("所在地",p.location)+row("交通",p.station,"\u{1F689}")+row("間取り",p.layout)+row("面積",p.size)
       +row("築年",p.age)+row("向き・階",p.facing)+(zoneOf(p.facing,true)?'<li><b>用途地域</b><span>'+esc(zoneOf(p.facing,true))+'　<a href="japan-zoning-taiwan-vs-japan-ja.html" style="color:#e11d48;font-weight:600">用途地域とは →</a></span></li>':"")+row("管理費等",p.mgmt)+row("権利",p.right)+row("利回り",p.yield)+'</ul>';
-    var mapBtn=p.location?'<a class="pmap" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.location)+'" target="_blank" rel="noopener">📍 Googleマップで見る</a>':"";
+    var _mq=mapQuery(p);var mapBtn=p.location?'<a class="pmap" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(_mq.q)+'" target="_blank" rel="noopener">'+(_mq.bldg?'📍 Googleマップで建物を見る':'📍 Googleマップで見る')+'</a>':"";
     var note=p.note?'<div class="pnote"><span class="nh">💬 おすすめポイント</span>'+NOTEHTML(p.note)+'</div>':"";
     var vid="";
     if(p.video){var _vs=(p.video.slice(0,6)==="drive:")?("https://drive.google.com/file/d/"+p.video.slice(6)+"/preview"):("https://www.youtube.com/embed/"+p.video);vid='<div class="pvideo"><span class="nh">🎬 物件動画</span><div class="pvwrap"><iframe src="'+_vs+'" allow="fullscreen" allowfullscreen loading="lazy" title="物件動画"></iframe></div></div>';}
