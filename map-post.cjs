@@ -22,7 +22,7 @@ const p = order[idx];
 const ward = WARD_TW[p.w.name] || p.w.name;
 const total30 = Math.round(p.y1 * 30 / 3.30579);   // 萬円
 const fmt = v => v >= 10000 ? (Math.floor(v / 10000) + "億" + (v % 10000 ? (v % 10000).toLocaleString() + "萬" : "")) : v.toLocaleString() + "萬";
-const chg = p.c1 == null ? "" : (p.c1 >= 0 ? `比前一年漲了 ${p.c1.toFixed(1)}%` : `比前一年跌了 ${Math.abs(p.c1).toFixed(1)}%`);
+const chg = p.c1 == null ? "" : (Math.abs(p.c1) < 0.5 ? "跟前一年差不多持平" : p.c1 > 0 ? `比前一年漲了 ${p.c1.toFixed(1)}%` : `比前一年跌了 ${Math.abs(p.c1).toFixed(1)}%`);
 const url = `https://chouchouinjapan.com/tokyo-price-map.html?w=${p.w.code}&d=${encodeURIComponent(p.d.name)}&utm_source=threads&utm_medium=social&utm_campaign=pricemap&utm_content=${day}`;
 const lines = [
   `📍 東京房價地圖｜${ward}・${p.d.name}`,
