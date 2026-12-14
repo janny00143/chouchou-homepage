@@ -2,6 +2,7 @@
    ・每天依日期輪流挑一個町（中古公寓近 1 年成交 10 筆以上），寫一段 Threads／IG 可以直接貼的文字＋帶 utm 的地圖連結。
    ・同一天跑幾次都是同一個町；輪完一圈再從頭。
    ・⚠️ 成交價是國交省每季公布的資料，不是每天變。宣傳時寫「每週更新」，不要寫「每天更新」。
+   ・周周 2026-12-13 核准（提案③）：貼文最後帶出周周在「同一區」的在售物件（同町優先，最多 2 件），連結帶 utm。
    ・用法：node map-post.cjs [YYYY-MM-DD]（不給日期＝今天，日本時間） */
 global.window = {};
 require("./pricemap.js");
@@ -24,12 +25,22 @@ const total30 = Math.round(p.y1 * 30 / 3.30579);   // 萬円
 const fmt = v => v >= 10000 ? (Math.floor(v / 10000) + "億" + (v % 10000 ? (v % 10000).toLocaleString() + "萬" : "")) : v.toLocaleString() + "萬";
 const chg = p.c1 == null ? "" : (Math.abs(p.c1) < 0.5 ? "跟前一年差不多持平" : p.c1 > 0 ? `比前一年漲了 ${p.c1.toFixed(1)}%` : `比前一年跌了 ${Math.abs(p.c1).toFixed(1)}%`);
 const url = `https://chouchouinjapan.com/tokyo-price-map.html?w=${p.w.code}&d=${encodeURIComponent(p.d.name)}&utm_source=threads&utm_medium=social&utm_campaign=pricemap&utm_content=${day}`;
+// 周周在同一區的在售物件（同町優先、再來 pin 大／最新上架）
+const fs = require("fs"), vm = require("vm");
+const ctx = { window: {} }; vm.createContext(ctx);
+vm.runInContext(fs.readFileSync(__dirname + "/properties.js", "utf8"), ctx);
+const props = (ctx.window.PROPERTIES || []).filter(x => x.status === "在售" && x.group !== "osaka" && (x.location || "").includes(ward));
+const inTown = x => (x.location || "").replace(/[0-9０-９一二三四五六七八九十]+丁目.*$/, "").endsWith(p.d.name) || (x.location || "").includes(ward + p.d.name);
+props.sort((a, b) => (inTown(b) - inTown(a)) || ((b.pin || 0) - (a.pin || 0)) || String(b.listed || "").localeCompare(String(a.listed || "")));
+const short = x => String(x.title_cn || x.title || "").replace(/^【[^】]*】\s*/, "").replace(/（[^）]*）$/, "").slice(0, 28);
+const propLines = props.slice(0, 2).map(x => `・${short(x)}｜${x.price}\n　https://chouchouinjapan.com/prop-${x.id}.html?utm_source=threads&utm_medium=social&utm_campaign=pricemap&utm_content=${day}`);
 const lines = [
   `📍 東京房價地圖｜${ward}・${p.d.name}`,
   `${p.d.name}的中古公寓，近 1 年實際成交的每坪價格（中位數）約 ${p.y1.toFixed(1)} 萬日圓${chg ? "，" + chg : ""}（近 1 年成交 ${p.n1} 筆）。`,
   `換算一下，30㎡ 左右的一房大約 ${fmt(total30)}日圓上下。`,
   `資料是國土交通省公開的成交價、不是開價，地圖每週更新。想看這一帶 5 年走勢、每一筆成交明細，點地圖就看得到👇`,
   url,
+  ...(propLines.length ? [`周周手上${props.slice(0, 2).some(inTown) ? p.d.name : ward}這一帶的物件：`, ...propLines] : []),
   `想知道你的預算在這附近買得到什麼，直接私訊周周 🙌`
 ];
 console.log(lines.join("\n"));
