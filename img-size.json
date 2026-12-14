@@ -6490,5 +6490,37 @@
  "prop/prop-minamienoki-p2-11.webp": [
   960,
   1280
+ ],
+ "img/tj-ways.webp": [
+  1280,
+  1578
+ ],
+ "img/tj-ways-ja.webp": [
+  1280,
+  1578
+ ],
+ "img/tj-tax.webp": [
+  1280,
+  1118
+ ],
+ "img/tj-tax-ja.webp": [
+  1280,
+  1118
+ ],
+ "img/tj-ng.webp": [
+  1280,
+  1376
+ ],
+ "img/tj-ng-ja.webp": [
+  1280,
+  1376
+ ],
+ "img/cover-send-to-japan.webp": [
+  1280,
+  720
+ ],
+ "img/cover-send-to-japan-ja.webp": [
+  1280,
+  720
  ]
 }
