@@ -78,12 +78,18 @@
     map.on("zoomend moveend", draw);
     draw();
     // 網址參數 ?w=13110&d=下目黒
-    var q = new URLSearchParams(location.search), w = q.get("w"), d = q.get("d");
+    var q = new URLSearchParams(location.search), w = q.get("w"), d = q.get("d"), m = q.get("m");
+    // 短網址 ?m=109xxxx（周周 2026-12-14：「房價地圖貼文連結好長」）＝區碼後 3 碼＋町名雜湊 4 碼，算法與 map-post.cjs 的 townKey() 相同
+    if (m && /^\d{3}[0-9a-z]{4}$/.test(m)) {
+      var MW = D.wards.filter(function (x) { return String(x.code) === "13" + m.slice(0, 3); })[0];
+      if (MW) { w = String(MW.code); var MD = MW.d.filter(function (x) { return townKey(x.name) === m.slice(3); })[0]; d = MD ? MD.name : null; }
+    }
     if (w) { var W = D.wards.filter(function (x) { return String(x.code) === w; })[0]; if (W) { var DD = d && W.d.filter(function (x) { return x.name === d; })[0]; open(W, DD); } }
   }
 
   /* 周周 11/30：「你不覺得很亂嗎」→ 底圖淡化成灰階、路線變細變淡、車站名只在很近才出現；
      物件先擺（同一帶的合併成「3 件」），町卡片避開物件與彼此，擠不下的就先不顯示，放大自然會出來。 */
+  function townKey(n) { var h = 2166136261; for (var i = 0; i < n.length; i++) { h ^= n.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return ("0000" + (h % 1679616).toString(36)).slice(-4); }
   function toast(t) {
     var el = document.getElementById("pmToast");
     if (!el) { el = document.createElement("div"); el.id = "pmToast"; document.body.appendChild(el); }

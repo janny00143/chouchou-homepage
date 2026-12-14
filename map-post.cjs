@@ -24,7 +24,9 @@ const ward = WARD_TW[p.w.name] || p.w.name;
 const total30 = Math.round(p.y1 * 30 / 3.30579);   // 萬円
 const fmt = v => v >= 10000 ? (Math.floor(v / 10000) + "億" + (v % 10000 ? (v % 10000).toLocaleString() + "萬" : "")) : v.toLocaleString() + "萬";
 const chg = p.c1 == null ? "" : (Math.abs(p.c1) < 0.5 ? "跟前一年差不多持平" : p.c1 > 0 ? `比前一年漲了 ${p.c1.toFixed(1)}%` : `比前一年跌了 ${Math.abs(p.c1).toFixed(1)}%`);
-const url = `https://chouchouinjapan.com/tokyo-price-map.html?w=${p.w.code}&d=${encodeURIComponent(p.d.name)}&utm_source=threads&utm_medium=social&utm_campaign=pricemap&utm_content=${day}`;
+// 周周 2026-12-14：「連結好長」→ 短網址 ?m=區碼後 3 碼＋町名雜湊 4 碼（pricemap-ui.js 的 townKey() 同一套算法），不帶 utm（Threads 來的流量 GA 會記成 threads 的推薦連結）
+const townKey = n => { let h = 2166136261; for (let i = 0; i < n.length; i++) { h ^= n.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return ("0000" + (h % 1679616).toString(36)).slice(-4); };
+const url = `https://chouchouinjapan.com/tokyo-price-map.html?m=${String(p.w.code).slice(2)}${townKey(p.d.name)}`;
 // 周周在同一區的在售物件（同町優先、再來 pin 大／最新上架）
 const fs = require("fs"), vm = require("vm");
 const ctx = { window: {} }; vm.createContext(ctx);
@@ -33,7 +35,7 @@ const props = (ctx.window.PROPERTIES || []).filter(x => x.status === "在售" &&
 const inTown = x => (x.location || "").replace(/[0-9０-９一二三四五六七八九十]+丁目.*$/, "").endsWith(p.d.name) || (x.location || "").includes(ward + p.d.name);
 props.sort((a, b) => (inTown(b) - inTown(a)) || ((b.pin || 0) - (a.pin || 0)) || String(b.listed || "").localeCompare(String(a.listed || "")));
 const short = x => String(x.title_cn || x.title || "").replace(/^【[^】]*】\s*/, "").replace(/（[^）]*）$/, "").slice(0, 28);
-const propLines = props.slice(0, 2).map(x => `・${short(x)}｜${x.price}\n　https://chouchouinjapan.com/prop-${x.id}.html?utm_source=threads&utm_medium=social&utm_campaign=pricemap&utm_content=${day}`);
+const propLines = props.slice(0, 2).map(x => `・${short(x)}｜${x.price}\n　https://chouchouinjapan.com/prop-${x.id}.html`);
 const lines = [
   `📍 東京房價地圖｜${ward}・${p.d.name}`,
   `${p.d.name}的中古公寓，近 1 年實際成交的每坪價格（中位數）約 ${p.y1.toFixed(1)} 萬日圓${chg ? "，" + chg : ""}（近 1 年成交 ${p.n1} 筆）。`,
