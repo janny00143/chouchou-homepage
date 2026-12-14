@@ -6522,5 +6522,89 @@
  "img/cover-send-to-japan-ja.webp": [
   1280,
   720
+ ],
+ "prop/prop-premist-daizawa-plan.webp": [
+  512,
+  1280
+ ],
+ "prop/prop-premist-yokohama-sakuragicho-1-pers.webp": [
+  1280,
+  817
+ ],
+ "prop/prop-premist-yokohama-sakuragicho-plan.webp": [
+  1280,
+  538
+ ],
+ "prop/prop-premist-yokohama-sakuragicho-2-pers.webp": [
+  1280,
+  817
+ ],
+ "prop/prop-premist-yokohama-sakuragicho-3.webp": [
+  1280,
+  850
+ ],
+ "prop/prop-premist-yokohama-sakuragicho-4.webp": [
+  1280,
+  446
+ ],
+ "prop/prop-premist-yokohama-sakuragicho-map.webp": [
+  1280,
+  819
+ ],
+ "prop/prop-premist-tower-senrioka-1-pers.webp": [
+  1280,
+  1066
+ ],
+ "prop/prop-premist-tower-senrioka-2-pers.webp": [
+  1280,
+  917
+ ],
+ "prop/prop-premist-tower-senrioka-3-pers.webp": [
+  1204,
+  1280
+ ],
+ "prop/prop-premist-tower-senrioka-4-pers.webp": [
+  1280,
+  746
+ ],
+ "prop/prop-premist-tower-senrioka-5-pers.webp": [
+  1280,
+  842
+ ],
+ "prop/prop-premist-tower-senrioka-map.webp": [
+  1236,
+  1280
+ ],
+ "prop/prop-mondomio-fukuoka-hakata-1-pers.webp": [
+  960,
+  1280
+ ],
+ "prop/prop-mondomio-fukuoka-hakata-plan.webp": [
+  575,
+  1280
+ ],
+ "prop/prop-mondomio-fukuoka-hakata-2-pers.webp": [
+  1280,
+  688
+ ],
+ "prop/prop-mondomio-fukuoka-hakata-3-pers.webp": [
+  1280,
+  1118
+ ],
+ "prop/prop-mondomio-fukuoka-hakata-4-pers.webp": [
+  1280,
+  774
+ ],
+ "prop/prop-mondomio-fukuoka-hakata-5-pers.webp": [
+  1280,
+  777
+ ],
+ "prop/prop-mondomio-fukuoka-hakata-map.webp": [
+  1280,
+  775
+ ],
+ "prop/prop-mondomio-okinawa-onna-plan.webp": [
+  615,
+  1280
  ]
 }
