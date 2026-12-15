@@ -65,8 +65,8 @@ HERO = dict(id="hatanodai3", n=1, kicker="年末限定｜新築一戶建 直降 
     price=17480, orig=18980, deal="売主（自社物件）")
 PICKS = [
     dict(id="yutaka4-p3", n=1, badge=("年末限定 直降 2,000 萬", "#a3262f"), area="品川區・豐町（下神明站 6 分）", d="新築一戶建・LDK 約 24 帖・已完工｜年末限定直降 2,000 萬（原價 1億8,980萬）", price=16980, deal="売主（自社物件）"),
-    # 12/4 周周：三軒茶屋 505 已下架 → 換南阿佐谷 402（12/3 降 300 萬）；オーベル渋谷 12/3 降到 6,998 萬
-    dict(id="vintage-minamiasagaya402", n=1, badge=("站 3 分・剛降價", "#4d7a5a"), area="杉並區・南阿佐谷站 3 分", d="2LDK 53.46㎡・LDK 約 14 帖・10 月全新翻新・可即時交屋", price=7699, orig=7999, deal="仲介"),
+    # 12/4 周周：三軒茶屋 505 已下架 → 換南阿佐谷 402（12/3 降 300 萬、12/13 再降 500 萬）；オーベル渋谷 12/3 降到 6,998 萬
+    dict(id="vintage-minamiasagaya402", n=1, badge=("站 3 分・剛降價", "#4d7a5a"), area="杉並區・南阿佐谷站 3 分", d="2LDK 53.46㎡・LDK 約 14 帖・10 月全新翻新・可即時交屋", price=7199, orig=7999, deal="仲介"),
     dict(id="ober-shibuya107", n=1, badge=("角間・剛降價", "#2f5d7c"), area="目黑區・神泉站 7 分／澀谷站 13 分", d="2012 年築角間 1LDK 39.10㎡・10 月全新翻新", price=6998, orig=7298, deal="仲介"),
 ]
 
@@ -213,7 +213,7 @@ BODY = f'''<div style="display:none;max-height:0;overflow:hidden;font-size:1px;l
 <tr><td style="padding:0 28px 6px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
 <td width="40%" valign="top"><a href="{rent_href}" target="_blank"><img src="{asset('prop/prop-rent-nishinippori702-1.webp')}" width="210" alt="日暮里 新築租屋" style="display:block;width:100%;max-width:210px;height:auto;border:0;"></a><div style="font-family:{SANS};font-size:10px;color:{MUT};padding-top:3px;">日暮里・家具為佈置示意</div></td>
 <td valign="top" style="padding-left:14px;font-family:{SANS};">{badge("新築・租屋", "#2f5d7c")}
-<div style="font-size:14px;line-height:1.8;color:{INK};padding-top:6px;">我也有接租屋。王子、日暮里、志茂都有新築的房間，自己住、或是家人小孩來東京念書都可以問我。租屋動得很快，空房請直接私訊我確認。</div>
+<div style="font-size:14px;line-height:1.8;color:{INK};padding-top:6px;">我也有接租屋。西新宿、吉祥寺、櫻新町、王子、日暮里都有新築或屋齡很新的房間，有的可以養寵物、免押金禮金，自己住、或是家人小孩來東京念書都可以問我。租屋動得很快，空房請直接私訊我確認。</div>
 <div style="padding-top:6px;"><a href="{rent_href}" target="_blank" style="font-size:13px;font-weight:700;color:{BROWN};">看租屋物件 →</a></div></td></tr></table></td></tr>
 
 {section_title("MARKET", "本月數字")}
@@ -296,7 +296,7 @@ var ok=false;try{{ok=document.execCommand("copy")}}catch(e){{}}document.getEleme
     L += ["", f"📈 這一年哪一區漲最多？中古公寓成交價 23 區{"全部往上" if MS_UP == len(MS) else f"有 {MS_UP} 區往上"}，漲最多：" + "、".join(f"{x[0]} {x[2]:+.1f}%" for x in MS[:3])
           + "；漲最少：" + "、".join(f"{x[0]} {x[2]:+.1f}%" for x in MS[-3:][::-1]) + "（國交省成交資料，近 4 季 vs 前 4 季）"]
     L += ["", "🗺 還不知道要看哪一區？東京房價地圖：預算抓得到哪些町、哪一帶漲最多，每週更新", utm("tokyo-price-map.html", "pricemap"), "",
-          "🔑 租屋也可以找我：王子、日暮里、志茂有新築的房間（空房請私訊確認）", utm("properties.html", "rent").replace("?utm", "?cat=rent&utm"), "",
+          "🔑 租屋也可以找我：西新宿、吉祥寺、櫻新町、王子、日暮里有新築的房間（空房請私訊確認）", utm("properties.html", "rent").replace("?utm", "?cat=rent&utm"), "",
           "有興趣的直接回我訊息就好，在其他網站看到的物件也可以丟給我 🙌", "",
           f"※ 價格含稅、為 {ASOF} 時點，可能已售出或變動。旗の台・豐町為売主（自社物件），其他為仲介。貸款依銀行審查為準。",
           "株式会社アンドプラス｜宅地建物取引業 東京都知事(2)第102938号"]

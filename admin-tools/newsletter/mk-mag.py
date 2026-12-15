@@ -1,14 +1,14 @@
 """周周房市新報 電子雜誌版（翻頁）v2
 周周 2026-11-22：「像電子書／雜誌，可以左右翻頁，圖要多，最多 4P」「一戶建 1 大、公寓 1 大、其他精選」
 「有些圖被切掉了」→ 只用橫式照片、固定 3:2 框；「黑底看不清字」→ 全部淺色；「P1 跟 234 不同大小」→ 四頁同尺寸。
-用法：python3 mk-mag.py site  → repo/magazine-2026-11.html（放根目錄，圖用 prop/ 乾淨原圖＋imgguard.js：看的時候沒浮水印，另存才是浮水印版）
+用法：python3 mk-mag.py site  → repo/magazine-2026-12.html（放根目錄，圖用 prop/ 乾淨原圖＋imgguard.js：看的時候沒浮水印，另存才是浮水印版）
       python3 mk-mag.py art   → scratchpad/mag-art/magazine.html（Artifact 試看版）"""
 import os, sys
 MODE = sys.argv[1] if len(sys.argv) > 1 else "site"
 SITE = "https://chouchouinjapan.com/"
 SP = os.environ.get("NL_OUT", os.path.join(os.path.dirname(os.path.abspath(__file__)), "out"))  # 預覽與寄信檔的輸出夾（不進網站）
 if MODE == "site":
-    OUT = "/home/user/chouchou-homepage/magazine-2026-11.html"; IMG = ""; LINKB = ""
+    OUT = "/home/user/chouchou-homepage/magazine-2026-12.html"; IMG = ""; LINKB = ""
 else:
     OUT = SP + "/mag-art/magazine.html"; IMG = ""; LINKB = SITE
 LINE = "https://lin.ee/RscRWCp"
@@ -23,25 +23,25 @@ def ph(pid, n):
     USED.append(f"prop/prop-{pid}-{n}.webp"); return f"{IMG}prop/prop-{pid}-{n}.webp"
 def href(pid): return f"{LINKB}prop-{pid}.html"
 
-HOUSE = dict(id="higashigaoka1-p2", kicker="HOUSE　一戶建", ward="目黑區", name="東が丘 1 丁目", sub="新築一戶建・已完工", hero=1, grid=[17, 18, 19, 21, 6, 5],
-    one="駒澤大學站徒步 13 分的第一種低層住宅區，2 層樓、LDK 約 26 帖，附車庫、耐震等級 3。已經完工，看完喜歡就能談交屋時程。",
-    facts=[("交通", "東急田園都市線「駒澤大學」站 徒步約 13 分"), ("面積", "土地 115.60㎡・建物 169.62㎡"), ("格局", "2 層樓・LDK 約 26.0 帖・附車庫"), ("交屋", "已完工・可即時交屋"), ("取引", "売主（自社物件）")],
-    price=24980)
-FLAT = dict(id="citytower-azabujuban2211", kicker="MANSION　公寓", ward="港區", name="麻布十番 22 樓", sub="塔樓公寓・全新翻新", hero=1, grid=[4, 7, 9, 2, 8, 10],
-    one="麻布十番站徒步 5 分、地上 38 層制震塔樓的 22 樓東南向，LDK 約 16.5 帖。2025 年 12 月全新翻新完工，現況空屋、可即時交屋。",
-    facts=[("交通", "大江戶線・南北線「麻布十番」站 徒步 5 分"), ("面積", "專有 57.01㎡・陽台 5.52㎡"), ("格局", "1LDK（LDK 約 16.5 帖＋洋室約 6 帖）"), ("屋齡", "2009 年築・全新翻新・可即時交屋"), ("取引", "仲介")],
-    price=21800)
+HOUSE = dict(id="hatanodai3", kicker="HOUSE　一戶建", ward="品川區", name="旗の台 3 丁目", sub="新築一戶建・年末限定價", hero=1, grid=[2, 3, 4, 5, 6, 7],
+    one="旗の台站徒步 4 分、荏原町站 2 分，兩條線都能用。3 層樓、LDK 約 28.7 帖，附內建車庫。已經完工、可即時交屋，年末大放送期間從 1億8,980 萬直降到 1億7,480 萬。",
+    facts=[("交通", "東急池上線・大井町線「旗の台」站 徒步約 4 分／大井町線「荏原町」站 徒步約 2 分"), ("面積", "土地 85.96㎡・建物 158.10㎡"), ("格局", "3 層樓・LDK 約 28.7 帖・內建車庫"), ("交屋", "已完工・可即時交屋"), ("取引", "売主（自社物件）")],
+    price=17480)
+FLAT = dict(id="sanray-hiroo203", kicker="MANSION　公寓", ward="澀谷區", name="廣尾・東 4 丁目", sub="2LDK・全新翻新・可養寵物", hero=1, grid=[2, 4, 6, 7, 8, 12],
+    one="惠比壽、澀谷、表參道、廣尾 4 個站都在生活圈，61.70㎡ 的 2LDK 加步入式衣櫃，LDK 有地暖。2026 年 8 月全新翻新完工，現況空屋，可以養 2 隻毛小孩（依管理規約）。",
+    facts=[("交通", "JR「惠比壽」站・各線「澀谷」站 徒步 14 分／「表參道」站 徒步 15 分"), ("面積", "專有 61.70㎡・陽台 7.37㎡"), ("格局", "2LDK＋WIC（LDK 約 14.0 帖）"), ("屋齡", "1998 年築・2026 年 8 月全新翻新・可即時交屋"), ("取引", "仲介")],
+    price=10990)
 PICKS = [
-    dict(id="nishishinagawa2-p5", n=2, area="品川・西品川", d="新築一戶建｜大崎站 12 分", price=20480, deal="売主"),
-    dict(id="yutaka4-p3", n=2, area="品川・豐町", d="新築一戶建｜下神明站 6 分", price=18980, deal="売主"),
-    dict(id="komaba1", n=2, area="目黑・駒場", d="新築一戶建｜駒場東大前站 2 分", price=33980, deal="売主"),
-    dict(id="yokohamafronttower2112", n=1, area="橫濱・橫濱站 3 分", d="2023 年築 21 樓 2LDK｜天橋直通", price=14200, deal="仲介"),
-    dict(id="clevia-hatchobori404", n=1, area="中央・八丁堀站 4 分", d="2019 年築 2LDK｜內廊下・LD 地暖", price=12800, deal="仲介"),
-    dict(id="parkhouse-suginamitakaido424", n=1, area="杉並・高井戶站 5 分", d="頂樓東南向 2LDK 63.76㎡", price=9999, deal="仲介"),
-    dict(id="lamerpalais-nishiogi301", n=1, area="杉並・西荻窪站 5 分", d="三面採光角間 3LDK 61.66㎡", price=9999, deal="仲介"),
-    dict(id="greenpark-higashinihonbashi503", n=1, area="中央・東日本橋站 1 分", d="東南角間 1LDK＋WIC｜2013 年築", price=8498, deal="仲介"),
+    dict(id="yutaka4-p3", n=2, area="品川・豐町", d="新築一戶建｜年末限定直降 2,000 萬", price=16980, deal="売主"),
+    dict(id="nishishinagawa2-p5", n=2, area="品川・西品川", d="新築一戶建｜已完工・12 月剛降價", price=19980, deal="売主"),
+    dict(id="komaba1", n=2, area="目黑・駒場", d="新築一戶建｜駒場東大前站 2 分", price=29980, deal="売主"),
+    dict(id="sejoli-ochanomizu802", n=1, area="文京・湯島站 4 分", d="2011 年築 1LDK｜9 月全新翻新", price=6998, deal="仲介"),
+    dict(id="viene-kichijoji203", n=1, area="武藏野・吉祥寺站 12 分", d="2LDK＋WIC｜8 月全新翻新", price=6998, deal="仲介"),
+    dict(id="vintage-minamiasagaya402", n=1, area="杉並・南阿佐谷站 3 分", d="2LDK 53.46㎡｜12 月再降價", price=7199, deal="仲介"),
+    dict(id="ober-shibuya107", n=1, area="目黑・神泉站 7 分", d="2012 年築角間 1LDK｜全新翻新", price=6998, deal="仲介"),
+    dict(id="gracejun302", n=1, area="墨田・晴空塔站 5 分", d="1LDK＋WIC｜11 月全新翻新", price=4398, deal="仲介"),
 ]
-QUOTES = [("Flat35 房貸利率", "3.81%", "2026 年 11 月最頻利率"), ("日圓 → 台幣", "0.2100", "臺銀即期賣出 11/23"),
+QUOTES = [("Flat35 房貸利率", "3.85%", "2026 年 12 月最頻利率"), ("日圓 → 台幣", "0.2069", "臺銀即期賣出 12/15"),
           ("港區 60〜80㎡", "2.79 億", "SUUMO 中古開價中位數"), ("足立區 60〜80㎡", "4,333 萬", "同上・23 區最低")]
 
 CSS = """
@@ -160,8 +160,8 @@ img{display:block;width:100%;max-width:100%;object-fit:cover;object-position:cen
 
 def foot(n):
     return (f'<div class="foot"><div><b>周周・日本房仲</b>　株式会社アンドプラス 住宅営業部<br>'
-            f'宅地建物取引業 東京都知事(2)第102938号｜東京都渋谷区鶯谷町3-1 ＳＵビル301号<br>照片為實景拍攝，家具為展示用、不含在售價內。價格含稅（2026/11/22 時點）。能不能貸款、可貸成數依銀行審查為準。</div>'
-            f'<div style="white-space:nowrap">2026 年 11 月號　P.{n}</div></div>')
+            f'宅地建物取引業 東京都知事(2)第102938号｜東京都渋谷区鶯谷町3-1 ＳＵビル301号<br>照片為實景拍攝，家具為展示用、不含在售價內。價格含稅（2026/12/15 時點）。能不能貸款、可貸成數依銀行審查為準。</div>'
+            f'<div style="white-space:nowrap">2026 年 12 月號　P.{n}</div></div>')
 
 def feat(c, n):
     imgs = "".join(f'<a href="{href(c["id"])}"><img class="ph" src="{ph(c["id"], k)}" alt="" loading="lazy"></a>' for k in c["grid"])
@@ -179,28 +179,28 @@ def feat(c, n):
 def p1():
     return f'''<section class="pg" id="p1"><div class="sheet"><div class="cover">
 <div class="mast"><div class="gold">THE TOKYO PROPERTY TIMES</div><div class="t">周周房市新報</div>
-<div class="i"><span>2026 年 11 月號｜第 1 期</span><span>會員限定・免費</span></div></div>
-<div class="cimg"><a href="{href('higashigaoka1-p2')}"><img src="{ph('higashigaoka1-p2', 16)}" alt="東が丘 新築一戶建 LDK"></a><span class="cap">目黑區・東が丘 新築一戶建｜LDK 約 26 帖</span></div>
+<div class="i"><span>2026 年 12 月號｜第 2 期</span><span>會員限定・免費</span></div></div>
+<div class="cimg"><a href="{href('hatanodai3')}"><img src="{ph('hatanodai3', 1)}" alt="旗の台 新築一戶建"></a><span class="cap">品川區・旗の台 新築一戶建｜年末限定 1億7,480 萬</span></div>
 <div class="toc"><div class="gold">CONTENTS</div><div class="rows">
- <a href="#p2"><small>P.2　一戶建</small><b>目黑・東が丘 新築</b></a>
- <a href="#p3"><small>P.3　公寓</small><b>麻布十番 塔樓 22 樓</b></a>
+ <a href="#p2"><small>P.2　一戶建</small><b>品川・旗の台 新築</b></a>
+ <a href="#p3"><small>P.3　公寓</small><b>廣尾 2LDK・可養寵物</b></a>
  <a href="#p4"><small>P.4　精選</small><b>新築與翻新 8 間</b></a></div>
-<div class="mk"><span>Flat35 房貸利率<b>3.81%</b></span><span>日圓→台幣<b>0.2100</b></span><span>港區 60〜80㎡ 中古開價<b>2.79 億</b></span></div></div>
-<div class="note"><b>周周的話</b>這個月想讓大家看的，是「已經蓋好、可以直接看」的房子。東が丘、西品川、豐町、駒場四間一戶建都已完工，麻布十番和其他公寓也都翻新好、現況空屋。照片看喜歡，傳個 LINE 給我，我幫你排看屋。</div>
+<div class="mk"><span>Flat35 房貸利率<b>3.85%</b></span><span>日圓→台幣<b>0.2069</b></span><span>港區 60〜80㎡ 中古開價<b>2.79 億</b></span></div></div>
+<div class="note"><b>周周的話</b>年底了，這期先放兩個「年末限定」：旗の台和豐町兩間新築一戶建，12/31 前直降 1,500〜2,000 萬。另外 12 月新上架的廣尾、湯島、吉祥寺、晴空塔幾間公寓，都翻新好、現況空屋。想趁過年前看屋，傳個 LINE 給我，我幫你排。</div>
 </div>{foot(1)}</div></section>'''
 
 def p4():
     cards = "".join(f'<a class="pick" href="{href(p["id"])}"><img class="ph" src="{ph(p["id"], p["n"])}" alt="" loading="lazy"><b>{p["area"]}</b><i>{p["d"]}</i><span class="price">{man(p["price"])}</span><small class="deal">取引態様：{p["deal"]}</small></a>' for p in PICKS)
     qs = "".join(f'<div class="q"><span>{a}</span><b>{b}</b><small>{c}</small></div>' for a, b, c in QUOTES)
     return f'''<section class="pg" id="p4"><div class="sheet">
-<div class="picks"><div class="gold">SELECTION</div><h3>周周精選｜新築一戶建與翻新公寓</h3>
+<div class="picks"><div class="gold">SELECTION</div><h3>周周精選｜年末限定與 12 月新上架</h3>
 <p class="lead">每一間都可以直接看屋，點照片看格局與更多照片。在其他網站看到的物件，也可以傳給我幫你看。</p>
 <div class="pgrid">{cards}</div>
 <div class="all"><a href="{LINKB}properties.html">看全部在售物件 →</a></div></div>
 <div class="mkt">{qs}</div>
 <div class="steps"><div><b>① 告訴我條件</b>LINE 傳預算、想住的區，或直接貼物件網址。</div><div><b>② 我幫你挑、排看屋</b>從手上的物件幫你篩，約好時間一起去看。</div><div><b>③ 一路中文陪你</b>貸款、契約、交屋，每一步我都會提醒你。</div></div>
 <div class="cta"><div><b>喜歡哪一間，傳個訊息給周周就好</b><p>預算、想住的區告訴我，我從手上的物件幫你挑 3 間。</p></div><a class="btn" href="{LINE}" target="_blank" rel="noopener">加 LINE 問周周</a></div>
-<p class="src">資料來源：住宅金融支援機構 Flat35（2026 年 11 月）／臺灣銀行牌告匯率（2026/11/23 07:51 掛牌）／SUUMO 中古マンション価格相場（2026/11/12 集計）。稅務請由稅理士確認，登記與契約由司法書士・宅地建物取引士確認。物件價格與狀態以最新資料為準。</p>
+<p class="src">資料來源：住宅金融支援機構 Flat35（2026 年 12 月）／臺灣銀行牌告匯率（2026/12/15 07:51 掛牌）／SUUMO 中古マンション価格相場（2026/12/14 集計）。稅務請由稅理士確認，登記與契約由司法書士・宅地建物取引士確認。物件價格與狀態以最新資料為準。</p>
 <div class="sp"></div>{foot(4)}</div></section>'''
 
 JS = """
@@ -230,12 +230,12 @@ BODY = f'''<div class="top"><b>周周房市新報</b><span class="cnt" id="cnt">
 FONTS = '<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;800&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">'
 if MODE == "site":
     html = f'''<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>周周房市新報 2026 年 11 月號｜周周・日本房仲</title><meta name="robots" content="noindex">
-<meta name="description" content="周周房市新報 2026 年 11 月號：周周推薦目黑區東が丘新築一戶建、麻布十番塔樓 22 樓，以及西品川、豐町、駒場、橫濱等本月精選 8 間，可以左右翻頁的電子雜誌。">
-<meta property="og:type" content="article"><meta property="og:title" content="周周房市新報 2026 年 11 月號"><meta property="og:description" content="周周推薦：目黑區東が丘新築一戶建、麻布十番塔樓公寓，與本月精選 8 間。可以左右翻頁的電子雜誌。"><meta property="og:url" content="{SITE}magazine-2026-11.html"><meta property="og:image" content="{SITE}prop/prop-higashigaoka1-p2-16.webp"><meta name="twitter:card" content="summary_large_image">
+<title>周周房市新報 2026 年 12 月號｜周周・日本房仲</title><meta name="robots" content="noindex">
+<meta name="description" content="周周房市新報 2026 年 12 月號：周周推薦品川區旗の台新築一戶建（年末限定價）、廣尾可養寵物 2LDK，以及豐町、西品川、駒場、湯島、吉祥寺等本月精選 8 間，可以左右翻頁的電子雜誌。">
+<meta property="og:type" content="article"><meta property="og:title" content="周周房市新報 2026 年 12 月號"><meta property="og:description" content="周周推薦：品川區旗の台新築一戶建（年末限定價）、廣尾 2LDK，與本月精選 8 間。可以左右翻頁的電子雜誌。"><meta property="og:url" content="{SITE}magazine-2026-12.html"><meta property="og:image" content="{SITE}prop/prop-hatanodai3-1.webp"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">{FONTS}<style>{CSS}</style></head><body>{BODY}<script src="imgguard.js" defer></script></body></html>'''
 else:
-    html = f'''<title>周周房市新報 11 月號</title>
+    html = f'''<title>周周房市新報 12 月號</title>
 {FONTS}<style>{CSS}</style>
 {BODY}'''
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
