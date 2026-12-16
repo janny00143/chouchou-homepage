@@ -1,11 +1,11 @@
 {
- "date": "2026-12-14",
+ "date": "2026-12-16",
  "mode": "A",
  "metrics": {
-  "pages": 808,
-  "inlineJs": 5176,
+  "pages": 809,
+  "inlineJs": 5177,
   "jsonLd": 1502,
-  "links": 18925,
+  "links": 18974,
   "sitemap": 789,
   "props": 162,
   "propsOnSale": 151,
