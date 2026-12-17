@@ -1443,107 +1443,107 @@
   1080,
   720
  ],
- "仲介費.webp": [
+ "\u4ef2\u4ecb\u8cbb.webp": [
   1280,
   720
  ],
- "制震.webp": [
+ "\u5236\u9707.webp": [
   1410,
   720
  ],
- "制震器.webp": [
+ "\u5236\u9707\u5668.webp": [
   1280,
   720
  ],
- "制震器3.webp": [
+ "\u5236\u9707\u56683.webp": [
   1200,
   848
  ],
- "和服.webp": [
+ "\u548c\u670d.webp": [
   1600,
   1067
  ],
- "晴空塔.webp": [
+ "\u6674\u7a7a\u5854.webp": [
   1600,
   901
  ],
- "東京鐵塔.webp": [
+ "\u6771\u4eac\u9435\u5854.webp": [
   1600,
   1069
  ],
- "東京鐵塔夜.webp": [
+ "\u6771\u4eac\u9435\u5854\u591c.webp": [
   1400,
   1867
  ],
- "樹倒了.webp": [
+ "\u6a39\u5012\u4e86.webp": [
   1600,
   1067
  ],
- "櫻花.webp": [
+ "\u6afb\u82b1.webp": [
   1600,
   1067
  ],
- "步道.webp": [
+ "\u6b65\u9053.webp": [
   1600,
   1200
  ],
- "水.webp": [
+ "\u6c34.webp": [
   1600,
   900
  ],
- "涉谷夜景.webp": [
+ "\u6d89\u8c37\u591c\u666f.webp": [
   1600,
   1067
  ],
- "淹水.webp": [
+ "\u6df9\u6c34.webp": [
   1280,
   720
  ],
- "淺草寺.webp": [
+ "\u6dfa\u8349\u5bfa.webp": [
   606,
   404
  ],
- "物件-客廳.webp": [
+ "\u7269\u4ef6-\u5ba2\u5ef3.webp": [
   1600,
   1067
  ],
- "物件-廚房.webp": [
+ "\u7269\u4ef6-\u5eda\u623f.webp": [
   1600,
   1067
  ],
- "祭典.webp": [
+ "\u796d\u5178.webp": [
   1600,
   1067
  ],
- "簽約.webp": [
+ "\u7c3d\u7d04.webp": [
   1248,
   832
  ],
- "簽證.webp": [
+ "\u7c3d\u8b49.webp": [
   640,
   440
  ],
- "諸費用.webp": [
+ "\u8af8\u8cbb\u7528.webp": [
   1600,
   900
  ],
- "鐵塔2.webp": [
+ "\u9435\u58542.webp": [
   1600,
   1068
  ],
- "門號.webp": [
+ "\u9580\u865f.webp": [
   1280,
   720
  ],
- "阿美3.webp": [
+ "\u963f\u7f8e3.webp": [
   1600,
   1067
  ],
- "雷門.webp": [
+ "\u96f7\u9580.webp": [
   1600,
   1200
  ],
- "電塔.webp": [
+ "\u96fb\u5854.webp": [
   1400,
   787
  ],
@@ -6742,5 +6742,25 @@
  "prop/prop-gct-tsukishima-5.webp": [
   1280,
   274
+ ],
+ "img/cover-yokohama-christmas.webp": [
+  1200,
+  630
+ ],
+ "img/cover-yokohama-christmas-ja.webp": [
+  1200,
+  630
+ ],
+ "img/yokohama-xmas-tree.webp": [
+  1280,
+  853
+ ],
+ "img/yokohama-xmas-sign.webp": [
+  1280,
+  853
+ ],
+ "img/yokohama-xmas-food.webp": [
+  1280,
+  853
  ]
 }

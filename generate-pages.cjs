@@ -81,6 +81,7 @@ const SLUG = {
   "a71": "suica-penguin-new-character-rabbit",
   "a70": "tokyo-move-in-procedures-14-days",
   "a82": "send-package-taiwan-to-japan",
+  "a84": "yokohama-christmas-2026",
   "a83": "tokyo-rental-guarantee-company",
   "a81": "tokyo-rental-screening-foreigners",
   "a80": "japan-resident-tax-juminzei",
