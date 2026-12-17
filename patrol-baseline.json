@@ -1,6 +1,6 @@
 {
  "date": "2026-12-17",
- "mode": "full",
+ "mode": "B",
  "metrics": {
   "pages": 812,
   "inlineJs": 5201,
@@ -19,7 +19,7 @@
   "linksJa": 209,
   "orphanTw": 0,
   "orphanJa": 0,
-  "noPlan": 4,
+  "noPlan": 1,
   "images": 1604,
   "unusedImages": 0,
   "imgNoWH": 0,

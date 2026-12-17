@@ -193,9 +193,7 @@ window.PROPERTIES = [
  "mgmt": "依戶型而異，請洽詢。管理公司：大和Lifenext（大和ライフネクスト）",
  "right": "所有權",
  "yield": "",
- "photos": [
-  "prop/prop-premist-daizawa-plan.webp"
- ],
+ "photos": ["prop/prop-premist-daizawa-1-pers.webp", "prop/prop-premist-daizawa-plan.webp", "prop/prop-premist-daizawa-2-pers.webp", "prop/prop-premist-daizawa-3-pers.webp", "prop/prop-premist-daizawa-4-pers.webp", "prop/prop-premist-daizawa-5-pers.webp", "prop/prop-premist-daizawa-6-pers.webp"],
  "note": "■ 這個建案是什麼\n世田谷區代澤4丁目的新築公寓，地上4層、只有46戶的低層小規模建案，由大和房屋工業（大和ハウス工業）開發。以3LDK為主，專有面積從76㎡到160㎡，適合想在都心附近找安靜住宅區、需要三房空間的家庭。\n■ 亮點\n<b>每一戶都很寬敞</b>：最小的戶型也有76㎡，大部分3LDK在77〜80㎡上下，附步入式衣帽間（WIC）與玄關鞋櫃間（SIC）。1樓有附專用露台的樓中樓（メゾネット），4樓有附屋頂露台（ルーフテラス）的戶型，140〜160㎡的大坪數在世田谷的新建案裡不多見。\n■ 周邊與設施\n位在第一種低層住居專用地域，周圍以低矮住宅為主，環境安靜。池之上站徒步14分，下北澤、三軒茶屋也都走得到，咖啡廳、餐廳和生活採買都方便，去澀谷也很快。圖片為設計圖面繪製，實際以現況為準；眺望與日照依樓層、方位而異，也不保證未來不變。\n■ 想看的話\n2027年8月完工、9月交屋，現在可以先挑樓層和方位。新建案也可以找周周，我用中文幫你看格局、比價、陪你去樣品屋（モデルルーム），管理費與修繕基金依戶型不同，我幫你一戶一戶問清楚。加LINE跟我說預算和想要的房數就好。\n能不能貸、可貸成數依銀行審查為準；稅額請由稅理士確認；登記與契約由司法書士・宅建士確認。"
 },
 
@@ -248,7 +246,7 @@ window.PROPERTIES = [
  "mgmt": "管理費・修繕基金依戶型而異，請洽詢",
  "right": "所有權",
  "yield": "",
- "photos": [],
+ "photos": ["prop/prop-premist-tower-funabashi-1-pers.webp", "prop/prop-premist-tower-funabashi-plan.webp", "prop/prop-premist-tower-funabashi-2-pers.webp", "prop/prop-premist-tower-funabashi-3-pers.webp", "prop/prop-premist-tower-funabashi-4-pers.webp", "prop/prop-premist-tower-funabashi-5-pers.webp", "prop/prop-premist-tower-funabashi-6-pers.webp"],
  "note": "■ 這個建案是什麼\n大和ハウス的新建案「PREMIST TOWER船橋」，JR船橋站徒步2分、地上51層的新築塔樓，總戶數677戶，住戶在6〜51樓。1LDK〜3LDK、專有43.71〜134.02㎡，共63種格局，2028年3月完工預定。從單身、雙薪夫妻到三代同堂都找得到合適的房型。\n■ 亮點\n<b>船橋站徒步2分、地上51層（約192m）</b>——依大和ハウス的新聞稿，這是千葉縣新築分讓公寓中唯一50層以上的建案。高樓層的視野開闊，但眺望依樓層與天候而異，也不保證未來不變。\n■ 周邊與設施\nJR總武線、東武アーバンパークライン的「船橋」站2分，京成船橋站4分，往東京方向通勤選擇多。站前就是百貨公司與購物中心，生活機能很完整；也計畫配合完工新設連接周邊的行人天橋（ペデストリアンデッキ），實際以完成狀況為準。\n■ 想看的話\n圖片為完成預想圖，實際以現況為準。新建案也可以找周周：格局有63種，我用中文幫你挑適合的房型、比價，陪你去樣品屋（モデルルーム），加LINE跟我說預算和想要的大小就好。能不能貸、可貸成數依銀行審查為準；稅額請由稅理士確認；登記與契約由司法書士・宅建士確認。"
 },
 
@@ -271,14 +269,7 @@ window.PROPERTIES = [
  "mgmt": "管理費 每月1万8,800円〜4万2,200円・修繕基金（修繕積立金）每月6,800円〜1万5,200円・另有交屋時一次付清的修繕積立基金73万円〜164万5,400円與管理準備金・網路使用費每月2,189円（依戶型而異）・管理形態：委託（通勤）",
  "right": "所有權（土地為所有權共有）",
  "yield": "",
- "photos": [
-  "prop/prop-premist-tower-senrioka-1-pers.webp",
-  "prop/prop-premist-tower-senrioka-2-pers.webp",
-  "prop/prop-premist-tower-senrioka-3-pers.webp",
-  "prop/prop-premist-tower-senrioka-4-pers.webp",
-  "prop/prop-premist-tower-senrioka-5-pers.webp",
-  "prop/prop-premist-tower-senrioka-map.webp"
- ],
+ "photos": ["prop/prop-premist-tower-senrioka-1-pers.webp", "prop/prop-premist-tower-senrioka-plan.webp", "prop/prop-premist-tower-senrioka-2-pers.webp", "prop/prop-premist-tower-senrioka-3-pers.webp", "prop/prop-premist-tower-senrioka-4-pers.webp", "prop/prop-premist-tower-senrioka-5-pers.webp", "prop/prop-premist-tower-senrioka-map.webp"],
  "note": "■ 這個建案是什麼\n大阪府攝津市、JR京都線「千里丘」站前的再開發案，商業設施和住宅一起蓋，住宅棟就是這棟地上36層的塔樓「プレミストタワー千里丘」，總戶數335戶，目前販售的是2LDK〜3LDK。從車站走行人陸橋（ペデストリアンデッキ）就到家，徒步2分。適合在大阪・京都通勤、想住新築塔樓的自住派，也適合想長期持有的人。\n■ 亮點\n<b>車站直結、到「大阪」站直通16分</b>，新大阪11分、京都29分，通勤和出差都輕鬆。這棟是攝津市目前最高的新築分讓公寓（地上36層，2024年4月MRC調查），旁邊就是同一個再開發的商業設施「ブライトステラ摂津千里丘」，買菜吃飯不用走遠。\n■ 周邊與設施\n2樓是入口大廳，有禮賓櫃台（コンシェルジュ）、住戶交誼廳、共同工作空間；4樓有健身房、兒童遊戲室和客房；22樓有景觀交誼廳（ビューラウンジ）和另一間客房，家人朋友來日本玩可以住這裡。商業設施的屋頂還有一大片屋頂庭園，設計施工是大林組。圖片為完成預想圖，實際以現況為準；眺望依樓層與天候而異，也無法保證未來不變。\n■ 想看的話\n目前是先着順販售，價格依戶型而異，2027年6月完工預定、10月交屋預定。新建案也可以找周周，我用中文幫你看格局、比價、陪你去樣品屋（モデルルーム），貸款也可以先幫你問幾家銀行再決定。加LINE跟我說想看哪一型就好。\n能不能貸、可貸成數依銀行審查為準；稅額請由稅理士確認；登記與契約由司法書士・宅建士確認。"
 },
 
@@ -301,7 +292,7 @@ window.PROPERTIES = [
  "mgmt": "管理費 每月1万7,200円〜3万9,900円・修繕基金（修繕積立金）每月9,600円〜2万2,400円・另有交屋時一次付清的修繕積立基金68万5,600円〜159万6,800円與管理準備金・網路使用費每月1,045円等（依戶型而異）・管理形態：委託（通勤）",
  "right": "所有權（土地為所有權共有）",
  "yield": "",
- "photos": [],
+ "photos": ["prop/prop-premist-kyoto-matsugasaki-1.webp", "prop/prop-premist-kyoto-matsugasaki-plan.webp", "prop/prop-premist-kyoto-matsugasaki-2.webp", "prop/prop-premist-kyoto-matsugasaki-3.webp", "prop/prop-premist-kyoto-matsugasaki-4.webp", "prop/prop-premist-kyoto-matsugasaki-5.webp", "prop/prop-premist-kyoto-matsugasaki-6.webp"],
  "note": "■ 這個建案是什麼\n京都市左京區・松崎（松ケ崎）的新築大型公寓，地上5層建、總戶數394戶，目前販售的是2LDK〜3LDK。2026年3月已經完工，現在是先着順販售，手續辦完就可以交屋（依戶別）。適合想在京都定居、或想要一個「京都的家」長住的人；低層大規模、又在安靜的住宅區，也很適合有小孩的家庭和想慢慢生活的熟齡族。\n■ 亮點\n<b>京都市內最大規模的庭園住宅</b>：敷地約21,611㎡，是1995年以後京都市新築分讓公寓中最大的（MRC調查）。外構由創業約200年的京都造園老舖「植芳造園」監修，社區正中央有一座中庭「季織の庭」，每天回家都像走進日式庭園。\n■ 周邊與設施\n地下鐵烏丸線「松ヶ崎」站徒步5分，到烏丸御池11分、四條13分、京都站17分。徒步圈有京都府立植物園（9分）、白川疏水（4分）、超市ライフ松ヶ崎店（5分），左京區綜合廳舍就在旁邊，辦手續很方便；下鴨神社、賀茂川也在附近。社區裡有大廳、兩間客房（1樓和式榻榻米房、5樓）、4〜5樓挑高兩層的景觀交誼廳兼派對室，看得到洛北的山景；外牆還用了復刻的京都「泰山磁磚」。圖片為完成預想圖，實際以現況為準；眺望無法保證未來不變。\n■ 想看的話\n已經完工，可以直接去現場看實際的房間和庭園。新建案也可以找周周，我用中文幫你看格局、比價、陪你去看房，貸款也可以先幫你問幾家銀行再決定。加LINE跟我說預算和想要的大小就好。\n能不能貸、可貸成數依銀行審查為準；稅額請由稅理士確認；登記與契約由司法書士・宅建士確認。"
 },
 
@@ -355,9 +346,7 @@ window.PROPERTIES = [
  "mgmt": "管理費 每月33,800円〜44,100円・修繕基金 每月11,900円〜15,500円（依戶型而異；另有交屋時一次繳的管理準備金・修繕基金）。管理採「外部管理者方式」。施工：TSUCHIYA",
  "right": "所有權",
  "yield": "",
- "photos": [
-  "prop/prop-mondomio-okinawa-onna-plan.webp"
- ],
+ "photos": ["prop/prop-mondomio-okinawa-onna-1-pers.webp", "prop/prop-mondomio-okinawa-onna-plan.webp", "prop/prop-mondomio-okinawa-onna-2-pers.webp", "prop/prop-mondomio-okinawa-onna-3-pers.webp", "prop/prop-mondomio-okinawa-onna-4-pers.webp", "prop/prop-mondomio-okinawa-onna-5-pers.webp", "prop/prop-mondomio-okinawa-onna-6-pers.webp"],
  "note": "■ 這個建案是什麼\n大和房屋（大和ハウス工業）在沖繩恩納村推出的度假型新築公寓，地上13層、總戶數103戶，1LDK〜2LDK（56.53〜73.67㎡），2028年3月完工交屋。適合想在沖繩擁有一間度假屋（第二個家）、或考慮自用兼出租的人。\n■ 亮點\n恩納村是沖繩西海岸數一數二的度假區，附近有冨着海灘、サンマリーナ海灘與多家度假飯店，開車上沖繩自動車道「石川」交流道也方便。建案導入大和房屋的「モンドミオ リゾートスタイル」，會依你的用法（自己度假、長住、出租等）提案住戶的活用方式。\n■ 周邊與設施\n大樓1樓有健身房、高爾夫模擬室、交誼廳，還有大浴場與三溫暖，在家裡就有度假飯店的感覺。管理採「外部管理者方式」，由專業管理公司代為運作管委會（管理組合），人不在沖繩也比較好管。周邊有超市、便利商店，沖繩科學技術大學院大學（OIST）也在附近。\n■ 關於短期出租／民宿\n能不能做短期出租或民宿（民泊），要看管理規約、使用細則，以及住宅宿泊事業法、旅館業法與恩納村的規定，<b>不保證可以經營</b>，出租收益也不保證；我可以先幫你把規約與條件問清楚，再決定要不要出手。\n■ 想看的話\n外觀與共用設施為完成預想圖，實際以完工現況為準；眺望依樓層與方位而異，也無法保證未來不變。新建案也可以找周周，我用中文幫你看格局、比價、陪你去樣品屋（モデルルーム）。能不能貸、可貸成數依銀行審查為準；稅額請由稅理士確認；登記與契約由司法書士・宅建士確認。加LINE跟我說一聲就好。"
 },
 
