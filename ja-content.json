@@ -3046,5 +3046,43 @@
    "答えはお一人おひとり異なりますが、一緒に試算することはできます。まずはご自身で、<a href='tokyo-home-match-ja.html'>住まい診断ツール</a>でご予算に合うエリアや駅をご確認いただけます。引っ越し直後の手続きは<a href='tokyo-move-in-procedures-14-days-ja.html'>東京に引っ越したら14日以内にやること</a>にまとめています。気になる駅や物件があれば、LINEでお気軽にシュウまでお送りください。",
    "<div style='font-size:12.5px;color:#78716c;line-height:1.8;margin-top:8px'>・JR東日本 Suica公式サイト（Suicaの種類・購入・チャージ・払いもどしと手数料）、JR東日本・PASMO協議会 2024年8月・2025年2月のニュースリリース（Suica・PASMOカードの発売再開）、JR東日本 Welcome Suica／Welcome Suica Mobileの案内（2026年11月確認）。券売機の画面、販売場所、手数料、チャージ方法は変更される場合がありますので、JR東日本の最新の案内をご確認ください。<br>・手順の図はシュウが作成したイメージで、実際の画面は機種やアプリのバージョンにより異なる場合があります。</div>"
   ]
+ },
+ "a83": {
+  "title": "日本に保証人がいなくても東京で部屋は借りられる？家賃保証会社のしくみ・保証料・審査",
+  "seo": "日本に保証人がいない外国籍の方でも、東京では家賃保証会社を利用して部屋を借りられます。連帯保証人・保証会社・緊急連絡先の違い、保証料の目安（初回は賃料＋管理費の50〜100％、更新は年1〜2万円程度）、審査で見られること、2020年民法改正の極度額ルール、滞納の影響をまとめました。",
+  "ex": "日本に知り合いがいない場合、保証人はどうする？東京の多くの物件は家賃保証会社で借りられます。保証人・保証会社・緊急連絡先の違い、保証料、審査、入居後の注意点をまとめました。",
+  "tags": [
+   "東京の賃貸",
+   "家賃保証会社",
+   "連帯保証人",
+   "緊急連絡先",
+   "外国籍の方の部屋探し",
+   "保証料"
+  ],
+  "cover": "img/cover-rent-guarantee-ja.webp",
+  "body": [
+   "「日本に知り合いがいないのですが、保証人はどうすればいいですか？」東京で働く方、留学する方のお部屋探しで、いちばん多いご質問です。台湾では敷金を払えば借りられることが多いため、募集条件に「保証会社利用必須」と書かれているのを見て、不安になる方も少なくありません。",
+   "結論からお伝えすると、日本に保証人がいなくても東京で部屋は借りられます。今は多くの物件で、保証人の代わりに家賃保証会社を利用します。大切なのは、仕組み・費用・審査のポイントを先に知っておくことです。",
+   "<b>まず知っておきたい：保証人・保証会社・緊急連絡先</b>",
+   "この3つは混同されやすいのですが、責任はまったく異なります。",
+   "<div style='overflow-x:auto;margin:6px 0 4px'><table style='width:100%;border-collapse:collapse;font-size:14.5px;min-width:480px'><tr style='background:#f5f5f4'><th style='text-align:left;padding:8px;border-bottom:1px solid #e7e5e4'></th><th style='text-align:left;padding:8px;border-bottom:1px solid #e7e5e4'>どんな人・会社か</th><th style='text-align:left;padding:8px;border-bottom:1px solid #e7e5e4'>家賃が払えないとき</th></tr><tr><td style='padding:8px;border-bottom:1px solid #f0efed;vertical-align:top'>連帯保証人</td><td style='padding:8px;border-bottom:1px solid #f0efed;vertical-align:top'>日本在住で収入のあるご家族など</td><td style='padding:8px;border-bottom:1px solid #f0efed;vertical-align:top'>代わりに支払う義務があり、責任は借主と同じ</td></tr><tr><td style='padding:8px;border-bottom:1px solid #f0efed;vertical-align:top'>家賃保証会社</td><td style='padding:8px;border-bottom:1px solid #f0efed;vertical-align:top'>保証料を払って利用する専門の会社</td><td style='padding:8px;border-bottom:1px solid #f0efed;vertical-align:top'>いったん貸主に立て替え、後で借主に請求</td></tr><tr><td style='padding:8px;border-bottom:1px solid #f0efed;vertical-align:top'>緊急連絡先</td><td style='padding:8px;border-bottom:1px solid #f0efed;vertical-align:top'>日本で連絡がつく方</td><td style='padding:8px;border-bottom:1px solid #f0efed;vertical-align:top'>支払い義務はなく、連絡がつかないときに電話が入る</td></tr></table><p style='font-size:12.5px;color:#78716c;margin:6px 0 0'>※ 実際の条件は物件ごとの募集条件によります。</p></div>",
+   "外国籍の方に多いのは「保証会社＋緊急連絡先」の組み合わせで、家賃を肩代わりしてくれる人を探す必要はありません。",
+   "<b>なぜほとんどの物件で保証会社が必要なのか</b>",
+   "貸主様にとって保証会社は「家賃の保険」のようなもので、滞納があれば保証会社が立て替え、督促も行います。国土交通省の資料が引用する日本賃貸住宅管理協会の調査（2014年度）では、賃貸借契約の約97％が何らかの保証を求め、そのうち約6割が保証会社を利用していました。東京では「保証会社利用必須」の物件が多く、日本に保証人がいる場合でも保証会社の加入を求められることがよくあります。",
+   "<b>保証料はいくらかかるか</b>",
+   "保証料は保証会社に支払うもので、初回と、その後の更新料に分かれます。よくある目安は次のとおりです。",
+   "<div style='overflow-x:auto;margin:6px 0 4px'><table style='width:100%;border-collapse:collapse;font-size:14.5px;min-width:480px'><tr style='background:#f5f5f4'><th style='text-align:left;padding:8px;border-bottom:1px solid #e7e5e4'></th><th style='text-align:left;padding:8px;border-bottom:1px solid #e7e5e4'>よくある金額</th></tr><tr><td style='padding:8px;border-bottom:1px solid #f0efed;vertical-align:top'>初回保証料</td><td style='padding:8px;border-bottom:1px solid #f0efed;vertical-align:top'>月額賃料＋管理費の50％〜100％、または定額（2万円程度〜）</td></tr><tr><td style='padding:8px;border-bottom:1px solid #f0efed;vertical-align:top'>更新料</td><td style='padding:8px;border-bottom:1px solid #f0efed;vertical-align:top'>年1万〜2万円程度、または毎月賃料の1〜2％</td></tr><tr><td style='padding:8px;border-bottom:1px solid #f0efed;vertical-align:top'>例：賃料10万円＋管理費5千円</td><td style='padding:8px;border-bottom:1px solid #f0efed;vertical-align:top'>初回は約5.25万〜10.5万円</td></tr></table><p style='font-size:12.5px;color:#78716c;margin:6px 0 0'>※ 国土交通省による2016年の保証会社26社への調査では「初回は月額賃料の50％、以後1年ごとに1万円」が最も多い結果でした。実際の金額は保証会社・プランによります。</p></div>",
+   "保証料は礼金・仲介手数料・前家賃などとあわせて初期費用の見積もりに入ります。一つひとつの項目を周周がわかりやすくご説明しますので、ご安心ください。初期費用の全体像は〈<a href='tokyo-rental-initial-costs-ja.html' style='color:var(--rose);font-weight:600'>東京の賃貸の初期費用</a>〉をご覧ください。",
+   "<b>保証会社の審査で見られること</b>",
+   "保証会社が見るのは「家賃を払い続けられるか」です。在留期間、お勤め先と年収、収入に対する家賃の割合のほか、保証会社によっては信用情報（携帯電話の分割払いやクレジットカードの支払い状況）も確認します。申込後、ご本人に日本語で確認の電話が入るのが一般的です。つまずきやすいポイントと準備できる書類は〈<a href='tokyo-rental-screening-foreigners-ja.html' style='color:var(--rose);font-weight:600'>外国籍の方の賃貸入居審査</a>〉にまとめています。",
+   "同じ物件でも、管理会社が指定する保証会社が複数あることがあり、外国籍の方・入社直後の方・学生の方への判断は会社によって大きく異なります。申込前に相性の良い保証会社を選ぶほうが、断られてから探し直すより早く進みます。",
+   "<b>連帯保証人も求められる場合</b>",
+   "一部の物件では「保証会社＋連帯保証人」の両方が条件になることがあり、高額な物件や慎重な貸主様に見られます。2020年4月の民法改正により、個人が連帯保証人になる場合は契約書に保証の上限額（極度額）を定めなければ保証は無効となり、保証人も負担の上限を事前に確認できるようになりました。日本で保証人が見つからない場合は、保証会社のみで借りられる物件を選ぶのが現実的です。",
+   "<b>入居後：家賃の滞納に注意</b>",
+   "保証会社が立て替えた家賃は、後で必ず返済が必要で、督促も入ります。滞納の記録は保証会社や信用情報に残り、次のお部屋探しや、将来のクレジットカード・住宅ローンにも影響することがあります。口座振替を設定し、引き落とし日前の残高確認、海外渡航中の支払いにもご注意ください。",
+   "<b>周周にご相談いただけること</b>",
+   "申込の前に、在留期間・お勤め先・収入を確認し、保証会社との相性が良い物件をお選びします。緊急連絡先が見つからない、保証会社からの日本語の電話が不安という場合も、事前にご相談ください。募集中のお部屋は<a href='properties-ja.html?cat=rent' style='color:var(--rose);font-weight:600'>物件一覧の賃貸タブ</a>に掲載しています。他のサイトで見つけたお部屋のURLをお送りいただいても大丈夫です。お部屋探しは周周へ、LINEでお気軽にご相談ください。",
+   "<div style='font-size:12px;color:#999;margin-top:24px;line-height:1.7'>本記事は一般的な内容をまとめたもので、保証料や審査基準は保証会社・管理会社・貸主様により異なり、結果は実際の審査によります。契約内容は重要事項説明をご確認ください。法的な判断は専門家にご相談ください。<br>出典：国土交通省「家賃債務保証の現状」（2016年調査）および家賃債務保証業者登録制度の関連資料、法務省「2020年4月1日から保証に関するルールが変わります」、日本賃貸住宅管理協会調査（2014年度、国土交通省資料より）。2026年12月閲覧。<br>表紙写真：Pexels</div>"
+  ]
  }
 }

@@ -1473,6 +1473,7 @@ function buildLlmsJa() {
 - 外国籍の方が東京で賃貸物件を探すとき（中国語対応の賃貸仲介） → ${BASE}tokyo-apartment-rental-ja.html
 - 東京の賃貸の初期費用はいくら？目安は家賃の4.5〜6か月分（敷金・礼金・仲介手数料・前家賃・保証会社・火災保険・鍵交換） → ${BASE}tokyo-rental-initial-costs-ja.html
 - 外国籍の方の賃貸入居審査、どこでつまずく？（在留期間・収入証明・緊急連絡先・日本語の確認電話・申込書の不一致） → ${BASE}tokyo-rental-screening-foreigners-ja.html
+- 日本に保証人がいなくても部屋は借りられる？家賃保証会社のしくみ・保証料・審査 → ${BASE}tokyo-rental-guarantee-company-ja.html
 - 台湾から日本へ荷物を送るには？（EMS・eパケットの選び方、1万円以下の免税、肉製品・生の果物は不可） → ${BASE}send-package-taiwan-to-japan-ja.html
 - 東京23区の町ごとの成約価格は？予算でどのエリアが狙える？国土交通省の成約価格をもとにした成約価格マップ → ${BASE}tokyo-price-map-how-to-use-ja.html
 - 住宅購入1年目の会社員は、住宅ローン控除を自分で確定申告する必要がありますか？はい。1年目は確定申告が必要です（2026年入居なら2027年2月16日〜3月15日。還付申告は1月から提出可）。2年目以降は年末調整で対応できます。確定申告をするとふるさと納税のワンストップ特例は無効になるため、寄附はすべて申告に含めます。実際の税額は税理士にご確認ください。→ ${BASE}first-year-home-tax-return-furusato-japan-ja.html
