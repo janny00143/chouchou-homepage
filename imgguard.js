@@ -70,3 +70,34 @@
 /* 限時活動公告（promo.js，周周 2026-11-30）：跟 tabbar 一樣由這裡順便載入；活動過期 promo.js 自己不顯示 */
 (function () { if (window.__chouPromo || document.querySelector('script[src="promo.js"]')) return;
   var s = document.createElement("script"); s.src = "promo.js"; s.defer = true; (document.head || document.documentElement).appendChild(s); })();
+/* 文章內圖片點一下放大（周周 2026-12-18）：.artimg（文章內文圖）點了全螢幕顯示，再點一下或按 Esc 關閉。
+   包在連結裡的圖不處理（照原本連結走）。不顯示任何提示文字。 */
+(function () {
+  if (window.__chouZoom) return; window.__chouZoom = 1;
+  var box;
+  function close() { if (box) { box.remove(); box = null; document.documentElement.style.overflow = ""; } }
+  function open(img) {
+    close();
+    box = document.createElement("div"); box.className = "chou-zoom";
+    var big = document.createElement("img"); big.src = img.currentSrc || img.src; big.alt = img.alt || "";
+    box.appendChild(big);
+    box.addEventListener("click", close);
+    document.body.appendChild(box); document.documentElement.style.overflow = "hidden";
+  }
+  function start() {
+    var st = document.createElement("style");
+    st.textContent = "img.artimg{cursor:zoom-in}a img.artimg{cursor:pointer}"
+      + ".chou-zoom{position:fixed;inset:0;z-index:2147483647;background:rgba(12,10,9,.94);display:flex;align-items:center;justify-content:center;padding:12px;cursor:zoom-out;animation:chouZ .15s ease-out}"
+      + ".chou-zoom img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px;box-shadow:0 8px 40px rgba(0,0,0,.45);background:#fff}"
+      + "@keyframes chouZ{from{opacity:0}to{opacity:1}}";
+    document.head.appendChild(st);
+    document.addEventListener("click", function (e) {
+      var img = e.target && e.target.closest && e.target.closest("img.artimg");
+      if (!img || img.closest("a") || img.closest(".chou-zoom")) return;
+      e.preventDefault(); open(img);
+      if (typeof gtag === "function") gtag("event", "img_zoom", { page: location.pathname });
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+})();
