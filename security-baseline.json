@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09",
+  "updated": "2026-12-18",
   "firebaseKeys": [
     "4cabcca4613f5246"
   ],
@@ -15,7 +15,7 @@
   "fileHash": {
     "firestore.rules": "349d946457692d2d",
     "CNAME": "858b12223109d2cf",
-    "imgguard.js": "c6787764a0519d7a",
+    "imgguard.js": "7b2b13ff9f5c2842",
     "member-core.js": "a4a5fae248181c35",
     "views.js": "46b6d866d3d008bf",
     ".github/workflows/uptime.yml": "76b4d48c2f87beb5",
