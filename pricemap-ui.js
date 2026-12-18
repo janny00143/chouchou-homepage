@@ -9,6 +9,7 @@
   var T = window.PM_T, D = window.PRICEMAP, P = window.PROPERTIES || [], PJ = window.PROPERTIES_JA || {};
   if (!T || !D) return;
   var LANG = /-cn\.html$/.test(location.pathname) ? "cn" : T.lang, SUF = LANG === "ja" ? "-ja" : (LANG === "cn" ? "-cn" : "");
+  var PG = function (id) { return window.propPage ? propPage(id, SUF) : "prop-" + id + SUF + ".html"; };   // 物件頁網址（新物件在 p/，2026-12-18）
   var LINE_ID = "%40202dzwok";
   var st = { type: "ms", win: "y1", band: -1, age: "", sel: null };
   var map, wardLayer, cardLayer, propLayer, stLayer, GEO = {}, TWD = null;
@@ -159,7 +160,7 @@
   }
   function propRow(p) {
     var ph = (p.photos || [])[0];
-    return '<a class="pr" href="prop-' + p.id + SUF + '.html">' + (ph ? '<img src="' + esc(ph) + '" alt="" loading="lazy">' : '<span class="ph"></span>') +
+    return '<a class="pr" href="' + PG(p.id) + '">' + (ph ? '<img src="' + esc(ph) + '" alt="" loading="lazy">' : '<span class="ph"></span>') +
       '<span><b>' + esc(ptxt(p, "title")) + '</b><em>' + esc(String(ptxt(p, "price") || "").split("\n").pop()) + '</em></span></a>';
   }
   function propCard(p) {
@@ -169,7 +170,7 @@
       '<div class="pl">' + esc(String(ptxt(p, "location") || "").replace(/^東京都/, "").replace(/(丁目).*$/, "$1")) + '</div>' +
       '<div class="pp">' + esc(String(ptxt(p, "price") || "").split("\n").pop()) + '</div>' +
       '<div class="pa">' + esc(ptxt(p, "size") || "") + '</div>' +
-      '<a class="go" href="prop-' + p.id + SUF + '.html">' + esc(T.seeProp) + '</a></div></div>';
+      '<a class="go" href="' + PG(p.id) + '">' + esc(T.seeProp) + '</a></div></div>';
   }
 
   /* ── 詳細頁 ── */
@@ -256,7 +257,7 @@
     var NP = near(w, d);
     h.push('<section><h3>' + esc(T.propsTitle) + '</h3>' + (NP.length && T.propsNote ? '<p class="note pn">' + esc(T.propsNote) + '</p>' : "") + (NP.length ? '<div class="nps">' + NP.map(function (p) {
       var ph = (p.photos || [])[0];
-      return '<a class="np" href="prop-' + p.id + SUF + '.html">' + (ph ? '<img src="' + esc(ph) + '" alt="" loading="lazy">' : '<div class="noimg"></div>') + '<b>' + esc(ptxt(p, "title")) + '</b><em>' + esc(String(ptxt(p, "price") || "").split("\n").pop()) + '</em></a>';
+      return '<a class="np" href="' + PG(p.id) + '">' + (ph ? '<img src="' + esc(ph) + '" alt="" loading="lazy">' : '<div class="noimg"></div>') + '<b>' + esc(ptxt(p, "title")) + '</b><em>' + esc(String(ptxt(p, "price") || "").split("\n").pop()) + '</em></a>';
     }).join("") + '</div>' : '<p class="mut">' + esc(T.noProps) + '</p>') + '<a class="more" href="properties' + SUF + '.html">' + esc(T.allProps) + '</a></section>');
     // 快速問問題
     h.push('<section><h3>' + esc(T.askTitle) + '</h3><div class="ask">' + T.asks.map(function (q) {

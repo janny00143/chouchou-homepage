@@ -59,7 +59,7 @@
   if (g) { T.head = g[0]; if (!active) T.sub = g[1]; T.open = g[0]; }
   var nm = function (it) { return lang === "ja" ? it.ja : cn(it.tw); };
   var cut = function (it) { return lang === "ja" ? it.cut.ja : cn(it.cut.tw); };
-  var href = function (it) { return "prop-" + it.id + suf + ".html"; };
+  var href = function (it) { return window.propPage ? propPage(it.id, suf) : "prop-" + it.id + suf + ".html"; };
   // 跑馬燈的每一則（喇叭廣播）
   var NEWS = [];
   if (g) { NEWS.push('<span class="cpg"><b>' + g[1] + "</b></span>"); NEWS.push('<span class="cpg">' + g[2] + "</span>"); }

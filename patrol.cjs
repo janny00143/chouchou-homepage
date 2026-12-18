@@ -113,7 +113,9 @@ const add = (id, label, status, detail, items) =>
   results.push({ id, label, status, detail, items: items || [] });
 
 /* ── 共用小工具 ──────────────────────────────────────────────────── */
-const htmlFiles = () => fs.readdirSync(ROOT).filter(f => f.endsWith(".html"));
+/* 2026-12-18 起新物件與租屋分享頁放在子資料夾 p/（<base href="../">，連結都照根目錄算），一起檢查 */
+const htmlFiles = () => fs.readdirSync(ROOT).filter(f => f.endsWith(".html"))
+  .concat(fs.existsSync(path.join(ROOT, "p")) ? fs.readdirSync(path.join(ROOT, "p")).filter(f => f.endsWith(".html")).map(f => "p/" + f) : []);
 const read = f => fs.readFileSync(path.join(ROOT, f), "utf8");
 const isRedirectStub = s => /<meta[^>]+http-equiv=["']refresh["']/i.test(s);
 const isNoindex = s => /<meta\s+name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(s);
@@ -232,7 +234,7 @@ function a2_links() {
   let n = 0; const bad = [];
   for (const f of htmlFiles()) {
     // 一定要先把 <script> 與註解拿掉，否則 JS 樣板字串（href="${S.line}"）會被誤判
-    const s = stripScriptsAndComments(read(f));
+    const s = stripScriptsAndComments(read(f)).replace(/<base\s[^>]*>/gi, "");
     for (const m of s.matchAll(/(?:href|src)="([^"]+)"/g)) {
       let t = m[1];
       if (/^(https?:|mailto:|tel:|javascript:|data:|#)/i.test(t)) continue;
@@ -459,7 +461,7 @@ function a11_imgguard() {
   if (missing.length) bad.push(`缺浮水印版 ${missing.length} 張（跑 python3 watermark.py）：${missing.slice(0, 5).join("、")}`);
   if (!fs.existsSync(path.join(ROOT, "imgguard.js"))) bad.push("缺 imgguard.js");
   const noGuard = [];
-  for (const f of fs.readdirSync(ROOT).filter(f => f.endsWith(".html"))) {
+  for (const f of htmlFiles()) {
     const h = fs.readFileSync(path.join(ROOT, f), "utf8");
     if (/<img[^>]*\ssrc="prop\//.test(h) && !h.includes("imgguard.js")) noGuard.push(f);
   }
@@ -734,7 +736,7 @@ function b4_structured() {
     if (!/<!--PROP-SEO-->/.test(read(f))) bad.push(`${f}: 缺 PROP-SEO 區塊`);
   }
   // VideoObject 的 uploadDate 要有時間＋時區（Search Console 2026-11-05 報「datetime 無效／缺少時區」）
-  for (const f of fs.readdirSync(ROOT).filter(x => /\.html$/.test(x))) {
+  for (const f of htmlFiles()) {
     for (const m of read(f).matchAll(/"uploadDate":"([^"]*)"/g))
       if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?([+-]\d{2}:\d{2}|Z)$/.test(m[1])) bad.push(`${f}: VideoObject uploadDate 沒有時區（${m[1]}）`);
   }
@@ -809,7 +811,7 @@ function b11_noindexLinks() {
   for (const f of seoPages()) {
     if (shells.includes(f)) continue;
     const s = read(f);
-    const isPropPage = /^prop-[A-Za-z0-9_-]+(-cn|-ja)?\.html$/.test(f);
+    const isPropPage = /^(prop-|p\/)[A-Za-z0-9_-]+(-cn|-ja)?\.html$/.test(f);
     for (const sh of shells) {
       const n = (s.match(new RegExp('href="' + sh.replace(/\./g, "\\.") + '\\?id=', "g")) || []).length;
       if (!n) continue;

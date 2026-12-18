@@ -29,6 +29,20 @@ import subprocess as _sp
 _PM = json.loads(_sp.run(["node", "-e", "const w={};new Function('window',require('fs').readFileSync(process.argv[1],'utf8'))(w);"
       "process.stdout.write(JSON.stringify(w.PRICEMAP))", REPO + "pricemap.js"], capture_output=True, text=True, check=True).stdout)
 _TC = {"区": "區", "渋谷": "澀谷", "豊島": "豐島", "江戸川": "江戶川", "目黒": "目黑"}
+
+# 物件頁網址：2026-12-18 起新物件放 p/<id>.html（規則在 properties.js 的 PROP_ROOT_IDS／propPage）
+import os as _os, re as _re
+def _root_ids():
+    try:
+        s = open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "..", "properties.js"), encoding="utf-8").read()
+        m = _re.search(r'PROP_ROOT_IDS = "([^"]*)"', s)
+        return set(m.group(1).split()) if m else None
+    except Exception:
+        return None
+_ROOT_IDS = _root_ids()
+def ppage(pid, suf=""):
+    return (f"prop-{pid}" if _ROOT_IDS is None or pid in _ROOT_IDS else f"p/{pid}") + suf + ".html"
+
 def tcw(n):
     for a, b in _TC.items(): n = n.replace(a, b)
     return n
@@ -131,7 +145,7 @@ def trend_block():
 <tr><td style="padding:0 28px 4px;font-family:{SANS};font-size:11px;line-height:1.7;color:{MUT};">中古公寓每坪成交均價，最近 4 季（{_PM["latest"]} 為止）跟前 4 季比；只算成交 100 筆以上的區。資料：國土交通省 不動產情報庫（不動産情報ライブラリ）。均價會受當期成交的物件組成影響，不代表個別物件的漲跌。</td></tr>'''
 
 def pick(p):
-    href = utm(f"prop-{p['id']}.html", p["id"])
+    href = utm(ppage(p["id"]), p["id"])
     return f'''<tr><td style="padding:0 28px 14px;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-bottom:1px solid {RULE};"><tr>
 <td width="42%" valign="top" style="padding:0 0 14px;"><a href="{href}" target="_blank"><img src="{img(p['id'], p['n'])}" width="220" alt="{p['area']}" style="display:block;width:100%;max-width:220px;height:auto;border:0;"></a></td>
@@ -143,7 +157,7 @@ def pick(p):
 <div style="padding-top:6px;"><a href="{href}" target="_blank" style="font-size:13px;font-weight:700;color:{BROWN};">看照片與格局 →</a></div>
 </td></tr></table></td></tr>'''
 
-hero_href = utm(f"prop-{HERO['id']}.html", HERO["id"])
+hero_href = utm(ppage(HERO["id"]), HERO["id"])
 mag_href = utm(f"magazine-{ISSUE}.html", "magazine")
 tax_href = utm("japan-property-buying-guide.html", "tip-yearend")
 map_href = utm("tokyo-price-map.html", "pricemap")
@@ -280,13 +294,13 @@ var ok=false;try{{ok=document.execCommand("copy")}}catch(e){{}}document.getEleme
          f"🏠 {HERO['name']}｜新築一戶建",
          "旗の台站徒步 4 分・LDK 約 28.7 帖・已完工可即時交屋",
          f"原價 {yen(HERO['orig'])} → {yen(HERO['price'])}（含稅）",
-         utm(f"prop-{HERO['id']}.html", HERO["id"]), ""]
+         utm(ppage(HERO["id"]), HERO["id"]), ""]
     SHORT = {"yutaka4-p3": "新築一戶建・LDK 約 24 帖・已完工｜限時直降 2,000 萬",
              "vintage-minamiasagaya402": "2LDK 53.46㎡・10 月全新翻新・可即時交屋",
              "ober-shibuya107": "角間 1LDK 39.10㎡・10 月全新翻新"}
     for p_ in PICKS:
         pr = (f"{yen(p_['orig'])} → " if p_.get("orig") else "") + f"{yen(p_['price'])}（含稅）"
-        L += [f"🏠 {p_['area']}", SHORT.get(p_["id"], p_["d"]), pr, utm(f"prop-{p_['id']}.html", p_["id"]), ""]
+        L += [f"🏠 {p_['area']}", SHORT.get(p_["id"], p_["d"]), pr, utm(ppage(p_["id"]), p_["id"]), ""]
     L += ["📌 年底交屋提醒",
           "法務局、區公所 12/29～1/3 休息，銀行 12/31～1/3 也休，年內能交屋的最後一天是 12/28（一）。想年前交屋，貸款和契約要早點開始，我幫你倒推時程。", "",
           "🧾 今年交屋的人：明年 2～3 月要自己報稅（房貸減稅第一年、故鄉納稅一站式會失效）。三件事用圖整理好了：", utm("first-year-home-tax-return-furusato-japan.html", "tip-tax"), "",

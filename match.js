@@ -412,7 +412,7 @@
   }
   function propCard(r) {
       var sfx = T.sfx, p = r.x.p, ph = (p.photos && p.photos[0]) || "", t = T.lang === "ja" ? p.title : (p.title_cn || p.title);
-      return '<a class="mprop" href="prop-' + encodeURIComponent(p.id) + sfx + '.html" onclick="try{gtag(\'event\',\'match_prop_click\')}catch(e){}">' +
+      return '<a class="mprop" href="' + (window.propPage ? propPage(p.id, sfx) : "prop-" + encodeURIComponent(p.id) + sfx + ".html") + '" onclick="try{gtag(\'event\',\'match_prop_click\')}catch(e){}">' +
         (ph ? '<img src="' + esc(ph) + '" alt="" loading="lazy">' : '<div class="noimg">🏠</div>') +
         '<div class="mpb"><b>' + esc(t) + '</b><span class="pr">' + fmtMan(r.x.price) + (p.cat === "land" ? T.landTotal : "") + '</span>' + fxSpan(r.x.price) +
         '<span class="mpm">' + monthlyTxt(r.x.price) + '</span><span class="mt">' + (r.x.code ? T.wardNames[r.x.code] : esc(r.x.place)) + (r.x.area ? '・' + r.x.area + '㎡' : '') + (r.x.age != null ? '・' + (r.x.age === 0 ? T.newBuild : fmt(T.ageY, { y: r.x.age })) : '') + '</span>' +

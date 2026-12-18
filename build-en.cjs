@@ -101,10 +101,10 @@ function card(p) {
   const specs = [placeOf(p), st ? `${st.min} min walk` : "", sizeOf(p), builtOf(p)].filter(Boolean).join(" · ");
   const fl = flagsOf(p);
   const img = p.photos[0];
-  return `<article class="pc"><a href="prop-${esc(p.id)}-ja.html" class="pimg"><img src="${esc(img)}" alt="${esc(title)}" loading="lazy"${wh(img)}></a>
+  return `<article class="pc"><a href="${esc(window.propPage ? window.propPage(p.id, "-ja") : "prop-" + p.id + "-ja.html")}" class="pimg"><img src="${esc(img)}" alt="${esc(title)}" loading="lazy"${wh(img)}></a>
 <div class="pb"><h3>${esc(title)}</h3><p class="pp">${man ? esc(yenM(man)) + ' <small>(tax incl.)</small>' : "Price on request"}</p><p class="ps">${esc(specs)}</p>${fl.length ? `<p class="pf">${fl.map(esc).join(" · ")}</p>` : ""}
 <p class="pd">${p.group === "jisha" ? "Transaction type: Seller (our own listing)" : "Transaction type: Brokerage"}</p>
-<p class="pl"><a href="prop-${esc(p.id)}-ja.html">Photos &amp; floor plan (Japanese page) ›</a> <a href="${LINE}" target="_blank" rel="noopener">Ask me on LINE ›</a></p></div></article>`;
+<p class="pl"><a href="${esc(window.propPage ? window.propPage(p.id, "-ja") : "prop-" + p.id + "-ja.html")}">Photos &amp; floor plan (Japanese page) ›</a> <a href="${LINE}" target="_blank" rel="noopener">Ask me on LINE ›</a></p></div></article>`;
 }
 
 // ── 外殼 ───────────────────────────────────────────────

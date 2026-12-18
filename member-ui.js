@@ -13,7 +13,7 @@ const root = document.getElementById("member");
 let USER = null, MEMBER = null, MODE = "login";
 /* ?next=properties.html：從物件專區的「會員搶先看」鎖卡片過來的，登入或註冊完就送回去。
    只接受同站的 xxx.html，避免被拿來轉址到外部網站。 */
-const NEXT = (() => { try { const n = new URLSearchParams(location.search).get("next") || ""; return /^[a-z0-9-]+\.html$/.test(n) ? n : ""; } catch (e) { return ""; } })();
+const NEXT = (() => { try { const n = new URLSearchParams(location.search).get("next") || ""; return /^(p\/)?[a-z0-9-]+\.html$/.test(n) ? n : ""; } catch (e) { return ""; } })();
 function goNext(delay) { if (NEXT) setTimeout(() => { location.href = NEXT; }, delay || 0); }
 
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -230,7 +230,7 @@ function moreCards() {
     const now = Date.now(), items = list.slice(0, 4);
     const html = items.length ? '<div class="favs">' + items.map(x => {
       const p = x.p, t = LANG === "ja" ? p.title : (p.title_cn || p.title), isNew = p.listed && (now - Date.parse(p.listed)) < 14 * 864e5;
-      return '<a class="fv hm-new" href="prop-' + encodeURIComponent(p.id) + SFX + '.html"><img src="' + esc(p.photos[0]) + '" alt="" loading="lazy">' + (isNew ? '<span class="nb">' + esc(T.newBadge) + '</span>' : '') +
+      return '<a class="fv hm-new" href="' + (window.propPage ? propPage(p.id, SFX) : "prop-" + encodeURIComponent(p.id) + SFX + ".html") + '"><img src="' + esc(p.photos[0]) + '" alt="" loading="lazy">' + (isNew ? '<span class="nb">' + esc(T.newBadge) + '</span>' : '') +
         '<em><b>' + esc(t) + '</b><span>' + esc(x.price ? fmtMan(x.price) : "") + '</span></em><u>›</u></a>';
     }).join("") + '</div>' : '<p class="sub">' + esc(T.newNone) + '</p>';
     box.innerHTML = lastHtml + '<h3 style="margin-top:20px">' + esc(L ? T.newTitle : T.newTitleAll) + '</h3>' + html +

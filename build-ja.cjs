@@ -16,6 +16,9 @@ function loadProps(file, key) {
   } catch (e) { console.warn("読み込み失敗 " + file + "：" + e.message); return null; }
 }
 const PROPS_RAW = loadProps("properties.js", "PROPERTIES") || [];
+/* 物件ページのURL（2026-12-18〜：新しい物件は p/<id>-ja.html。ルールは properties.js の propPage） */
+const PROP_ROOT_IDS = loadProps("properties.js", "PROP_ROOT_IDS") || [];
+const propPath = (id, suf) => (PROP_ROOT_IDS.indexOf(id) > -1 ? "prop-" : "p/") + id + (suf || "") + ".html";
 const PROPS_JA_OV = loadProps(["properties.js", "properties-ja.js"], "PROPERTIES_JA") || {};
 const PROPS = PROPS_RAW.map(p => Object.assign({}, p, PROPS_JA_OV[p.id] || {}));
 const BASE = "https://chouchouinjapan.com/";
@@ -82,7 +85,7 @@ const FOOT = `<footer><div class="wrap row"><div><p style="font-weight:700">周�
 <script>document.addEventListener('click',function(e){var f=e.target.closest&&e.target.closest('.ytf');if(f&&!f.dataset.l){f.dataset.l=1;f.innerHTML='<iframe src="https://www.youtube.com/embed/'+f.dataset.id+'?autoplay=1" title="動画" allow="autoplay;fullscreen" allowfullscreen style="width:100%;height:100%;border:0;display:block"></iframe>';}});</script>
 <script>(function(){var rp=document.getElementById('rp'),btt=document.getElementById('btt');function os(){var h=document.documentElement,sc=h.scrollTop||document.body.scrollTop,mx=h.scrollHeight-h.clientHeight;if(rp)rp.style.width=(mx>0?sc/mx*100:0)+'%';if(btt)btt.style.display=sc>500?'flex':'none';}window.addEventListener('scroll',os,{passive:true});os();if(btt)btt.onclick=function(){window.scrollTo({top:0,behavior:'smooth'});};var post=document.querySelector('.post');if(post){var heads=[];post.querySelectorAll('h2.ah, p').forEach(function(el){var t='';if(el.tagName==='H2'){t=el.textContent.trim();}else{var fe=el.querySelector('b');if(!fe||el.firstElementChild!==fe)return;t=fe.textContent.trim();}if(t.length>=3&&t.length<=42)heads.push({p:el,t:t});});if(heads.length>=4){var toc=document.createElement('div');toc.className='toc collapsed';var tt=document.createElement('div');tt.className='toc-t';tt.innerHTML='📑 目次 <span class="toc-x"></span>';tt.onclick=function(){toc.classList.toggle('collapsed');};var list=document.createElement('div');list.className='toc-list';heads.forEach(function(h,i){var id='sec'+i;h.p.id=id;h.p.classList.add('sec');var a=document.createElement('a');a.href='#'+id;a.textContent=h.t;list.appendChild(a);});toc.appendChild(tt);toc.appendChild(list);post.parentNode.insertBefore(toc,post);}}})();</script>`;
 /* 語言切換選單。日文專用的落地頁沒有中文版，掛上去會指到不存在的檔案，所以不放。 */
-const LANGSWITCH = `<!--langswitch--><script>(function(){var p=location.pathname.split('/').pop()||'index.html';var isJa=(p==='ja.html');var isCn=(!isJa&&p.slice(-8)==='-cn.html');var twHref,cnHref;if(isJa){twHref='index.html';cnHref='index-cn.html';}else if(isCn){twHref=p.slice(0,-8)+'.html';cnHref=p;}else{twHref=p;cnHref=p.slice(0,-5)+'-cn.html';}var jaHref='ja.html';var cur=isJa?'ja':(isCn?'cn':'tw');function mk(label,href,key){var a=document.createElement('a');a.href=href;a.target='_blank';a.rel='noopener';a.textContent=label;a.setAttribute('data-lang',key);var active=(key===cur);a.style.cssText='display:block;padding:9px 14px;font-size:14px;text-decoration:none;border-radius:8px;white-space:nowrap;'+(active?'color:#f43f5e;font-weight:700;background:#fff1f2':'color:#292524');if(active)a.setAttribute('aria-current','page');return a;}var wrap=document.createElement('div');wrap.style.cssText='position:relative;flex:0 0 auto';var btn=document.createElement('button');btn.type='button';btn.textContent='🌐 言語';btn.setAttribute('aria-label','切換語言 / Language / 语言');btn.style.cssText='background:#fff;border:1px solid #e7e5e4;border-radius:999px;font-size:13px;font-weight:700;color:#57534e;padding:6px 12px;cursor:pointer;font-family:inherit;white-space:nowrap';var menu=document.createElement('div');menu.style.cssText='display:none;position:absolute;top:calc(100% + 6px);right:0;background:#fff;border:1px solid #e7e5e4;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.12);padding:6px;min-width:130px;z-index:200';menu.appendChild(mk('繁體中文',twHref,'tw'));menu.appendChild(mk('简体中文',cnHref,'cn'));menu.appendChild(mk('日本語',jaHref,'ja'));btn.onclick=function(e){e.stopPropagation();menu.style.display=(menu.style.display==='block')?'none':'block';};document.addEventListener('click',function(){menu.style.display='none';});wrap.appendChild(btn);wrap.appendChild(menu);function insertInto(container,beforeEl){if(beforeEl&&beforeEl.parentNode===container){container.insertBefore(wrap,beforeEl);}else{container.appendChild(wrap);}}var sbarRow=document.querySelector('.sbar .wrap')||document.querySelector('.sbar .in');if(sbarRow){var line=sbarRow.querySelector('a[href*="lin.ee"]');if(line){var grp=document.createElement('div');grp.style.cssText='display:flex;align-items:center;gap:10px';line.parentNode.insertBefore(grp,line);grp.appendChild(wrap);grp.appendChild(line);}else{sbarRow.appendChild(wrap);}return;}var hdRight=document.querySelector('header .hd-right');if(hdRight){var line2=hdRight.querySelector('.btn-line');insertInto(hdRight,line2);return;}wrap.style.cssText+=';position:fixed;top:10px;right:12px;z-index:210';document.body.appendChild(wrap);})();</script>`;
+const LANGSWITCH = `<!--langswitch--><script>(function(){var p=location.pathname.split('/').pop()||'index.html';var isJa=(p==='ja.html');var isCn=(!isJa&&p.slice(-8)==='-cn.html');var twHref,cnHref;if(isJa){twHref='index.html';cnHref='index-cn.html';}else if(isCn){twHref=p.slice(0,-8)+'.html';cnHref=p;}else{twHref=p;cnHref=p.slice(0,-5)+'-cn.html';}var jaHref='ja.html';var cur=isJa?'ja':(isCn?'cn':'tw');function mk(label,href,key){var a=document.createElement('a');a.href=href;a.target='_blank';a.rel='noopener';a.textContent=label;a.setAttribute('data-lang',key);var active=(key===cur);a.style.cssText='display:block;padding:9px 14px;font-size:14px;text-decoration:none;border-radius:8px;white-space:nowrap;'+(active?'color:#f43f5e;font-weight:700;background:#fff1f2':'color:#292524');if(active)a.setAttribute('aria-current','page');return a;}var wrap=document.createElement('div');wrap.style.cssText='position:relative;flex:0 0 auto';var btn=document.createElement('button');btn.type='button';btn.textContent=(innerWidth<=420?'':'🌐 ')+'Language';setTimeout(function(){if(innerWidth<=420){btn.style.padding=innerWidth<=380?'4px 6px':'5px 9px';btn.style.fontSize=innerWidth<=380?'11px':'12px'}},0);btn.setAttribute('aria-label','切換語言 / Language / 语言');btn.style.cssText='background:#fff;border:1px solid #e7e5e4;border-radius:999px;font-size:13px;font-weight:700;color:#57534e;padding:6px 12px;cursor:pointer;font-family:inherit;white-space:nowrap';var menu=document.createElement('div');menu.style.cssText='display:none;position:absolute;top:calc(100% + 6px);right:0;background:#fff;border:1px solid #e7e5e4;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.12);padding:6px;min-width:130px;z-index:200';menu.appendChild(mk('繁體中文',twHref,'tw'));menu.appendChild(mk('简体中文',cnHref,'cn'));menu.appendChild(mk('日本語',jaHref,'ja'));btn.onclick=function(e){e.stopPropagation();menu.style.display=(menu.style.display==='block')?'none':'block';};document.addEventListener('click',function(){menu.style.display='none';});wrap.appendChild(btn);wrap.appendChild(menu);function insertInto(container,beforeEl){if(beforeEl&&beforeEl.parentNode===container){container.insertBefore(wrap,beforeEl);}else{container.appendChild(wrap);}}var sbarRow=document.querySelector('.sbar .wrap')||document.querySelector('.sbar .in');if(sbarRow){var line=sbarRow.querySelector('a[href*="lin.ee"]');if(line){var grp=document.createElement('div');grp.style.cssText='display:flex;align-items:center;gap:10px';line.parentNode.insertBefore(grp,line);grp.appendChild(wrap);grp.appendChild(line);}else{sbarRow.appendChild(wrap);}return;}var hdRight=document.querySelector('header .hd-right');if(hdRight){var line2=hdRight.querySelector('.btn-line');insertInto(hdRight,line2);return;}wrap.style.cssText+=';position:fixed;top:10px;right:12px;z-index:210';document.body.appendChild(wrap);})();</script>`;
 
 let gp = fs.readFileSync(ROOT + "/generate-pages.cjs", "utf8");
 const SLUG = eval("(" + gp.match(/const SLUG = (\{[\s\S]*?\n\});/)[1] + ")");
@@ -248,7 +251,7 @@ function propBlockHTMLJa(a) {
     const name = esc(p.title || "");
     const yieldLine = p.yield ? '<span class="apy">' + esc(String(p.yield).split("（")[0]) + "</span>" : "";
     /* 2026-10-04：noindex のシェルページではなく静的ページへ（提案2の続き） */
-    return '<a class="apcard" href="prop-' + p.id + '-ja.html">'
+    return '<a class="apcard" href="' + propPath(p.id, "-ja") + '">'
       + (img ? '<span class="apimg" style="background-image:url(\'' + img + '\')"></span>' : '<span class="apimg"></span>')
       + '<span class="apbody"><b>' + name + "</b>"
       + '<span class="apmeta">' + esc(p.location || "") + "</span>"
@@ -973,7 +976,7 @@ const NOTE_MD_JA = t => String(t || "")
   .replace(/<a href="(https?:[^"]+)"[^>]*>([\s\S]*?)<\/a>/g, (m, h, x) => `[${x}](${h})`)
   .replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
 const PROP_CAT_JA = { invest: "投資・収益物件", live: "住まい（実需）", house: "戸建", land: "土地・建築条件付売地" };
-const propUrlJa = p => BASE + "prop-" + p.id + "-ja.html";   /* 提案2以降は静的ページを指す */
+const propUrlJa = p => BASE + propPath(p.id, "-ja");   /* 提案2以降は静的ページを指す */
 const onSalePropsJa = () => PROPS.filter(p => !p.sold && p.status === "在售");
 const pagedPropsJa = () => PROPS.filter(p => (!p.sold && p.status === "在售") || p.keepPage);
 
@@ -1026,8 +1029,7 @@ const propYt = v => {
   const id = m ? m[1] : (/^[\w-]{11}$/.test(s) ? s : "");
   return id ? "https://www.youtube.com/embed/" + id : "";
 };
-const propSlugJa = p => "prop-" + p.id + "-ja";
-const propPageUrlJa = p => BASE + propSlugJa(p) + ".html";
+const propPageUrlJa = p => BASE + propPath(p.id, "-ja");
 
 function propYenJa(s) {
   const m = String(s || "").match(/(?:([\d.]+)[億亿])?(?:([\d,]+)[万萬])?[円]/);
@@ -1190,7 +1192,7 @@ function propNearbyHTMLJa(p) {
     const img = (x.photos && x.photos[0])
       ? String(x.photos[0]).split("/").map(encodeURIComponent).join("/") : "";
     const yieldLine = x.yield ? '<span class="apy">' + esc(String(x.yield).split("（")[0]) + "</span>" : "";
-    return '<a class="apcard" href="prop-' + x.id + '-ja.html">'
+    return '<a class="apcard" href="' + propPath(x.id, "-ja") + '">'
       + (img ? '<span class="apimg" style="background-image:url(\'' + img + '\')"></span>' : '<span class="apimg"></span>')
       + '<span class="apbody"><b>' + esc(PLAIN_JA(x.title || "")) + "</b>"
       + '<span class="apmeta">' + esc(PLAIN_JA(x.location || "")) + "</span>"
@@ -1237,7 +1239,10 @@ function asInteractive(staticHtml, id) {
   return out.replace(/^<!--[^\n]*-->\n/, "");
 }
 
-function propPageJa(p) { return asInteractive(propPageJaStatic(p), p.id); }
+function propPageJa(p) {
+  const out = asInteractive(propPageJaStatic(p), p.id);
+  return propPath(p.id).startsWith("p/") ? out.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<base href="../">') : out;
+}
 function propPageJaStatic(p) {
   const url = propPageUrlJa(p);
   const title = PLAIN_JA(p.title);
@@ -1251,7 +1256,7 @@ function propPageJaStatic(p) {
   const coverAbs = cover ? BASE + cover.split("/").map(encodeURIComponent).join("/") : "";
   const imgs = (p.photos || []).filter(x => x && !/^https?:/i.test(x)).slice(0, 6)
     .map(x => BASE + x.split("/").map(encodeURIComponent).join("/"));
-  const twUrl = BASE + "prop-" + p.id + ".html";
+  const twUrl = BASE + propPath(p.id);
 
   const ld = {
     "@context": "https://schema.org", "@type": "Accommodation",
@@ -1348,12 +1353,19 @@ ${FOOT}
 
 /* 書き出し：販売中でなくなったページは掃除してから生成 */
 {
-  const keepJa = new Set(pagedPropsJa().map(p => propSlugJa(p) + ".html"));
+  const keepJa = new Set(pagedPropsJa().map(p => propPath(p.id, "-ja")));
   for (const f of fs.readdirSync(ROOT)) {
     if (/^prop-[A-Za-z0-9_-]+-ja\.html$/.test(f) && !keepJa.has(f)) fs.unlinkSync(ROOT + "/" + f);
   }
+  if (fs.existsSync(ROOT + "/p")) for (const f of fs.readdirSync(ROOT + "/p")) {
+    if (/^[A-Za-z0-9_-]+-ja\.html$/.test(f) && !/^rent-/.test(f) && !keepJa.has("p/" + f)) fs.unlinkSync(ROOT + "/p/" + f);
+  }
   let n = 0;
-  for (const p of pagedPropsJa()) { fs.writeFileSync(ROOT + "/" + propSlugJa(p) + ".html", propPageJa(p)); n++; }
+  for (const p of pagedPropsJa()) {
+    const f = propPath(p.id, "-ja");
+    if (f.startsWith("p/") && !fs.existsSync(ROOT + "/p")) fs.mkdirSync(ROOT + "/p");
+    fs.writeFileSync(ROOT + "/" + f, propPageJa(p)); n++;
+  }
   console.log("物件独立ページ（日本語）" + n + " ページ生成");
 }
 

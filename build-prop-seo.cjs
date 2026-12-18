@@ -59,7 +59,7 @@ function pics(p) {
    靜態頁不存在時（例如還沒跑過 generate-pages）退回殼頁，頁面不會壞。 */
 const propStatic = (key, id) => {
   const suf = key === "cn" ? "-cn" : key === "ja" ? "-ja" : "";
-  const f = "prop-" + id + suf + ".html";
+  const f = window.propPage ? window.propPage(id, suf) : "prop-" + id + suf + ".html";   // 新物件在 p/（2026-12-18）
   return fs.existsSync(ROOT + "/" + f) ? f : null;
 };
 
@@ -206,3 +206,6 @@ for (const key of Object.keys(LANG)) {
   n++;
 }
 console.log("物件專區 SEO 區塊已寫入", n, "頁（在售", ALL.filter(p => !p.sold && p.status === "在售").length, "件）");
+
+/* 租屋分享頁（2026-12-18）：p/rent-<id>.html，詳見 build-rent-pages.cjs */
+require("./build-rent-pages.cjs");

@@ -20,7 +20,9 @@ const staticPages = ["index.html","properties.html","property.html","jisha.html"
    （-cn／-ja 要排除，否則會把產物再轉一次） */
 const propPages = fs.readdirSync(ROOT)
   .filter(f => /^prop-[A-Za-z0-9_-]+\.html$/.test(f) && !/-(cn|ja)\.html$/.test(f))
-  .sort();
+  .sort()
+  /* 2026-12-18 起新物件的頁面在子資料夾 p/（properties.js 的 propPage） */
+  .concat(fs.existsSync(ROOT + "/p") ? fs.readdirSync(ROOT + "/p").filter(f => /^[A-Za-z0-9_-]+\.html$/.test(f) && !/-(cn|ja)\.html$/.test(f) && !/^rent-/.test(f)).sort().map(f => "p/" + f) : []);
 const internal = [...staticPages, ...slugs.map(s => s + ".html"), ...propPages].filter(f => fs.existsSync(ROOT + "/" + f));
 const cn = f => f.replace(/\.html$/, "-cn.html");
 
@@ -147,6 +149,9 @@ function convertFile(file) {
   const keepCn = new Set(propPages.map(cn));
   for (const f of fs.readdirSync(ROOT)) {
     if (/^prop-[A-Za-z0-9_-]+-cn\.html$/.test(f) && !keepCn.has(f)) fs.unlinkSync(ROOT + "/" + f);
+  }
+  if (fs.existsSync(ROOT + "/p")) for (const f of fs.readdirSync(ROOT + "/p")) {
+    if (/^[A-Za-z0-9_-]+-cn\.html$/.test(f) && !/^rent-/.test(f) && !keepCn.has("p/" + f)) fs.unlinkSync(ROOT + "/p/" + f);
   }
 }
 

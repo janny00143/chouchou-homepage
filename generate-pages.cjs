@@ -16,6 +16,10 @@ function loadProps(file, key) {
   } catch (e) { console.warn("讀不到 " + file + "：" + e.message); return null; }
 }
 const PROPS = loadProps("properties.js", "PROPERTIES") || [];
+/* 物件頁網址（周周 2026-12-18「根目錄好」）：舊物件 prop-<id>.html、新物件 p/<id>.html，規則在 properties.js 的 propPage */
+const PROP_ROOT_IDS = loadProps("properties.js", "PROP_ROOT_IDS") || [];
+const propPath = (id, suf) => (PROP_ROOT_IDS.indexOf(id) > -1 ? "prop-" : "p/") + id + (suf || "") + ".html";
+global.__propPath = propPath;
 const BASE = "https://chouchouinjapan.com/";
 
 /* ── 作者／發行者的權威資訊（E-E-A-T）──
@@ -302,7 +306,7 @@ function propBlockHTML(a) {
     /* 2026-10-04：原本指向 property.html?id=（noindex 殼頁），等於內部連結
        的權重全部丟掉、使用者也被送到不可收錄的頁。提案 2 的靜態頁上線後
        改指 prop-<id>.html。 */
-    return '<a class="apcard" href="prop-' + p.id + '.html">'
+    return '<a class="apcard" href="' + propPath(p.id) + '">'
       + (img ? '<span class="apimg" style="background-image:url(\'' + img + '\')"></span>' : '<span class="apimg"></span>')
       + '<span class="apbody"><b>' + name + "</b>"
       + '<span class="apmeta">' + esc(p.location || "") + "</span>"
@@ -411,7 +415,7 @@ const TAIL = `<script>document.addEventListener("click",function(e){var a=e.targ
 <script type="module" src="views.js"></script>
 <script>document.addEventListener('click',function(e){var f=e.target.closest&&e.target.closest('.ytf');if(f&&!f.dataset.l){f.dataset.l=1;f.innerHTML='<iframe src="https://www.youtube.com/embed/'+f.dataset.id+'?autoplay=1" title="影片" allow="autoplay;fullscreen" allowfullscreen style="width:100%;height:100%;border:0;display:block"></iframe>';}});</script>
 <script>(function(){var rp=document.getElementById('rp'),btt=document.getElementById('btt');function os(){var h=document.documentElement,sc=h.scrollTop||document.body.scrollTop,mx=h.scrollHeight-h.clientHeight;rp.style.width=(mx>0?sc/mx*100:0)+'%';btt.style.display=sc>500?'flex':'none';}window.addEventListener('scroll',os,{passive:true});os();btt.onclick=function(){window.scrollTo({top:0,behavior:'smooth'});};var post=document.querySelector('.post');if(post){var heads=[];post.querySelectorAll('h2.ah, p').forEach(function(el){var t='';if(el.tagName==='H2'){t=el.textContent.trim();}else{var fe=el.querySelector('b');if(!fe||el.firstElementChild!==fe)return;t=fe.textContent.trim();}if(t.length>=3&&t.length<=42)heads.push({p:el,t:t});});if(heads.length>=4){var toc=document.createElement('div');toc.className='toc collapsed';var tt=document.createElement('div');tt.className='toc-t';tt.innerHTML='📑 本篇目錄 <span class="toc-x"></span>';tt.onclick=function(){toc.classList.toggle('collapsed');};var list=document.createElement('div');list.className='toc-list';heads.forEach(function(h,i){var id='sec'+i;h.p.id=id;h.p.classList.add('sec');var a=document.createElement('a');a.href='#'+id;a.textContent=h.t;list.appendChild(a);});toc.appendChild(tt);toc.appendChild(list);post.parentNode.insertBefore(toc,post);}}})();</script>
-<!--langswitch--><script>(function(){var p=location.pathname.split('/').pop()||'index.html';var isJa=(p==='ja.html');var isCn=(!isJa&&p.slice(-8)==='-cn.html');var twHref,cnHref;if(isJa){twHref='index.html';cnHref='index-cn.html';}else if(isCn){twHref=p.slice(0,-8)+'.html';cnHref=p;}else{twHref=p;cnHref=p.slice(0,-5)+'-cn.html';}var jaHref=isJa?'ja.html':(isCn?p.slice(0,-8)+'-ja.html':p.slice(0,-5)+'-ja.html');var cur=isJa?'ja':(isCn?'cn':'tw');function mk(label,href,key){var a=document.createElement('a');a.href=href;a.target='_blank';a.rel='noopener';a.textContent=label;a.setAttribute('data-lang',key);var active=(key===cur);a.style.cssText='display:block;padding:9px 14px;font-size:14px;text-decoration:none;border-radius:8px;white-space:nowrap;'+(active?'color:#f43f5e;font-weight:700;background:#fff1f2':'color:#292524');if(active)a.setAttribute('aria-current','page');return a;}var wrap=document.createElement('div');wrap.style.cssText='position:relative;flex:0 0 auto';var btn=document.createElement('button');btn.type='button';btn.textContent='🌐 語言';btn.setAttribute('aria-label','切換語言 / Language / 语言');btn.style.cssText='background:#fff;border:1px solid #e7e5e4;border-radius:999px;font-size:13px;font-weight:700;color:#57534e;padding:6px 12px;cursor:pointer;font-family:inherit;white-space:nowrap';var menu=document.createElement('div');menu.style.cssText='display:none;position:absolute;top:calc(100% + 6px);right:0;background:#fff;border:1px solid #e7e5e4;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.12);padding:6px;min-width:130px;z-index:200';menu.appendChild(mk('繁體中文',twHref,'tw'));menu.appendChild(mk('简体中文',cnHref,'cn'));menu.appendChild(mk('日本語',jaHref,'ja'));btn.onclick=function(e){e.stopPropagation();menu.style.display=(menu.style.display==='block')?'none':'block';};document.addEventListener('click',function(){menu.style.display='none';});wrap.appendChild(btn);wrap.appendChild(menu);function insertInto(container,beforeEl){if(beforeEl&&beforeEl.parentNode===container){container.insertBefore(wrap,beforeEl);}else{container.appendChild(wrap);}}var sbarRow=document.querySelector('.sbar .wrap')||document.querySelector('.sbar .in');if(sbarRow){var line=sbarRow.querySelector('a[href*="lin.ee"]');if(line){var grp=document.createElement('div');grp.style.cssText='display:flex;align-items:center;gap:10px';line.parentNode.insertBefore(grp,line);grp.appendChild(wrap);grp.appendChild(line);}else{sbarRow.appendChild(wrap);}return;}var hdRight=document.querySelector('header .hd-right');if(hdRight){var line2=hdRight.querySelector('.btn-line');insertInto(hdRight,line2);return;}wrap.style.cssText+=';position:fixed;top:10px;right:12px;z-index:210';document.body.appendChild(wrap);})();</script>`;
+<!--langswitch--><script>(function(){var p=location.pathname.split('/').pop()||'index.html';var isJa=(p==='ja.html');var isCn=(!isJa&&p.slice(-8)==='-cn.html');var twHref,cnHref;if(isJa){twHref='index.html';cnHref='index-cn.html';}else if(isCn){twHref=p.slice(0,-8)+'.html';cnHref=p;}else{twHref=p;cnHref=p.slice(0,-5)+'-cn.html';}var jaHref=isJa?'ja.html':(isCn?p.slice(0,-8)+'-ja.html':p.slice(0,-5)+'-ja.html');var cur=isJa?'ja':(isCn?'cn':'tw');function mk(label,href,key){var a=document.createElement('a');a.href=href;a.target='_blank';a.rel='noopener';a.textContent=label;a.setAttribute('data-lang',key);var active=(key===cur);a.style.cssText='display:block;padding:9px 14px;font-size:14px;text-decoration:none;border-radius:8px;white-space:nowrap;'+(active?'color:#f43f5e;font-weight:700;background:#fff1f2':'color:#292524');if(active)a.setAttribute('aria-current','page');return a;}var wrap=document.createElement('div');wrap.style.cssText='position:relative;flex:0 0 auto';var btn=document.createElement('button');btn.type='button';btn.textContent=(innerWidth<=420?'':'🌐 ')+'Language';setTimeout(function(){if(innerWidth<=420){btn.style.padding=innerWidth<=380?'4px 6px':'5px 9px';btn.style.fontSize=innerWidth<=380?'11px':'12px'}},0);btn.setAttribute('aria-label','切換語言 / Language / 语言');btn.style.cssText='background:#fff;border:1px solid #e7e5e4;border-radius:999px;font-size:13px;font-weight:700;color:#57534e;padding:6px 12px;cursor:pointer;font-family:inherit;white-space:nowrap';var menu=document.createElement('div');menu.style.cssText='display:none;position:absolute;top:calc(100% + 6px);right:0;background:#fff;border:1px solid #e7e5e4;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.12);padding:6px;min-width:130px;z-index:200';menu.appendChild(mk('繁體中文',twHref,'tw'));menu.appendChild(mk('简体中文',cnHref,'cn'));menu.appendChild(mk('日本語',jaHref,'ja'));btn.onclick=function(e){e.stopPropagation();menu.style.display=(menu.style.display==='block')?'none':'block';};document.addEventListener('click',function(){menu.style.display='none';});wrap.appendChild(btn);wrap.appendChild(menu);function insertInto(container,beforeEl){if(beforeEl&&beforeEl.parentNode===container){container.insertBefore(wrap,beforeEl);}else{container.appendChild(wrap);}}var sbarRow=document.querySelector('.sbar .wrap')||document.querySelector('.sbar .in');if(sbarRow){var line=sbarRow.querySelector('a[href*="lin.ee"]');if(line){var grp=document.createElement('div');grp.style.cssText='display:flex;align-items:center;gap:10px';line.parentNode.insertBefore(grp,line);grp.appendChild(wrap);grp.appendChild(line);}else{sbarRow.appendChild(wrap);}return;}var hdRight=document.querySelector('header .hd-right');if(hdRight){var line2=hdRight.querySelector('.btn-line');insertInto(hdRight,line2);return;}wrap.style.cssText+=';position:fixed;top:10px;right:12px;z-index:210';document.body.appendChild(wrap);})();</script>`;
 
 function page(a) {
   const slug = SLUG[a.id];
@@ -1506,8 +1510,8 @@ urls.push({ loc: BASE + "quiz.html", pr: "0.6" });
    產生器就不冪等了（patrol A7 會抓到）。 */
 for (const p of PROPS.filter(x => (!x.sold && x.status === "在售") || x.keepPage)) {
   const lm = p.listed || "";
-  urls.push({ loc: BASE + "prop-" + p.id + ".html", lm, pr: "0.7", cf: "weekly" });
-  urls.push({ loc: BASE + "prop-" + p.id + "-ja.html", lm, pr: "0.6" });
+  urls.push({ loc: BASE + propPath(p.id), lm, pr: "0.7", cf: "weekly" });
+  urls.push({ loc: BASE + propPath(p.id, "-ja"), lm, pr: "0.6" });
 }
 // 商業關鍵字落地頁：hub 是「日本買房」的入口，權重高於一般文章
 urls.push({ loc: BASE + "buy-property-in-japan.html", pr: "0.9", cf: "weekly" });
@@ -1646,7 +1650,7 @@ const NOTE_MD = t => String(t || "")
   .replace(/<a href="(https?:[^"]+)"[^>]*>([\s\S]*?)<\/a>/g, (m, h, x) => `[${x}](${h})`)
   .replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
 const PROP_CAT_TW = { invest: "投資收租", live: "自住", house: "一戶建", land: "土地・建築條件付售地" };
-const propUrl = p => BASE + "prop-" + p.id + ".html";   /* 提案 2 之後指可被收錄的靜態頁 */
+const propUrl = p => BASE + propPath(p.id);   /* 提案 2 之後指可被收錄的靜態頁 */
 const onSaleProps = () => PROPS.filter(p => !p.sold && p.status === "在售");
 /* keepPage:true ＝ 成約後仍保留獨立頁（周周 2026-10-11：向丘2 成約不撤下、網址不變），頁內改標「已成約」 */
 /* 2026-10-31：成交後移到「過去販售」（sold:true）但 keepPage 的，獨立頁照留（資料已先精簡，地址只到區） */
@@ -1731,8 +1735,7 @@ function propTitleTW(p) {
   const sfx = m ? m[1].replace(/\s+/g, "").replace(/区画|區画|区畫/, "區畫") : "";
   return sfx ? base + "（" + sfx + "）" : base + "（" + p.id + "）";
 }
-const propSlug = p => "prop-" + p.id;
-const propPageUrl = p => BASE + propSlug(p) + ".html";
+const propPageUrl = p => BASE + propPath(p.id);
 
 function zoneOf(s,ja){
   /* 用途地域：從規格欄（facing，抄自販売図面）把用途地域抓出來，獨立顯示一行（周周 2026-11-12） */
@@ -1877,7 +1880,7 @@ function propNearbyHTML(p) {
     const img = (x.photos && x.photos[0])
       ? String(x.photos[0]).split("/").map(encodeURIComponent).join("/") : "";
     const yieldLine = x.yield ? '<span class="apy">' + esc(String(x.yield).split("（")[0]) + "</span>" : "";
-    return '<a class="apcard" href="prop-' + x.id + '.html">'
+    return '<a class="apcard" href="' + propPath(x.id) + '">'
       + (img ? '<span class="apimg" style="background-image:url(\'' + img + '\')"></span>' : '<span class="apimg"></span>')
       + '<span class="apbody"><b>' + esc(propTitleTW(x)) + "</b>"
       + '<span class="apmeta">' + esc(PLAIN(x.location || "")) + "</span>"
@@ -1930,7 +1933,11 @@ function asInteractive(staticHtml, id) {
   return out.replace(/^<!--[^\n]*-->\n/, "");
 }
 
-function propPage(p) { return asInteractive(propPageStatic(p), p.id); }
+function propPage(p) {
+  const out = asInteractive(propPageStatic(p), p.id);
+  /* 子資料夾 p/ 的頁面：<base href="../"> 讓圖片、js、站內連結都照根目錄算 */
+  return propPath(p.id).startsWith("p/") ? out.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<base href="../">') : out;
+}
 function propPageStatic(p) {
   const url = propPageUrl(p);
   const title = propTitleTW(p);
@@ -2067,14 +2074,21 @@ function propVideoLd(p, url) {
 
 /* 寫檔：先清掉上一輪留下、這次已不在售的 prop-*.html，避免成約後還掛著 */
 {
-  const keep = new Set(pagedProps().map(p => propSlug(p) + ".html"));
+  const keep = new Set(pagedProps().map(p => propPath(p.id)));
   for (const f of fs.readdirSync(ROOT)) {
     if (/^prop-[A-Za-z0-9_-]+\.html$/.test(f) && !/-(cn|ja)\.html$/.test(f) && !keep.has(f)) {
       fs.unlinkSync(ROOT + "/" + f);
     }
   }
+  if (fs.existsSync(ROOT + "/p")) for (const f of fs.readdirSync(ROOT + "/p")) {
+    if (/^[A-Za-z0-9_-]+\.html$/.test(f) && !/-(cn|ja)\.html$/.test(f) && !/^rent-/.test(f) && !keep.has("p/" + f)) fs.unlinkSync(ROOT + "/p/" + f);
+  }
   let n = 0;
-  for (const p of pagedProps()) { fs.writeFileSync(ROOT + "/" + propSlug(p) + ".html", propPage(p)); n++; }
+  for (const p of pagedProps()) {
+    const f = propPath(p.id);
+    if (f.startsWith("p/") && !fs.existsSync(ROOT + "/p")) fs.mkdirSync(ROOT + "/p");
+    fs.writeFileSync(ROOT + "/" + f, propPage(p)); n++;
+  }
   console.log("物件獨立頁（繁中）已產生 " + n + " 頁");
 }
 

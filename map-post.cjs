@@ -35,7 +35,7 @@ const props = (ctx.window.PROPERTIES || []).filter(x => x.status === "在售" &&
 const inTown = x => (x.location || "").replace(/[0-9０-９一二三四五六七八九十]+丁目.*$/, "").endsWith(p.d.name) || (x.location || "").includes(ward + p.d.name);
 props.sort((a, b) => (inTown(b) - inTown(a)) || ((b.pin || 0) - (a.pin || 0)) || String(b.listed || "").localeCompare(String(a.listed || "")));
 const short = x => String(x.title_cn || x.title || "").replace(/^【[^】]*】\s*/, "").replace(/（[^）]*）$/, "").slice(0, 28);
-const propLines = props.slice(0, 2).map(x => `・${short(x)}｜${x.price}\n　https://chouchouinjapan.com/prop-${x.id}.html`);
+const propLines = props.slice(0, 2).map(x => `・${short(x)}｜${x.price}\n　https://chouchouinjapan.com/${ctx.window.propPage ? ctx.window.propPage(x.id) : "prop-" + x.id + ".html"}`);
 const lines = [
   `📍 東京房價地圖｜${ward}・${p.d.name}`,
   `${p.d.name}的中古公寓，近 1 年實際成交的每坪價格（中位數）約 ${p.y1.toFixed(1)} 萬日圓${chg ? "，" + chg : ""}（近 1 年成交 ${p.n1} 筆）。`,
