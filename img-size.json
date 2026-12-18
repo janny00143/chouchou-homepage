@@ -6854,5 +6854,29 @@
  "img/cover-property-phone-2.webp": [
   1280,
   722
+ ],
+ "img/mobal-steps.webp": [
+  1280,
+  1124
+ ],
+ "img/mobal-steps-ja.webp": [
+  1280,
+  1204
+ ],
+ "img/mobal-roam.webp": [
+  1280,
+  754
+ ],
+ "img/mobal-roam-ja.webp": [
+  1280,
+  786
+ ],
+ "img/mobal-cmp.webp": [
+  1280,
+  922
+ ],
+ "img/mobal-cmp-ja.webp": [
+  1280,
+  1074
  ]
 }
