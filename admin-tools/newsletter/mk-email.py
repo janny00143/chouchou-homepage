@@ -74,9 +74,9 @@ INK = "#3a2f27"; BROWN = "#4a3b30"; GOLD = "#9a7b4c"; RED = "#a3262f"; MUT = "#6
 SERIF = "'Noto Serif TC','Songti TC','PMingLiU',serif"
 SANS = "'Noto Sans TC','PingFang TC','Microsoft JhengHei',Arial,sans-serif"
 
-HERO = dict(id="hatanodai3", n=1, kicker="年末限定｜新築一戶建 直降 1,500 萬", name="品川區・旗の台 3 丁目",
+HERO = dict(id="hatanodai3", n=1, kicker="年末限定｜新築一戶建 剛降價，周周再降 500 萬", name="品川區・旗の台 3 丁目",
     one="旗の台站徒步 4 分、荏原町站 2 分，3 層樓、LDK 約 28.7 帖。已經完工、可即時交屋。年末大放送找周周才有的限時價格。",
-    price=17480, orig=18980, deal="売主（自社物件）")
+    price=17480, orig=17980, deal="売主（自社物件）")
 PICKS = [
     dict(id="yutaka4-p3", n=1, badge=("年末限定 直降 2,000 萬", "#a3262f"), area="品川區・豐町（下神明站 6 分）", d="新築一戶建・LDK 約 24 帖・已完工｜年末限定直降 2,000 萬（原價 1億8,980萬）", price=16980, deal="売主（自社物件）"),
     # 12/4 周周：三軒茶屋 505 已下架 → 換南阿佐谷 402（12/3 降 300 萬、12/13 再降 500 萬）；オーベル渋谷 12/3 降到 6,998 萬

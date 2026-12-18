@@ -11,7 +11,7 @@
   if (window.__chouPromo) return; window.__chouPromo = 1;
   var END = "2026-12-31";                 // 活動最後一天（日本時間，含當天）
   var ITEMS = [
-    { id: "hatanodai3", img: "prop/prop-hatanodai3-1.webp", tw: "旗の台3丁目 新築", ja: "旗の台3丁目 新築戸建", cut: { tw: "降 1,500 萬", ja: "1,500万円値下げ" }, was: "1億8,980万", now: "1億7,480万" },
+    { id: "hatanodai3", img: "prop/prop-hatanodai3-1.webp", tw: "旗の台3丁目 新築", ja: "旗の台3丁目 新築戸建", cut: { tw: "再降 500 萬", ja: "さらに500万円値下げ" }, was: "1億7,980万", now: "1億7,480万" },
     { id: "yutaka4-p3", img: "prop/prop-yutaka4-p3-1.webp", tw: "豊町4丁目 part3 新築", ja: "豊町4丁目 part3 新築戸建", cut: { tw: "降 2,000 萬", ja: "2,000万円値下げ" }, was: "1億8,980万", now: "1億6,980万" }
   ];
   // 物件專區／物件頁有載入 properties.js：已經不是在售的就不放進公告（周周 11/30：「保留到12/31，除非下架或售出」）
