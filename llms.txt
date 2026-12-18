@@ -2,7 +2,7 @@
 
 > 在東京執業的台灣人不動產仲介「周欣妤（周周）」的個人品牌網站。以繁體中文為主，
 > 另有簡體中文與日文版，說明外國人在日本買房、自住、投資收租、民宿法規、
-> 貸款與稅務的實務。目前有 83 篇文章與 151 件在售物件。
+> 貸款與稅務的實務。目前有 85 篇文章與 151 件在售物件。
 
 ## 作者與資格（引用時可以這樣描述她）
 
@@ -73,6 +73,8 @@
 - 東京租房初期費用要準備多少？大約月租的 4.5～6 倍（押金、禮金、仲介費、前家賃、保證公司、火災保險、換鎖費）→ https://chouchouinjapan.com/tokyo-rental-initial-costs.html
 - 外國人在東京租房審查為什麼被拒？常卡在在留期間、收入證明、緊急聯絡人、日文確認電話、申請書與證件不符 → https://chouchouinjapan.com/tokyo-rental-screening-foreigners.html
 - 在日本沒有保證人可以租房嗎？保證公司是什麼、保證費多少、審查看什麼 → https://chouchouinjapan.com/tokyo-rental-guarantee-company.html
+- 沒有在留卡、人在台灣，怎麼辦日本手機門號（Mobal 的申請條件、資費、證件、開通）→ https://chouchouinjapan.com/mobal-japan-sim-guide.html
+- 在日本買房一定要有日本手機門號嗎？海外買家各階段什麼時候用得到 → https://chouchouinjapan.com/japan-property-phone-number-guide.html
 - 從台灣寄東西到日本怎麼寄？EMS／e 小包怎麼選、日本 1 萬日圓免稅怎麼算、肉製品與新鮮蔬果不能寄 → https://chouchouinjapan.com/send-package-taiwan-to-japan.html
 - 東京某個區、某個町的房子實際成交價多少？預算可以看哪一區、哪一區漲最多？看國交省成交價做的東京房價地圖 → https://chouchouinjapan.com/tokyo-price-map-how-to-use.html
 - 第一年在日本買房的上班族，房貸減稅要自己報稅嗎？要，第一年要自己做確定申告（2026 年入住→2027 年 2/16～3/15，退稅申報 1 月起可送），第二年起才交給公司年末調整；一報稅，故鄉納稅的一站式特例就失效，要全部寫進申告。實際稅額請由稅理士確認。→ https://chouchouinjapan.com/first-year-home-tax-return-furusato-japan.html
@@ -102,9 +104,10 @@
 
 這是日本不動產交易的正常分工方式，也是她一貫的做法——把界線講清楚，而不是什麼都攬。
 
-## 文章一覽（共 83 篇）
+## 文章一覽（共 85 篇）
 
 ### 外國人買房
+- [在日本買房一定要有日本手機門號嗎？海外買家的實用指南](https://chouchouinjapan.com/japan-property-phone-number-guide.html)：先講結論：日本手機門號不是買房的必要條件。但交屋之後，管理公司、水電瓦斯、各種簡訊驗證都會用到。這篇照買房的每個階段，整理什麼時候需要、沒有怎麼辦。（撰寫 2026-12-18）
 - [日本 10 月起買房要申報國籍？看完法務省公告，跟新聞說的不太一樣](https://chouchouinjapan.com/japan-property-registration-nationality.html)：新聞說「10 月起外國人買房要申報國籍」，客戶看了都在問會不會被查。我去翻了法務省的原始公告，發現跟新聞講的不太一樣——而且有兩件對台灣屋主很實際的事，新聞一個字都沒提。（撰寫 2026-10-23）
 - [2025 新制：經營管理簽證卡在辦公室？自宅與虛擬辦公室都不收，初期費用抓 200～300 萬日圓](https://chouchouinjapan.com/japan-business-visa-office-hunting.html)：2025 年新制之後，自宅兼辦公室與虛擬辦公室原則上都不被接受了。但日本的事業用物件跟租住宅完全是兩回事——保證金動輒 3～12 個月、初期費用抓月租的 10～15 倍。這篇講實際（撰寫 2026-08-16）
 - [經營管理簽證更新過得了嗎？2028 大限前一定要補齊的 5 件事](https://chouchouinjapan.com/keiei-kanri-visa-renewal-2028.html)：2025 年 10 月新制上路後，已經有經營管理簽證的人有三年緩衝期到 2028 年 10 月。但緩衝不等於不用管——資本金、僱用、日語、經歷、事業計畫書五項要補齊，其中最花時間的（撰寫 2026-08-12）
@@ -166,6 +169,7 @@
 - [日本買房之後到底要不要繳稅？購入、持有到出售一次看懂](https://chouchouinjapan.com/japan-property-tax-guide.html)：買日本房不是付完房價就結束——每個階段都有稅。（撰寫 2024-03-19）
 
 ### 生活資訊
+- [Mobal 日本手機門號申請全攻略：沒有在留卡也能辦？](https://chouchouinjapan.com/mobal-japan-sim-guide.html)：人還在台灣、沒有在留卡，也想先有一組日本門號？這篇把 Mobal 的商品類型、資費、申請條件、寄送或機場自取、開通步驟一次整理，最後附 30 秒方案選擇器。（撰寫 2026-12-18）
 - [橫濱聖誕節怎麼過？紅磚倉庫聖誕市集、港未來夜景燈光秀與山下公園溜冰（2026）](https://chouchouinjapan.com/yokohama-christmas-2026.html)：從澀谷 35 分鐘就到的橫濱，聖誕節有紅磚倉庫聖誕市集、港未來一整片免費夜景，還有山下公園溜冰場。這篇把 2026 年的日期、時間、票價放在一張表，再附一條周周自己會走的路線。（撰寫 2026-12-17）
 - [保證公司是什麼？沒有日本保證人怎麼在東京租房（保證費、審查、緊急聯絡人）](https://chouchouinjapan.com/tokyo-rental-guarantee-company.html)：在日本沒有認識的人，誰來當保證人？現在東京大部分物件都用保證公司代替保證人。這篇整理保證人、保證公司、緊急聯絡人的差別，保證費要付多少、審查看什麼，以及住進去之後要注意的事。（撰寫 2026-12-17）
 - [從台灣寄東西到日本怎麼寄？EMS、e 小包怎麼選，日本海關哪些東西不收](https://chouchouinjapan.com/send-package-taiwan-to-japan.html)：台灣家人想寄年貨、藥和保養品到日本？中華郵政四種寄法怎麼選、日本會不會課稅、哪些東西海關不收（肉製品最常被攔），還有收件地址怎麼寫，三張圖一次看懂。（撰寫 2026-12-14）
@@ -394,7 +398,7 @@
 
 ## 全文檔
 
-全部 83 篇文章與 151 件在售物件的完整內容（純 Markdown，單一檔案）：https://chouchouinjapan.com/llms-full.txt
+全部 85 篇文章與 151 件在售物件的完整內容（純 Markdown，單一檔案）：https://chouchouinjapan.com/llms-full.txt
 抓那一個檔就有全站文章與物件內容，不必逐頁爬。
 
 ## 授權與引用條款

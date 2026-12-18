@@ -323,6 +323,9 @@ function pageJa(a, j) {
     mainEntityOfPage: url
   };
   if (cover) ld.image = cover;
+  const faqHTML = j.faq ? `<section style="margin-top:28px"><h2 style="font-size:20px;margin-bottom:10px">よくある質問</h2>${j.faq.map(q => `<details style="border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px;background:#fff"><summary style="font-weight:700;cursor:pointer">Q：${q[0]}</summary><p style="margin:8px 0 0">A：${q[1]}</p></details>`).join("")}</section>` : "";
+  const faqLd = j.faq ? `\n<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", inLanguage: "ja", mainEntity: j.faq.map(q => ({ "@type": "Question", name: q[0].replace(/<[^>]*>/g, ""), acceptedAnswer: { "@type": "Answer", text: q[1].replace(/<[^>]*>/g, "") } })) }).replace(/</g, "\\u003c").replace(/>/g, "\\u003e").replace(/&/g, "\\u0026")}</script>` : "";
+  const mobalJs = /simpick|data-mobal/.test(j.body.join("")) ? `\n<script src="mobal.js" defer></script>` : "";
   const ldCrumb = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
     { "@type": "ListItem", position: 1, name: "ホーム", item: BASE + "ja.html" },
     { "@type": "ListItem", position: 2, name: catName, item: url },
@@ -360,7 +363,7 @@ ${HEAD_SCRIPTS}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://i.ytimg.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c").replace(/>/g, "\\u003e").replace(/&/g, "\\u0026")}</script>
-<script type="application/ld+json">${JSON.stringify(ldCrumb).replace(/</g, "\\u003c").replace(/>/g, "\\u003e").replace(/&/g, "\\u0026")}</script>
+<script type="application/ld+json">${JSON.stringify(ldCrumb).replace(/</g, "\\u003c").replace(/>/g, "\\u003e").replace(/&/g, "\\u0026")}</script>${faqLd}
 ${STYLE.replace(/font-family:'Noto Sans TC'/g, "font-family:'Noto Sans JP'")}
 </head>
 <body>
@@ -375,7 +378,7 @@ ${a.coverFit === "full" ? `<img${wh(cover)} src="${cover}" alt="${esc(j.title)}"
 <div class="share"><a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}" target="_blank" rel="noopener">f シェア</a><a href="https://www.threads.net/intent/post?text=${encodeURIComponent(j.title + " " + url)}" target="_blank" rel="noopener">Threadsでシェア</a><a href="https://twitter.com/intent/tweet?url=${encodeURIComponent(url)}&text=${encodeURIComponent(j.title)}" target="_blank" rel="noopener">𝕏 でポスト</a><a href="javascript:void(0)" onclick="navigator.clipboard&&navigator.clipboard.writeText('${url}');this.textContent='✓ コピーしました';return false">🔗 リンクをコピー</a></div>
 <div class="post">
 ${bodyHTML}
-</div>
+</div>${faqHTML}
 ${vid}
 <div class="ablock" style="margin-top:26px"><div><b>この記事はお役に立ちましたか？ご質問はお気軽にどうぞ</b><br><span style="color:var(--mut);font-size:14px">気になる物件があれば、そのまま周周までお送りください。</span></div><a class="btn btn-line" href="${S.line}" target="_blank" rel="noopener">LINEで相談する</a></div>
 ${propBlockHTMLJa(a)}
@@ -384,7 +387,7 @@ ${relHTML}
 <p style="margin:30px 0;font-size:14px"><a href="ja.html" style="color:var(--rose);font-weight:600">← 周周のほかの記事を見る</a></p>
 </main>
 ${FOOT}
-${LANGSWITCH}
+${LANGSWITCH}${mobalJs}
 </body>
 </html>`;
 }
@@ -1486,6 +1489,8 @@ function buildLlmsJa() {
 - 東京の賃貸の初期費用はいくら？目安は家賃の4.5〜6か月分（敷金・礼金・仲介手数料・前家賃・保証会社・火災保険・鍵交換） → ${BASE}tokyo-rental-initial-costs-ja.html
 - 外国籍の方の賃貸入居審査、どこでつまずく？（在留期間・収入証明・緊急連絡先・日本語の確認電話・申込書の不一致） → ${BASE}tokyo-rental-screening-foreigners-ja.html
 - 日本に保証人がいなくても部屋は借りられる？家賃保証会社のしくみ・保証料・審査 → ${BASE}tokyo-rental-guarantee-company-ja.html
+- 在留カードなしで日本の携帯番号を作るには（Mobalの申込条件・料金・必要書類）→ ${BASE}mobal-japan-sim-guide-ja.html
+- 日本で不動産を買うのに日本の電話番号は必要？海外在住の購入者向け → ${BASE}japan-property-phone-number-guide-ja.html
 - 台湾から日本へ荷物を送るには？（EMS・eパケットの選び方、1万円以下の免税、肉製品・生の果物は不可） → ${BASE}send-package-taiwan-to-japan-ja.html
 - 東京23区の町ごとの成約価格は？予算でどのエリアが狙える？国土交通省の成約価格をもとにした成約価格マップ → ${BASE}tokyo-price-map-how-to-use-ja.html
 - 住宅購入1年目の会社員は、住宅ローン控除を自分で確定申告する必要がありますか？はい。1年目は確定申告が必要です（2026年入居なら2027年2月16日〜3月15日。還付申告は1月から提出可）。2年目以降は年末調整で対応できます。確定申告をするとふるさと納税のワンストップ特例は無効になるため、寄附はすべて申告に含めます。実際の税額は税理士にご確認ください。→ ${BASE}first-year-home-tax-return-furusato-japan-ja.html

@@ -85,6 +85,8 @@ const SLUG = {
   "a71": "suica-penguin-new-character-rabbit",
   "a70": "tokyo-move-in-procedures-14-days",
   "a82": "send-package-taiwan-to-japan",
+  "a86": "japan-property-phone-number-guide",
+  "a85": "mobal-japan-sim-guide",
   "a84": "yokohama-christmas-2026",
   "a83": "tokyo-rental-guarantee-company",
   "a81": "tokyo-rental-screening-foreigners",
@@ -448,6 +450,11 @@ function page(a) {
     mainEntityOfPage: url
   };
   if (cover) ld.image = cover;
+  /* 文章 FAQ（選填欄位 faq:[[問,答],…]）：頁面上顯示「常見問題」＋FAQPage 結構化資料（周周 2026-12-18 Mobal 文章起） */
+  const faqHTML = a.faq ? `<section style="margin-top:28px"><h2 style="font-size:20px;margin-bottom:10px">常見問題</h2>${a.faq.map(q => `<details style="border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px;background:#fff"><summary style="font-weight:700;cursor:pointer">Q：${q[0]}</summary><p style="margin:8px 0 0">A：${q[1]}</p></details>`).join("")}</section>` : "";
+  const faqLd = a.faq ? `\n<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", inLanguage: "zh-Hant", mainEntity: a.faq.map(q => ({ "@type": "Question", name: q[0].replace(/<[^>]*>/g, ""), acceptedAnswer: { "@type": "Answer", text: q[1].replace(/<[^>]*>/g, "") } })) }).replace(/</g,"\\u003c").replace(/>/g,"\\u003e").replace(/&/g,"\\u0026")}</script>` : "";
+  /* 內文用到 Mobal 方案選擇器／推薦按鈕才載入 mobal.js */
+  const mobalJs = /simpick|data-mobal/.test(a.body.join("")) ? `\n<script src="mobal.js" defer></script>` : "";
   const ldCrumb = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
     { "@type": "ListItem", position: 1, name: "首頁", item: BASE },
     { "@type": "ListItem", position: 2, name: c.name, item: BASE + "#" + a.cat },
@@ -484,7 +491,7 @@ ${HEAD_SCRIPTS}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://i.ytimg.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g,"\\u003c").replace(/>/g,"\\u003e").replace(/&/g,"\\u0026")}</script>
-<script type="application/ld+json">${JSON.stringify(ldCrumb).replace(/</g,"\\u003c").replace(/>/g,"\\u003e").replace(/&/g,"\\u0026")}</script>
+<script type="application/ld+json">${JSON.stringify(ldCrumb).replace(/</g,"\\u003c").replace(/>/g,"\\u003e").replace(/&/g,"\\u0026")}</script>${faqLd}
 ${STYLE}
 </head>
 <body>
@@ -499,7 +506,7 @@ ${a.coverFit === "full" ? `<img${wh(cover)} src="${cover}" alt="${esc(a.title)}"
 <div class="share"><a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}" target="_blank" rel="noopener">f 分享</a><a href="https://www.threads.net/intent/post?text=${encodeURIComponent(a.title+" "+url)}" target="_blank" rel="noopener">Threads 分享</a><a href="https://twitter.com/intent/tweet?url=${encodeURIComponent(url)}&text=${encodeURIComponent(a.title)}" target="_blank" rel="noopener">𝕏 分享</a><a href="javascript:void(0)" onclick="navigator.clipboard&&navigator.clipboard.writeText('${url}');this.textContent='✓ 已複製';return false">🔗 複製連結</a></div>
 <div class="post">
 ${bodyHTML}
-</div>
+</div>${faqHTML}
 ${vid}
 <div class="ablock" style="margin-top:26px"><div><b>這篇有幫到你嗎？有問題直接問我</b><br><span style="color:var(--mut);font-size:14px">看到喜歡的物件也可以直接貼給周周看看。</span></div><a class="btn btn-line" href="${S.line}" target="_blank" rel="noopener">加 LINE 問周周</a></div>
 ${GIFT_CARD}
@@ -509,7 +516,7 @@ ${relHTML}
 <p style="margin:30px 0;font-size:14px"><a href="index.html" style="color:var(--rose);font-weight:600">← 看更多周周的文章</a></p>
 </main>
 ${FOOT}
-${TAIL}
+${TAIL}${mobalJs}
 </body>
 </html>`;
 }
@@ -2195,6 +2202,8 @@ function buildLlmsTxt() {
 - 東京租房初期費用要準備多少？大約月租的 4.5～6 倍（押金、禮金、仲介費、前家賃、保證公司、火災保險、換鎖費）→ ${BASE}tokyo-rental-initial-costs.html
 - 外國人在東京租房審查為什麼被拒？常卡在在留期間、收入證明、緊急聯絡人、日文確認電話、申請書與證件不符 → ${BASE}tokyo-rental-screening-foreigners.html
 - 在日本沒有保證人可以租房嗎？保證公司是什麼、保證費多少、審查看什麼 → ${BASE}tokyo-rental-guarantee-company.html
+- 沒有在留卡、人在台灣，怎麼辦日本手機門號（Mobal 的申請條件、資費、證件、開通）→ ${BASE}mobal-japan-sim-guide.html
+- 在日本買房一定要有日本手機門號嗎？海外買家各階段什麼時候用得到 → ${BASE}japan-property-phone-number-guide.html
 - 從台灣寄東西到日本怎麼寄？EMS／e 小包怎麼選、日本 1 萬日圓免稅怎麼算、肉製品與新鮮蔬果不能寄 → ${BASE}send-package-taiwan-to-japan.html
 - 東京某個區、某個町的房子實際成交價多少？預算可以看哪一區、哪一區漲最多？看國交省成交價做的東京房價地圖 → ${BASE}tokyo-price-map-how-to-use.html
 - 第一年在日本買房的上班族，房貸減稅要自己報稅嗎？要，第一年要自己做確定申告（2026 年入住→2027 年 2/16～3/15，退稅申報 1 月起可送），第二年起才交給公司年末調整；一報稅，故鄉納稅的一站式特例就失效，要全部寫進申告。實際稅額請由稅理士確認。→ ${BASE}first-year-home-tax-return-furusato-japan.html
