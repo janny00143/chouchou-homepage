@@ -6839,20 +6839,20 @@
   425,
   780
  ],
- "img/cover-mobal-sim.webp": [
-  1280,
-  720
- ],
  "img/cover-mobal-sim-ja.webp": [
-  1280,
-  720
- ],
- "img/cover-property-phone.webp": [
   1280,
   720
  ],
  "img/cover-property-phone-ja.webp": [
   1280,
   720
+ ],
+ "img/cover-mobal-sim-2.webp": [
+  1280,
+  722
+ ],
+ "img/cover-property-phone-2.webp": [
+  1280,
+  722
  ]
 }
