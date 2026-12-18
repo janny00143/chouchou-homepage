@@ -147,8 +147,8 @@
     + ".mbtn.sub{background:#fff;color:#be123c!important;border:1.5px solid #fda4af;box-shadow:none;font-size:14px;padding:9px 16px}.mbtn.sub .pr{border-color:#fda4af}"
     + ".mbp .mbp-alt{font-size:13px;margin:10px 0 0;color:#57534e}.mbp .mbp-alt a{color:#be123c;font-weight:600}"
     + ".mbp .mbp-foot{font-size:12px;color:#a8a29e;margin:10px 0 0;line-height:1.6}.mbp .mbp-line{display:inline-block;margin-top:8px;font-size:13.5px;font-weight:700;color:#06c755!important}"
-    + ".mobal-cta{margin:12px 0 18px}.mobal-cta .mbtns{display:flex;flex-wrap:wrap;gap:10px}.mobal-cta .mbp-foot{font-size:12px;color:#a8a29e;margin:8px 0 0;line-height:1.6}"
-    + "@media(max-width:520px){.mbp{padding:15px 13px 12px}.mbp .mbp-ops button{min-width:0;flex:1 1 40%;padding:10px 8px}.mbtn{width:100%}.mobal-cta .mbtns{flex-direction:column}}";
+    + ".mobal-cta{margin:12px 0 18px}.mobal-cta .mbtns{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,280px));gap:10px}.mobal-cta .mbtn{width:100%;box-sizing:border-box}.mobal-cta .mbp-foot{font-size:12px;color:#a8a29e;margin:8px 0 0;line-height:1.6}"
+    + "@media(max-width:520px){.mbp{padding:15px 13px 12px}.mbp .mbp-ops button{min-width:0;flex:1 1 40%;padding:10px 8px}.mbtn{width:100%}.mobal-cta .mbtns{grid-template-columns:1fr}}";
 
   function injectCSS() {
     if (document.getElementById("mobal-css")) return;
@@ -157,7 +157,7 @@
 
   function btn(key, cls, from) {
     return '<a class="mbtn' + (cls ? " " + cls : "") + '" href="' + esc(LINKS[key]) + '" target="_blank" rel="sponsored noopener" data-mk="' + key + '" data-from="' + from + '">'
-      + esc(from === "picker" ? T.apply : cls === "sub" ? P[key][0] : T.apply + "：" + P[key][0]) + ' <span class="pr">' + T.pr + "</span></a>";
+      + esc(from === "picker" ? T.apply : P[key][0]) + ' <span class="pr">' + T.pr + "</span></a>";
   }
 
   /* 選擇結果 → [主推, 備選...] */
@@ -198,7 +198,7 @@
       + '<div class="mbp-q q2"><p class="mbp-ql">' + T.q2 + "</p>" + ops("q2", T.o2) + '<p class="mbp-hint">' + esc(T.h2) + "</p></div>"
       + '<div class="mbp-q q3"><p class="mbp-ql">' + T.q3 + "</p>" + ops("q3", T.o3) + "</div>"
       + '<div class="mbp-res" aria-live="polite"></div>'
-      + '<p class="mbp-foot">' + esc(T.price) + "<br>" + esc(T.disc) + '<br><a class="mbp-line" href="' + LINE + '" target="_blank" rel="noopener">' + esc(T.ask) + " →</a></p>";
+      + '<p class="mbp-foot">' + esc(T.price) + '<br><a class="mbp-line" href="' + LINE + '" target="_blank" rel="noopener">' + esc(T.ask) + " →</a></p>";
     el.addEventListener("click", function (e) {
       var b = e.target.closest && e.target.closest("button[data-q]");
       if (!b) return;
@@ -212,7 +212,7 @@
     if (el.dataset.ok) return; el.dataset.ok = "1";
     var keys = (el.getAttribute("data-mobal") || "").split(",").map(function (s) { return s.trim(); }).filter(function (k) { return LINKS[k]; });
     if (!keys.length) return;
-    el.innerHTML = '<div class="mbtns">' + keys.map(function (k, i) { return btn(k, i ? "sub" : "", "cta"); }).join("") + '</div><p class="mbp-foot">' + esc(T.disc) + "</p>";
+    el.innerHTML = '<div class="mbtns">' + keys.map(function (k, i) { return btn(k, "", "cta"); }).join("") + "</div>";
   }
 
   function init() {
