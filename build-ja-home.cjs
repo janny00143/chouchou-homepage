@@ -202,7 +202,7 @@ const head = `<!-- 周周・日本語ランディングページ（完整版 SPA
   "description": "東京を拠点に活動する台湾出身の不動産エージェント。中国語（繁体字）・台湾語・日本語のトリリンガルで、日本の不動産購入・自宅探し・投資・住宅ローン・ご契約までサポートしています。",
   "areaServed": ["東京", "神奈川", "千葉", "横浜"], "telephone": "03-6451-2540", "address": { "@type": "PostalAddress", "streetAddress": "〒150-0032 東京都渋谷区鶯谷町3-1 ＳＵビル301号", "addressCountry": "JP" },
   "founder": { "@type": "Person", "name": "周欣妤（周周）", "jobTitle": "住宅営業・不動産エージェント", "worksFor": "株式会社アンドプラス 住宅営業部" },
-  "sameAs": ["https://www.instagram.com/travelfish67/", "https://www.youtube.com/@travelfish67", "https://www.tiktok.com/@travelfish67", "https://www.threads.com/@travelfish.jp?igshid=NTc4MTIwNjQ2YQ==", "https://lin.ee/RscRWCp"]
+  "sameAs": ["https://www.instagram.com/travelfish67/", "https://www.youtube.com/@travelfish67", "https://www.tiktok.com/@travelfish67", "https://www.threads.com/@travelfish.jp?igshid=NTc4MTIwNjQ2YQ==", "https://www.facebook.com/profile.php?id=100002070697066", "https://lin.ee/RscRWCp"]
 })}</script>
 <script type="application/ld+json">${JSON.stringify({
   "@context": "https://schema.org", "@type": "FAQPage",
@@ -440,7 +440,7 @@ const S = ${JSON.stringify({
   brand: JA_UI.brand,
   bio: BIO_JA,
   line: "https://lin.ee/RscRWCp", lineId: "@202dzwok",
-  ig: "https://www.instagram.com/travelfish67/", yt: "https://www.youtube.com/@travelfish67", tiktok: "https://www.tiktok.com/@travelfish67", threads: "https://www.threads.com/@travelfish.jp?igshid=NTc4MTIwNjQ2YQ==",
+  ig: "https://www.instagram.com/travelfish67/", yt: "https://www.youtube.com/@travelfish67", tiktok: "https://www.tiktok.com/@travelfish67", threads: "https://www.threads.com/@travelfish.jp?igshid=NTc4MTIwNjQ2YQ==", fb: "https://www.facebook.com/profile.php?id=100002070697066",
   company: { license: "東京都知事 (2) 第102938号", addr: "〒150-0032 東京都渋谷区鶯谷町3-1 ＳＵビル301号", mobile: "080-7232-9598", tel: "03-6451-2540", fax: "03-6452-5910", email: "s-syu\u0040and-p.jp", hp: "https://and-p.jp" }
 }).replace(/s-syu@/g, "s-syu\\u0040")};   // 信箱不要以明文出現在原始碼（防垃圾信爬蟲）
 const CATS=${JSON.stringify(CATS_JA)};
@@ -455,7 +455,7 @@ const cat=id=>CATS.find(c=>c.id===id)||{name:"未分類",g:"linear-gradient(135d
 const ytEmbed=u=>{if(!u)return"";const m=u.match(/(?:youtu\\.be\\/|v=|\\/embed\\/|shorts\\/)([\\w-]{11})/);return m?"https://www.youtube.com/embed/"+m[1]:""};
 const cov=a=>{var u=/^https?:\\/\\//.test(a.cover)?a.cover:'https://chouchouinjapan.com/'+a.cover;return a.cover?"background-image:url('"+u+"'),"+cat(a.cat).g+(a.cpos?';background-position:'+a.cpos:''):"background-image:"+cat(a.cat).g;};
 function jaHref(a){var u=a.url||(SLUG[a.id]+'.html');return u.replace(/\\.html$/,'-ja.html');}
-function socHTML(){let s="";if(S.ig)s+=\`<a href="\${S.ig}" target="_blank" title="Instagram" style="background:linear-gradient(45deg,#f09433,#dc2743,#bc1888)" rel='noopener'>IG</a>\`;if(S.yt)s+=\`<a href="\${S.yt}" target="_blank" title="YouTube" style="background:#ff0000" rel='noopener'>YT</a>\`;if(S.tiktok)s+=\`<a href="\${S.tiktok}" target="_blank" title="TikTok" style="background:#111" rel='noopener'>抖</a>\`;if(S.threads)s+=\`<a href="\${S.threads}" target="_blank" title="Threads" style="background:#111" rel='noopener'>脆</a>\`;return s}
+function socHTML(){let s="";if(S.ig)s+=\`<a href="\${S.ig}" target="_blank" title="Instagram" style="background:linear-gradient(45deg,#f09433,#dc2743,#bc1888)" rel='noopener'>IG</a>\`;if(S.yt)s+=\`<a href="\${S.yt}" target="_blank" title="YouTube" style="background:#ff0000" rel='noopener'>YT</a>\`;if(S.tiktok)s+=\`<a href="\${S.tiktok}" target="_blank" title="TikTok" style="background:#111" rel='noopener'>抖</a>\`;if(S.threads)s+=\`<a href="\${S.threads}" target="_blank" title="Threads" style="background:#111" rel='noopener'>脆</a>\`;if(S.fb)s+=\`<a href="\${S.fb}" target="_blank" title="Facebook" style="background:#1877f2" rel='noopener'>FB</a>\`;return s}
 function show(v,id){if(v==='translate'){location.href='translate-ja.html';return;}if(v==='tools'){location.href='tools-ja.html';return;}if(v==='videos'){location.href='videos-ja.html';return;}if(v==='feedback'){location.href='feedback-ja.html';return;}document.querySelectorAll('.view').forEach(e=>e.classList.remove('on'));document.getElementById('v-'+v).classList.add('on');if(v!=='article'){try{history.replaceState(null,'',v==='home'?location.pathname+location.search:location.pathname+location.search+'#'+v);}catch(e){}}document.querySelectorAll('#mainnav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));document.getElementById('mnav').style.display='none';if(v==='article'&&id)openArt(id);window.scrollTo({top:0,behavior:'smooth'});}
 /* ja.html?#faq のように開かれたときは該当タブを開く（繁体字版と同じ） */
 (function(){var go=function(){var h=(location.hash||'').replace(/^#/,'');if(h&&h!=='article'&&document.getElementById('v-'+h))show(h);};go();window.addEventListener('hashchange',go);})();
