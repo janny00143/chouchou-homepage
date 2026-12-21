@@ -268,6 +268,13 @@ async function one([zh, ja, gomiPage]) {
     for (const r of out) {
       const o = prev.find(x => x.ward === r.ward);
       if (!o || !r.pageOk) continue;
+      /* 2026-12-21 目黒又把粗大ごみ頁抓成「保守メンテナンスのお知らせ」（臨時公告，不是申請說明）：
+         標題像公告、上次的標題正常 → 沿用上次的頁面與電話。 */
+      const NOTICE = /メンテナンス|保守|停止のお知らせ|障害|お知らせ/;
+      if (NOTICE.test(r.sodaiTitle || "") && o.sodaiTitle && !NOTICE.test(o.sodaiTitle)) {
+        Object.assign(r, { sodaiPage: o.sodaiPage, sodaiTitle: o.sodaiTitle, phone: o.phone || r.phone, phoneNote: o.phone ? o.phoneNote : r.phoneNote, phoneFrom: o.phone ? o.phoneFrom : r.phoneFrom });
+        console.log(`   ↩ ${r.ward}：這次抓到的是公告頁，沿用上次的 ${o.sodaiPage}`);
+      }
       if (!r.phone && o.phone) {
         Object.assign(r, { sodaiPage: o.sodaiPage, sodaiTitle: o.sodaiTitle, phone: o.phone, phoneNote: o.phoneNote, phoneFrom: o.phoneFrom });
         console.log(`   ↩ ${r.ward}：這次沒抓到電話，沿用上次的 ${o.phone}（${o.sodaiPage}）`);
