@@ -2865,35 +2865,23 @@
  ],
  "prop/prop-sanno1a-plan.webp": [
   1280,
-  904
+  551
  ],
  "prop/prop-sanno1b-plan.webp": [
   1280,
-  904
+  551
  ],
  "prop/prop-sanno1c-plan.webp": [
   1280,
-  904
+  551
  ],
  "prop/prop-sanno1-kukaku-plan.webp": [
   1280,
   904
  ],
- "prop/prop-sanno1-illust.webp": [
-  1280,
-  853
- ],
- "prop/prop-sanno1-ja-illust.webp": [
-  1280,
-  853
- ],
  "prop/prop-shiba2802-plan.webp": [
   1005,
   1280
- ],
- "prop/prop-sanno1-b-illust.webp": [
-  1280,
-  853
  ],
  "img/cover-see-a-doctor.webp": [
   1280,
@@ -6786,5 +6774,45 @@
  "img/cover-japan-new-year-2-ja.webp": [
   1200,
   630
+ ],
+ "prop/prop-sanno1-p3-1-pers.webp": [
+  1196,
+  798
+ ],
+ "prop/prop-sanno1-p3-plan.webp": [
+  1280,
+  508
+ ],
+ "prop/prop-sanno1-p3-2-pers.webp": [
+  798,
+  449
+ ],
+ "prop/prop-sanno1-int2.webp": [
+  798,
+  449
+ ],
+ "prop/prop-sanno1-c-pers.webp": [
+  857,
+  857
+ ],
+ "prop/prop-sanno1-int1.webp": [
+  798,
+  449
+ ],
+ "prop/prop-sanno1-p3-kukaku-plan.webp": [
+  687,
+  456
+ ],
+ "prop/prop-sanno1-a-pers.webp": [
+  857,
+  857
+ ],
+ "prop/prop-sanno1-p3-3-pers.webp": [
+  798,
+  449
+ ],
+ "prop/prop-sanno1-b-pers.webp": [
+  857,
+  857
  ]
 }
