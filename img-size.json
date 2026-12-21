@@ -6910,5 +6910,57 @@
  "img/mobal-pickup-phone.webp": [
   700,
   525
+ ],
+ "img/newyear-closed.webp": [
+  1280,
+  874
+ ],
+ "img/newyear-closed-ja.webp": [
+  1280,
+  874
+ ],
+ "img/newyear-eve-timeline.webp": [
+  1280,
+  1280
+ ],
+ "img/newyear-eve-timeline-ja.webp": [
+  1280,
+  1280
+ ],
+ "img/newyear-food.webp": [
+  1280,
+  1216
+ ],
+ "img/newyear-food-ja.webp": [
+  1280,
+  1214
+ ],
+ "img/cover-japan-new-year.webp": [
+  1200,
+  630
+ ],
+ "img/cover-japan-new-year-ja.webp": [
+  1200,
+  630
+ ],
+ "img/newyear-osechi.webp": [
+  1280,
+  850
+ ],
+ "img/newyear-soba-shop.webp": [
+  1280,
+  960
+ ],
+ "img/newyear-fukubukuro.webp": [
+  1000,
+  750
+ ],
+ "img/newyear-herring-soba.webp": [
+  1280,
+  853
+ ],
+ "img/newyear-hatsumode-meiji.webp": [
+  1280,
+  960
  ]
 }
