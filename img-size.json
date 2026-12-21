@@ -2503,18 +2503,6 @@
   1370,
   1126
  ],
- "prop/prop-yutaka6a-1-pers.webp": [
-  945,
-  945
- ],
- "prop/prop-yutaka6a-2-pers.webp": [
-  650,
-  434
- ],
- "prop/prop-yutaka6a-3-pers.webp": [
-  650,
-  434
- ],
  "prop/prop-yutaka6a-plan.webp": [
   1400,
   701
@@ -6814,5 +6802,57 @@
  "prop/prop-sanno1-b-pers.webp": [
   857,
   857
+ ],
+ "prop/prop-yutaka6a-1.webp": [
+  1280,
+  960
+ ],
+ "prop/prop-yutaka6a-2.webp": [
+  960,
+  1280
+ ],
+ "prop/prop-yutaka6a-3.webp": [
+  960,
+  1280
+ ],
+ "prop/prop-yutaka6a-4.webp": [
+  1280,
+  960
+ ],
+ "prop/prop-yutaka6a-5.webp": [
+  960,
+  1280
+ ],
+ "prop/prop-yutaka6a-6.webp": [
+  1280,
+  960
+ ],
+ "prop/prop-yutaka6a-7.webp": [
+  1280,
+  960
+ ],
+ "prop/prop-yutaka6a-8.webp": [
+  1280,
+  960
+ ],
+ "prop/prop-yutaka6a-9.webp": [
+  960,
+  1280
+ ],
+ "prop/prop-yutaka6a-10.webp": [
+  960,
+  1280
+ ],
+ "prop/prop-yutaka6a-11.webp": [
+  960,
+  1280
+ ],
+ "prop/prop-yutaka6a-12.webp": [
+  960,
+  1280
+ ],
+ "prop/prop-yutaka6a-13.webp": [
+  960,
+  1280
  ]
 }

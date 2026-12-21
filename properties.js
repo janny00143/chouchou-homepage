@@ -3578,8 +3578,8 @@ window.PROPERTIES = [
     mgmt: "戸建，無管理費與修繕基金",
     right: "所有權",
     yield: "",
-    photos: ["prop/prop-yutaka6a-1-pers.webp","prop/prop-yutaka6a-plan.webp","prop/prop-yutaka6a-2-pers.webp","prop/prop-yutaka6a-3-pers.webp"],
-    note: "■ 這間是什麼\n品川區豊町、戸越公園站徒步約5分的<b>新築一戶建</b>，從設計、施工到銷售都是我們公司自己來的自社物件。\n■ 格局與亮點\n開放式LDK，居室約7.3帖、約6.1帖。耐震等級2、Flat 35 房貸（フラット35）S 適合證明書取得預定。學區是區立大原小學校、區立豊葉の杜學園。\n■ 自社物件，問到底都可以\n房子是我們自己設計、自己蓋的，用什麼材料、工程走到哪、哪些地方還能微調，我這邊都問得到，不必經過第三家。房子已經蓋好，可以直接看到實品。想看現場或先抓貸款，加LINE跟我說一聲，我用中文一步一步陪你走完。"
+    photos: ["prop/prop-yutaka6a-1.webp", "prop/prop-yutaka6a-2.webp", "prop/prop-yutaka6a-3.webp", "prop/prop-yutaka6a-4.webp", "prop/prop-yutaka6a-5.webp", "prop/prop-yutaka6a-6.webp", "prop/prop-yutaka6a-7.webp", "prop/prop-yutaka6a-8.webp", "prop/prop-yutaka6a-9.webp", "prop/prop-yutaka6a-10.webp", "prop/prop-yutaka6a-11.webp", "prop/prop-yutaka6a-12.webp", "prop/prop-yutaka6a-13.webp", "prop/prop-yutaka6a-plan.webp"],
+    note: "■ 這間是什麼\n品川區豊町、戸越公園站徒步約5分的<b>新築一戶建</b>，從設計、施工到銷售都是我們公司自己來的自社物件。\n■ 格局與亮點\n照片都是實景拍攝（外觀拍攝時外構工程還在進行中）。開放式LDK，居室約7.3帖、約6.1帖。耐震等級2、Flat 35 房貸（フラット35）S 適合證明書取得預定。學區是區立大原小學校、區立豊葉の杜學園。\n■ 自社物件，問到底都可以\n房子是我們自己設計、自己蓋的，用什麼材料、工程走到哪、哪些地方還能微調，我這邊都問得到，不必經過第三家。房子已經蓋好，可以直接看到實品。想看現場或先抓貸款，加LINE跟我說一聲，我用中文一步一步陪你走完。"
   },
 
   {
