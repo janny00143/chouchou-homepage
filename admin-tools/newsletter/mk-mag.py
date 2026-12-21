@@ -27,6 +27,15 @@ def _root_ids():
 _ROOT_IDS = _root_ids()
 def ppage(pid, suf=""):
     return (f"prop-{pid}" if _ROOT_IDS is None or pid in _ROOT_IDS else f"p/{pid}") + suf + ".html"
+# 已下架的物件（properties.js 裡已經沒有）：連結改指物件專區、圖改指 img-original/（物件盤點規則第 9 條）
+def _live_ids():
+    try:
+        s = open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "..", "properties.js"), encoding="utf-8").read()
+        return set(_re.findall(r'\n\s+"?id"?: "([^"]+)"', s))
+    except Exception:
+        return None
+_LIVE = _live_ids()
+def _gone(pid): return _LIVE is not None and pid not in _LIVE
 
 def man(v):
     if v >= 10000:
@@ -34,8 +43,9 @@ def man(v):
         return f"{y}億{r:,}萬円" if r else f"{y}億円"
     return f"{v:,}萬円"
 def ph(pid, n):
-    USED.append(f"prop/prop-{pid}-{n}.webp"); return f"{IMG}prop/prop-{pid}-{n}.webp"
-def href(pid): return f"{LINKB}{ppage(pid)}"
+    d = "img-original" if _gone(pid) else "prop"
+    USED.append(f"{d}/prop-{pid}-{n}.webp"); return f"{IMG}{d}/prop-{pid}-{n}.webp"
+def href(pid): return f"{LINKB}properties.html" if _gone(pid) else f"{LINKB}{ppage(pid)}"
 
 HOUSE = dict(id="hatanodai3", kicker="HOUSE　一戶建", ward="品川區", name="旗の台 3 丁目", sub="新築一戶建・年末限定價", hero=1, grid=[2, 3, 4, 5, 6, 7],
     one="旗の台站徒步 4 分、荏原町站 2 分，兩條線都能用。3 層樓、LDK 約 28.7 帖，附內建車庫。已經完工、可即時交屋，12/18 定價剛降到 1億7,980 萬，年末大放送找周周再降 500 萬＝1億7,480 萬。",
