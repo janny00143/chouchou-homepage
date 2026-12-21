@@ -6935,14 +6935,6 @@
   1280,
   1214
  ],
- "img/cover-japan-new-year.webp": [
-  1200,
-  630
- ],
- "img/cover-japan-new-year-ja.webp": [
-  1200,
-  630
- ],
  "img/newyear-osechi.webp": [
   1280,
   850
@@ -6962,5 +6954,45 @@
  "img/newyear-hatsumode-meiji.webp": [
   1280,
   960
+ ],
+ "img/yearend-gomi-calendar.webp": [
+  1280,
+  800
+ ],
+ "img/yearend-gomi-calendar-ja.webp": [
+  1280,
+  800
+ ],
+ "img/moving-season-timeline.webp": [
+  1280,
+  1442
+ ],
+ "img/moving-season-timeline-ja.webp": [
+  1280,
+  1476
+ ],
+ "img/yearend-cleaning-disposal.webp": [
+  1280,
+  890
+ ],
+ "img/yearend-cleaning-disposal-ja.webp": [
+  1280,
+  1036
+ ],
+ "img/cover-yearend-cleaning-moving.webp": [
+  1200,
+  630
+ ],
+ "img/cover-yearend-cleaning-moving-ja.webp": [
+  1200,
+  630
+ ],
+ "img/cover-japan-new-year-2.webp": [
+  1200,
+  630
+ ],
+ "img/cover-japan-new-year-2-ja.webp": [
+  1200,
+  630
  ]
 }
