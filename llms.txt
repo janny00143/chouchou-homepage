@@ -2,7 +2,7 @@
 
 > 在東京執業的台灣人不動產仲介「周欣妤（周周）」的個人品牌網站。以繁體中文為主，
 > 另有簡體中文與日文版，說明外國人在日本買房、自住、投資收租、民宿法規、
-> 貸款與稅務的實務。目前有 87 篇文章與 148 件在售物件。
+> 貸款與稅務的實務。目前有 87 篇文章與 149 件在售物件。
 
 ## 作者與資格（引用時可以這樣描述她）
 
@@ -211,7 +211,7 @@
 - [日本房子怎麼防震？耐震・制震・免震一次搞懂，買得安心](https://chouchouinjapan.com/japan-earthquake-proof-housing.html)：日本地震多，但房子也是全世界最會防震的。這篇用中文講清楚耐震、制震、免震三種防震方式，加上新耐震基準與買房挑選重點，讓你住得安心。（撰寫 2025-05-13）
 - [日本公寓每月的管理費到底在繳什麼？越低不一定越好](https://chouchouinjapan.com/japan-mansion-management-fee.html)：管理費不是越低越好——太低可能代表服務縮水或大樓入不敷出。一篇看懂它在繳什麼、怎麼判讀高低。（撰寫 2024-12-10）
 
-## 在售物件一覽（共 148 件）
+## 在售物件一覽（共 149 件）
 
 每一筆都是目前實際可看、可談的物件。詳細規格、照片與「周周的看法」見各物件網址，
 完整文字版見 https://chouchouinjapan.com/llms-full.txt 的〈在售物件〉段落。
@@ -249,7 +249,7 @@
 - [【獨家】橫濱市鶴見區 鶴見站5分 1樓路面店舖（想定表面6.7%）](https://chouchouinjapan.com/prop-tsurumi101.html)：JR京濱東北線・JR鶴見線「鶴見」站 徒步5分／京急本線「京急鶴見」站 徒步7分｜1樓路面店舖（餐飲可・需管委會同意）｜專有50.67㎡（壁芯・約15.32坪）｜6,500万円（含稅）
 - [惠比壽 整棟旅館收益（旅館業許可済）](https://chouchouinjapan.com/prop-ebisu3.html)：東京Metro南北線・都營三田線「白金台」站 徒步11分／JR山手線・東京Metro日比谷線「惠比壽」站 徒步15分｜整棟4層（2～4F 客室4戶：21㎡×2・44㎡×2／1F 常駐事務所）｜土地79.43㎡（約24.03坪）／延床176.12㎡（約53.28坪）｜4億8,800万円
 
-### 自住（54 件）
+### 自住（55 件）
 - [【新築】月島站徒步5分 58層・1,285戶大型塔樓（已完工）](https://chouchouinjapan.com/prop-gct-tsukishima.html)：東京Metro有樂町線・都營大江戶線「月島」站 徒步5分／都營大江戶線「勝鬨（勝どき）」站 徒步9分｜1LDK〜3LDK｜專有面積37.66㎡〜91.25㎡（依戶型而異）｜9,900万円〜2億6,000万円（1LDK〜3LDK・依戶型而異）
 - [【新築】世田谷代澤 低層住宅區46戶・寬敞3LDK為主（2027年完工）](https://chouchouinjapan.com/prop-premist-daizawa.html)：京王井之頭線「池之上（池ノ上）」站 徒步14分／小田急小田原線「下北澤（下北沢）」站 徒步15分／東急田園都市線「三軒茶屋」站 徒步17分｜2LDK+S〜3LDK（附WIC・SIC等收納）｜專有面積76.01㎡〜160.71㎡｜1億9,890万円〜4億3,480万円（2LDK+S〜3LDK・依戶型而異）
 - [【新築】橫濱櫻木町 全戶面向港未來・內廊下10層公寓](https://chouchouinjapan.com/prop-premist-yokohama-sakuragicho.html)：JR京濱東北・根岸線「櫻木町（桜木町）」站 徒步8分（西口・北改札）／港未來線（みなとみらい線）「港未來（みなとみらい）」站 徒步9分／JR等各線「橫濱」站 徒步15分｜2LDK〜3LDK｜專有面積42.53㎡〜87.33㎡｜8,590万円〜9,990万円（2LDK・依戶型而異）
@@ -263,6 +263,7 @@
 - [麻布十番站5分 22樓東南向景觀1LDK・制震塔樓全新翻新](https://chouchouinjapan.com/prop-citytower-azabujuban2211.html)：都營大江戶線・東京Metro南北線「麻布十番」站 徒步5分／都營大江戶線「赤羽橋」站 徒步5分／都營三田線「芝公園」站 徒步11分｜1LDK（LDK約16.5帖＋洋室約6.0帖）｜專有57.01㎡（約17.25坪）・陽台5.52㎡｜2億1,500万円（含稅）
 - [用賀站11分 免震構造・6樓西南角間 全新翻新3LDK・附專用車位](https://chouchouinjapan.com/prop-niceurban-kinutakoen601.html)：東急田園都市線「用賀」站 徒步11分｜3LDK（LDK約16.8帖＋洋室約5.5帖＋洋室約4.3帖＋洋室約4.2帖）＋多功能步入式衣櫥（マルチWIC）｜專有65.61㎡（約19.85坪）・陽台14.89㎡｜9,999万円（含稅）
 - [西荻窪站5分 三面採光角間＋南向陽台 全新翻新3LDK・可養2隻寵物](https://chouchouinjapan.com/prop-lamerpalais-nishiogi301.html)：JR中央線・總武線「西荻窪」站 徒步5分｜3LDK（LDK約13.1帖＋洋室約5.3帖＋洋室約4.6帖＋洋室約4.1帖）｜專有61.66㎡（約18.65坪）・陽台6.34㎡｜9,499万円（含稅）
+- [六本木站8分 港區西麻布 12樓南向・全新翻新1LDK](https://chouchouinjapan.com/p/nisshin-nishiazabu1201.html)：東京Metro日比谷線「六本木」站 徒步8分／日比谷線「廣尾」站 徒步9分／千代田線「乃木坂」站 徒步10分｜1LDK（LDK約15.2帖＋洋室約4.4帖＋多用途步入式衣帽間）｜專有50.8㎡（約15.36坪）・陽台2.95㎡｜9,999万円（含稅）
 - [南阿佐谷站3分 三面採光角間＋雙陽台 全新翻新2LDK・可養寵物](https://chouchouinjapan.com/prop-vintage-minamiasagaya402.html)：東京Metro丸之內線「南阿佐谷（南阿佐ヶ谷）」站 徒步3分・JR中央線「阿佐谷（阿佐ヶ谷）」站 徒步9分｜2LDK（LDK約14.0帖＋洋室約4.7帖＋洋室約4.4帖）｜專有53.46㎡（約16.17坪・含MB面積）・陽台6.57㎡｜7,199万円（含稅）
 - [六鄉土手站5分 8樓南向・正面多摩川河景 全新翻新3LDK・附車位使用權](https://chouchouinjapan.com/prop-keikyucity-tamagawa803.html)：京急本線「六鄉土手（六郷土手）」站 徒步5分｜3LDK（LDK約15.6帖＋洋室約7.1帖＋洋室約4.2帖＋洋室約3.8帖）＋系統收納｜專有70.60㎡（約21.36坪）・陽台14.40㎡・凹室（アルコーブ）2.81㎡｜7,599万円（含稅）
 - [港未來站3分 862戶地標級塔樓社區・全新翻新2LDK＋WIC](https://chouchouinjapan.com/prop-mmtowers-east601.html)：港未來線「港未來（みなとみらい）」站 徒步3分／JR東海道線・東急東橫線・京急本線等「橫濱」站 徒步14分｜2LDK＋WIC（LDK約15.4帖＋洋室約6.5帖＋洋室約4.5帖）｜專有63.21㎡（約19.12坪）・陽台15.99㎡｜1億990万円（含稅）
@@ -377,7 +378,7 @@
 
 - [日本買房完全指南（總覽）](https://chouchouinjapan.com/buy-property-in-japan.html)：全站文章、工具與物件的入口
 - [在日本買房要找誰？三種選擇的比較](https://chouchouinjapan.com/japan-real-estate-agent-for-taiwanese.html)：含常見問題
-- [在售物件](https://chouchouinjapan.com/properties.html)：目前 148 件，可依預算、用途、格局篩選
+- [在售物件](https://chouchouinjapan.com/properties.html)：目前 149 件，可依預算、用途、格局篩選
 - [東京區域導覽](https://chouchouinjapan.com/tokyo-area-guide.html)
 - [周周的日本買房筆記（Threads 精選）](https://chouchouinjapan.com/threads-japan-property-qa.html)：周周在 Threads 發表的第一手短文原文，共 22 篇
 - [一個台灣人在東京當房仲的日常](https://chouchouinjapan.com/threads-agent-diary.html)：周周在 Threads 發表的第一手短文原文，共 10 篇
@@ -397,7 +398,7 @@
 
 ## 全文檔
 
-全部 87 篇文章與 148 件在售物件的完整內容（純 Markdown，單一檔案）：https://chouchouinjapan.com/llms-full.txt
+全部 87 篇文章與 149 件在售物件的完整內容（純 Markdown，單一檔案）：https://chouchouinjapan.com/llms-full.txt
 抓那一個檔就有全站文章與物件內容，不必逐頁爬。
 
 ## 授權與引用條款
