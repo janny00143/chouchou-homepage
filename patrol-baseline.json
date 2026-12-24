@@ -1,5 +1,5 @@
 {
- "date": "2026-12-22",
+ "date": "2026-12-24",
  "mode": "B",
  "metrics": {
   "pages": 842,
@@ -12,11 +12,11 @@
   "articles": 87,
   "runtimePages": 6,
   "jaEntries": 86,
-  "cnFiles": 279,
-  "jaFiles": 275,
-  "itemList": 148,
-  "linksTw": 249,
-  "linksJa": 240,
+  "cnFiles": 280,
+  "jaFiles": 276,
+  "itemList": 149,
+  "linksTw": 253,
+  "linksJa": 245,
   "orphanTw": 0,
   "orphanJa": 0,
   "noPlan": 1,
