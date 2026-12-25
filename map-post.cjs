@@ -31,7 +31,7 @@ const url = `https://chouchouinjapan.com/tokyo-price-map.html?m=${String(p.w.cod
 const fs = require("fs"), vm = require("vm");
 const ctx = { window: {} }; vm.createContext(ctx);
 vm.runInContext(fs.readFileSync(__dirname + "/properties.js", "utf8"), ctx);
-const props = (ctx.window.PROPERTIES || []).filter(x => x.status === "在售" && x.group !== "osaka" && (x.location || "").includes(ward));
+const props = (ctx.window.PROPERTIES || []).filter(x => x.status === "在售" && x.group !== "osaka" && (x.location || "").startsWith("東京都" + ward)); // 只比 23 區：橫濱「港北區」含「北區」字樣，12/25 誤配過
 const inTown = x => (x.location || "").replace(/[0-9０-９一二三四五六七八九十]+丁目.*$/, "").endsWith(p.d.name) || (x.location || "").includes(ward + p.d.name);
 props.sort((a, b) => (inTown(b) - inTown(a)) || ((b.pin || 0) - (a.pin || 0)) || String(b.listed || "").localeCompare(String(a.listed || "")));
 const short = x => String(x.title_cn || x.title || "").replace(/^【[^】]*】\s*/, "").replace(/（[^）]*）$/, "").slice(0, 28);
