@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21",
+ "updated": "2026-12-28",
  "wards": [
   {
    "ward": "千代田區",
@@ -252,8 +252,8 @@
    "phoneNote": "",
    "phoneFrom": "https://www.city.kita.lg.jp/living/bins/1002013/1002020/1002021.html",
    "online": {
-    "url": "https://ecolife.e-tumo.jp/sodai-kita-tokyo-u/offer/offerList_initDisplay",
-    "label": "東京都北区粗大ごみ受付センター （外部リンク）"
+    "url": "https://ecolife.e-tumo.jp/sodai-kita-tokyo-u/",
+    "label": "粗大ごみ受付センター （外部リンク）"
    }
   },
   {

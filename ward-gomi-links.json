@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21",
+ "updated": "2026-12-27",
  "wards": [
   {
    "ward": "千代田區",
@@ -428,7 +428,7 @@
      "multilang": true,
      "rank": 6,
      "status": 200,
-     "sizeKB": null
+     "sizeKB": 1105
     }
    ]
   },
